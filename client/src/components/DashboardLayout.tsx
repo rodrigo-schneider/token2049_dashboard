@@ -419,7 +419,7 @@ export default function DashboardLayout() {
                   src={moicLogo} 
                   alt="MOIC Digital" 
                   className="h-6 w-auto"
-                  data-testid="img-footer-moic-logo"
+                  data-testid="img-moic-logo"
                 />
               </div>
               <p className="text-sm text-muted-foreground italic mb-3">
