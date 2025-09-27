@@ -86,7 +86,7 @@ export default function EventCard({
     <Card className="group hover-elevate overflow-hidden border-border/50" data-testid={`card-event-${id}`}>
       {/* Event Image */}
       {image && (
-        <div className="relative h-40 overflow-hidden">
+        <div className="relative h-32 overflow-hidden">
           <img 
             src={image} 
             alt={venue}
@@ -129,9 +129,9 @@ export default function EventCard({
         </div>
       )}
       
-      <CardContent className="p-4">
+      <CardContent className="p-3">
         {/* Category & Attendees */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-2">
           <Badge variant="secondary" className="text-xs">
             {category}
           </Badge>
@@ -144,12 +144,12 @@ export default function EventCard({
         </div>
         
         {/* Title */}
-        <h3 className="font-semibold text-base mb-2 line-clamp-2 group-hover:text-primary transition-colors" data-testid={`text-title-${id}`}>
+        <h3 className="font-semibold text-sm mb-2 line-clamp-2 group-hover:text-primary transition-colors" data-testid={`text-title-${id}`}>
           {title}
         </h3>
         
         {/* Date & Time - Mobile Friendly */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mb-3 text-sm text-muted-foreground">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mb-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1">
             <Calendar className="h-4 w-4" />
             <span data-testid={`text-date-${id}`}>{date}</span>
@@ -161,7 +161,7 @@ export default function EventCard({
         </div>
         
         {/* Venue */}
-        <div className="flex items-start gap-2 mb-3 text-sm">
+        <div className="flex items-start gap-2 mb-2 text-xs">
           <MapPin className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
           <div>
             <p className="font-medium text-foreground" data-testid={`text-venue-${id}`}>{venue}</p>
@@ -171,7 +171,7 @@ export default function EventCard({
         
         {/* Cost */}
         {cost.price && (
-          <div className="flex items-center gap-2 mb-3 text-sm">
+          <div className="flex items-center gap-2 mb-2 text-xs">
             <DollarSign className="h-4 w-4 text-muted-foreground" />
             <span className="font-medium" data-testid={`text-cost-${id}`}>
               {cost.type === 'free' ? 'Free Event' : cost.price}
@@ -180,9 +180,9 @@ export default function EventCard({
         )}
         
         {/* Actions - Enhanced Mobile Touch Targets */}
-        <div className="flex gap-2 pt-1">
+        <div className="flex gap-2">
           <Button 
-            className="flex-1 h-10 text-sm" 
+            className="flex-1 h-9 text-xs" 
             onClick={handleRegister}
             disabled={!registrationUrl}
             data-testid={`button-register-${id}`}
@@ -193,7 +193,7 @@ export default function EventCard({
           <Button
             variant="outline"
             size="icon"
-            className="h-10 w-10 flex-shrink-0"
+            className="h-9 w-9 flex-shrink-0"
             onClick={handleSave}
             data-testid={`button-save-detail-${id}`}
           >

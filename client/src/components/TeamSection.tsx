@@ -126,7 +126,7 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
             >
               <CardContent className="p-0">
                 {/* Photo */}
-                <div className="relative h-48 sm:h-56 overflow-hidden">
+                <div className="relative h-36 sm:h-40 overflow-hidden">
                   <img 
                     src={member.photo} 
                     alt={member.name}
@@ -150,28 +150,34 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
                     </p>
                   </div>
 
-                  {/* Contact Buttons */}
-                  <div className="flex gap-2">
-                    <Button
-                      className="flex-1"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleLinkedInClick(member.linkedin)}
-                      data-testid={`button-linkedin-${member.id}`}
-                    >
-                      <Linkedin className="h-4 w-4 mr-1" />
-                      LinkedIn
-                    </Button>
-                    <Button
-                      className="flex-1"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleEmailClick(member.email)}
-                      data-testid={`button-email-${member.id}`}
-                    >
-                      <Mail className="h-4 w-4 mr-1" />
-                      Email
-                    </Button>
+                  {/* Contact Info */}
+                  <div className="space-y-2">
+                    <div className="text-xs text-muted-foreground">
+                      <span className="font-medium">Email:</span> <span data-testid={`text-email-${member.id}`}>{member.email}</span>
+                    </div>
+                    
+                    <div className="flex gap-2">
+                      <Button
+                        className="flex-1"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleLinkedInClick(member.linkedin)}
+                        data-testid={`button-linkedin-${member.id}`}
+                      >
+                        <Linkedin className="h-4 w-4 mr-1" />
+                        LinkedIn
+                      </Button>
+                      <Button
+                        className="flex-1"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleEmailClick(member.email)}
+                        data-testid={`button-email-${member.id}`}
+                      >
+                        <Mail className="h-4 w-4 mr-1" />
+                        Email
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -196,6 +202,36 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
             <Calendar className="h-5 w-5 mr-2" />
             Book Your Meeting Now
           </Button>
+        </div>
+
+        {/* Dashboard Credits */}
+        <div className="text-center mt-8 p-4 bg-muted/30 rounded-lg border border-border/30">
+          <h4 className="font-medium text-sm mb-2 text-foreground">
+            Dashboard created by Rodrigo
+          </h4>
+          <p className="text-xs text-muted-foreground mb-3">
+            To include your event in this dashboard, please contact:
+          </p>
+          <div className="space-y-2 text-xs">
+            <div className="flex justify-center items-center gap-2">
+              <Mail className="h-3 w-3 text-muted-foreground" />
+              <span className="text-muted-foreground">Email:</span>
+              <span className="font-medium" data-testid="text-rodrigo-email">rodrigo@moicdigital.com</span>
+            </div>
+            <div className="flex justify-center items-center gap-2">
+              <Linkedin className="h-3 w-3 text-muted-foreground" />
+              <span className="text-muted-foreground">LinkedIn:</span>
+              <Button
+                variant="link"
+                size="sm"
+                className="p-0 h-auto text-xs underline"
+                onClick={() => window.open("https://br.linkedin.com/in/rodrigoschneiderscofano", "_blank")}
+                data-testid="button-rodrigo-linkedin"
+              >
+                rodrigoschneiderscofano
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
