@@ -42,13 +42,8 @@ export default function Header({ onMenuClick, onSearchClick, onFilterClick }: He
           />
         </div>
 
-        {/* Title - Responsive with Better Spacing */}
-        <div className="flex-1 min-w-0 mx-1 sm:mx-4 md:mx-6">
-          <h1 className="font-display font-semibold text-xs sm:text-sm md:text-lg lg:text-xl text-foreground text-center md:text-left lg:text-center truncate">
-            <span className="hidden xs:inline">Singapore Side Events Dashboard</span>
-            <span className="xs:hidden">Singapore Events</span>
-          </h1>
-        </div>
+        {/* Spacer */}
+        <div className="flex-1"></div>
 
         {/* Actions */}
         <div className="flex items-center gap-2">
