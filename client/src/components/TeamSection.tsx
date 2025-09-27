@@ -222,9 +222,9 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
               <Linkedin className="h-3 w-3 text-muted-foreground" />
               <span className="text-muted-foreground">LinkedIn:</span>
               <Button
-                variant="link"
+                variant="ghost"
                 size="sm"
-                className="p-0 h-auto text-xs underline"
+                className="p-0 h-auto text-xs underline hover:no-underline"
                 onClick={() => window.open("https://br.linkedin.com/in/rodrigoschneiderscofano", "_blank")}
                 data-testid="button-rodrigo-linkedin"
               >
