@@ -19,11 +19,13 @@ import FilterSidebar from "./FilterSidebar";
 import EventCard from "./EventCard";
 import InteractiveMap from "./InteractiveMap";
 import TimelineVisualization from "./TimelineVisualization";
+import TeamSection from "./TeamSection";
 
 // Import mock images
 import rooftopImage from "@assets/generated_images/Rooftop_networking_venue_Singapore_9080e299.png";
 import ballroomImage from "@assets/generated_images/VIP_summit_ballroom_venue_f137dde9.png";
 import conventionImage from "@assets/generated_images/Marina_Bay_convention_center_9d66ffba.png";
+import moicLogo from "@assets/MOIC_Logo_Blue_1758993398796.png";
 
 type ViewMode = 'grid' | 'list' | 'map' | 'timeline';
 
@@ -318,29 +320,72 @@ export default function DashboardLayout() {
         </div>
       </div>
 
+      {/* Team Section */}
+      <TeamSection />
+
       {/* Footer */}
       <footer className="bg-card border-t border-border py-8 mt-12">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-center md:text-left">
-              <p className="text-sm text-muted-foreground">
-                Powered by <span className="font-semibold text-primary">MOIC Digital</span>
-              </p>
-              <p className="text-xs text-muted-foreground">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="text-center lg:text-left">
+              <div className="flex items-center justify-center lg:justify-start gap-2 mb-2">
+                <img 
+                  src={moicLogo} 
+                  alt="MOIC Digital" 
+                  className="h-6 w-auto"
+                  data-testid="img-footer-moic-logo"
+                />
+                <span className="font-semibold text-primary text-lg">MOIC Digital</span>
+              </div>
+              <p className="text-sm text-muted-foreground mb-2">
                 Professional Web3 & Crypto Technology Solutions
               </p>
+              <p className="text-xs text-muted-foreground">
+                Building the future of decentralized technology
+              </p>
             </div>
-            <div className="flex items-center gap-4">
-              <Button variant="ghost" size="sm" data-testid="button-contact">
-                Contact Us
-              </Button>
-              <Button variant="ghost" size="sm" data-testid="button-services">
-                Our Services
-              </Button>
-              <Button variant="outline" size="sm" data-testid="button-powered-by">
-                Powered by MOIC
+            
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <div className="flex items-center gap-3">
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => window.open("https://www.moicdigital.com/", "_blank")}
+                  data-testid="button-moic-website"
+                >
+                  Visit Our Website
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => window.open("https://cal.com/carolina-moic/moic-site?month=2025-10", "_blank")}
+                  data-testid="button-book-meeting"
+                >
+                  Book a Meeting
+                </Button>
+              </div>
+              
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.open("https://www.moicdigital.com/", "_blank")}
+                data-testid="button-powered-by"
+              >
+                <img 
+                  src={moicLogo} 
+                  alt="MOIC Digital" 
+                  className="h-4 w-auto mr-2"
+                />
+                MOIC Digital
               </Button>
             </div>
+          </div>
+          
+          {/* Additional Footer Info */}
+          <div className="mt-6 pt-6 border-t border-border/50 text-center">
+            <p className="text-xs text-muted-foreground">
+              © 2024 MOIC Digital. Professional dashboard showcasing Token2049 Singapore side events.
+            </p>
           </div>
         </div>
       </footer>
