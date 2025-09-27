@@ -1,0 +1,349 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Search, 
+  Grid3X3, 
+  List, 
+  Map,
+  BarChart3,
+  Filter,
+  SlidersHorizontal,
+  X
+} from "lucide-react";
+import Header from "./Header";
+import HeroSection from "./HeroSection";
+import SearchBar from "./SearchBar";
+import FilterSidebar from "./FilterSidebar";
+import EventCard from "./EventCard";
+import InteractiveMap from "./InteractiveMap";
+import TimelineVisualization from "./TimelineVisualization";
+
+// Import mock images
+import rooftopImage from "@assets/generated_images/Rooftop_networking_venue_Singapore_9080e299.png";
+import ballroomImage from "@assets/generated_images/VIP_summit_ballroom_venue_f137dde9.png";
+import conventionImage from "@assets/generated_images/Marina_Bay_convention_center_9d66ffba.png";
+
+type ViewMode = 'grid' | 'list' | 'map' | 'timeline';
+
+export default function DashboardLayout() {
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
+  const [showFilters, setShowFilters] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [savedEvents, setSavedEvents] = useState<Set<string>>(new Set());
+
+  // todo: remove mock functionality - this should come from real API
+  const mockEvents = [
+    {
+      id: "1",
+      title: "Crypto Venture Capital Night - Exclusive Networking Session",
+      date: "Sep 30, 2024",
+      startTime: "7:00 PM",
+      endTime: "11:00 PM",
+      venue: "Marina Bay Rooftop",
+      address: "10 Bayfront Ave, Marina Bay Sands, Singapore",
+      cost: { type: 'free' as const },
+      category: "Networking",
+      featured: true,
+      attendees: 150,
+      image: rooftopImage,
+      registrationUrl: "https://luma.com/example"
+    },
+    {
+      id: "2", 
+      title: "DeFi Summit 2024: The Future of Decentralized Finance",
+      date: "Oct 1, 2024",
+      startTime: "9:00 AM",
+      endTime: "5:00 PM",
+      venue: "Raffles Hotel Grand Ballroom",
+      address: "1 Beach Rd, Raffles Hotel, Singapore",
+      cost: { type: 'paid' as const, price: "$199" },
+      category: "Summit",
+      attendees: 300,
+      image: ballroomImage,
+      registrationUrl: "https://luma.com/example2"
+    },
+    {
+      id: "3",
+      title: "Web3 Developer Workshop - Build on Ethereum & Solana",
+      date: "Oct 2, 2024", 
+      startTime: "2:00 PM",
+      endTime: "6:00 PM",
+      venue: "Marina Bay Convention Center",
+      address: "Marina Bay Convention Centre, Singapore",
+      cost: { type: 'vip' as const, price: "$499" },
+      category: "Technical",
+      attendees: 80,
+      image: conventionImage,
+      registrationUrl: "https://luma.com/example3"
+    },
+    {
+      id: "4",
+      title: "Blockchain Investment Forum - Meet Top VCs",
+      date: "Oct 1, 2024",
+      startTime: "11:00 AM", 
+      endTime: "3:00 PM",
+      venue: "Fullerton Hotel Singapore",
+      address: "1 Fullerton Square, Singapore",
+      cost: { type: 'paid' as const, price: "$299" },
+      category: "VIP",
+      featured: true,
+      attendees: 75,
+      image: ballroomImage,
+      registrationUrl: "https://luma.com/example4"
+    },
+    {
+      id: "5",
+      title: "NFT & Digital Art Showcase - Interactive Exhibition",
+      date: "Sep 30, 2024",
+      startTime: "3:00 PM",
+      endTime: "8:00 PM", 
+      venue: "Esplanade Theatres",
+      address: "1 Esplanade Dr, Singapore",
+      cost: { type: 'free' as const },
+      category: "Entertainment",
+      attendees: 200,
+      image: conventionImage,
+      registrationUrl: "https://luma.com/example5"
+    },
+    {
+      id: "6",
+      title: "Startup Pitch Competition - Win $100K Funding",
+      date: "Oct 3, 2024",
+      startTime: "10:00 AM",
+      endTime: "4:00 PM",
+      venue: "One Raffles Quay",
+      address: "1 Raffles Quay, North Tower, Singapore",
+      cost: { type: 'free' as const },
+      category: "Demo",
+      attendees: 120,
+      image: rooftopImage,
+      registrationUrl: "https://luma.com/example6"
+    }
+  ];
+
+  const handleSaveEvent = (eventId: string) => {
+    const newSavedEvents = new Set(savedEvents);
+    if (newSavedEvents.has(eventId)) {
+      newSavedEvents.delete(eventId);
+    } else {
+      newSavedEvents.add(eventId);
+    }
+    setSavedEvents(newSavedEvents);
+    console.log(`Event ${eventId} ${savedEvents.has(eventId) ? 'unsaved' : 'saved'}`);
+  };
+
+  const handleShareEvent = (eventId: string) => {
+    console.log(`Sharing event ${eventId}`);
+    // todo: remove mock functionality - implement real sharing
+  };
+
+  const handleRegisterEvent = (url: string) => {
+    console.log(`Opening registration: ${url}`);
+    // todo: remove mock functionality - implement real registration
+  };
+
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+    console.log(`Searching for: ${query}`);
+  };
+
+  const renderViewModeButton = (mode: ViewMode, icon: React.ReactNode, label: string) => (
+    <Button
+      key={mode}
+      variant={viewMode === mode ? 'default' : 'outline'}
+      size="sm"
+      onClick={() => setViewMode(mode)}
+      className="flex items-center gap-2"
+      data-testid={`button-view-${mode}`}
+    >
+      {icon}
+      <span className="hidden md:inline">{label}</span>
+    </Button>
+  );
+
+  const renderEvents = () => {
+    switch (viewMode) {
+      case 'grid':
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="events-grid">
+            {mockEvents.map((event) => (
+              <EventCard
+                key={event.id}
+                {...event}
+                isSaved={savedEvents.has(event.id)}
+                onSave={handleSaveEvent}
+                onShare={handleShareEvent}
+                onRegister={handleRegisterEvent}
+              />
+            ))}
+          </div>
+        );
+      case 'list':
+        return (
+          <div className="space-y-4" data-testid="events-list">
+            {mockEvents.map((event) => (
+              <div key={event.id} className="bg-card rounded-lg border p-4 hover-elevate">
+                <div className="flex items-start gap-4">
+                  <img 
+                    src={event.image} 
+                    alt={event.venue}
+                    className="w-24 h-24 object-cover rounded-lg flex-shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="font-semibold text-lg">{event.title}</h3>
+                      <Badge variant={event.cost.type === 'free' ? 'secondary' : 'outline'}>
+                        {event.cost.type === 'free' ? 'Free' : event.cost.price}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-2">
+                      {event.date} • {event.startTime} - {event.endTime}
+                    </p>
+                    <p className="text-sm text-muted-foreground mb-3">{event.venue}</p>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline">{event.category}</Badge>
+                      <span className="text-xs text-muted-foreground">
+                        {event.attendees}+ attendees
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+      case 'map':
+        return <InteractiveMap className="min-h-[500px]" />;
+      case 'timeline':
+        return <TimelineVisualization className="min-h-[400px]" />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <Header 
+        onMenuClick={() => setShowFilters(!showFilters)}
+        onSearchClick={() => console.log('Search clicked')}
+        onFilterClick={() => setShowFilters(!showFilters)}
+      />
+
+      {/* Hero Section */}
+      <HeroSection />
+
+      {/* Main Content */}
+      <div className="container mx-auto px-4 md:px-6 py-8">
+        <div className="flex gap-6">
+          {/* Sidebar Filters - Desktop */}
+          <div className={`hidden lg:block w-80 flex-shrink-0 ${showFilters ? 'block' : 'hidden lg:block'}`}>
+            <div className="sticky top-24">
+              <FilterSidebar />
+            </div>
+          </div>
+
+          {/* Mobile Filter Overlay */}
+          {showFilters && (
+            <div className="lg:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm">
+              <div className="fixed inset-y-0 left-0 w-80 bg-background border-r border-border overflow-y-auto">
+                <FilterSidebar onClose={() => setShowFilters(false)} />
+              </div>
+            </div>
+          )}
+
+          {/* Main Content Area */}
+          <div className="flex-1 min-w-0">
+            {/* Search and View Controls */}
+            <div className="mb-6 space-y-4">
+              {/* Search Bar */}
+              <div className="max-w-2xl">
+                <SearchBar onSearch={handleSearch} />
+              </div>
+
+              {/* View Controls */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowFilters(!showFilters)}
+                    className="lg:hidden"
+                    data-testid="button-toggle-filters"
+                  >
+                    <SlidersHorizontal className="h-4 w-4 mr-2" />
+                    Filters
+                    <Badge variant="secondary" className="ml-2">3</Badge>
+                  </Button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {renderViewModeButton('grid', <Grid3X3 className="h-4 w-4" />, 'Grid')}
+                  {renderViewModeButton('list', <List className="h-4 w-4" />, 'List')}
+                  {renderViewModeButton('map', <Map className="h-4 w-4" />, 'Map')}
+                  {renderViewModeButton('timeline', <BarChart3 className="h-4 w-4" />, 'Timeline')}
+                </div>
+              </div>
+
+              {/* Results Info */}
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span data-testid="text-results-count">
+                  Showing {mockEvents.length} of 200+ events
+                </span>
+                <div className="flex items-center gap-4">
+                  <span>{savedEvents.size} events saved</span>
+                  <Button variant="ghost" size="sm" data-testid="button-export">
+                    Export Calendar
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Events Display */}
+            <div className="mb-8">
+              {renderEvents()}
+            </div>
+
+            {/* Load More */}
+            {viewMode === 'grid' || viewMode === 'list' ? (
+              <div className="text-center">
+                <Button variant="outline" size="lg" data-testid="button-load-more">
+                  Load More Events
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-card border-t border-border py-8 mt-12">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-center md:text-left">
+              <p className="text-sm text-muted-foreground">
+                Powered by <span className="font-semibold text-primary">MOIC Digital</span>
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Professional Web3 & Crypto Technology Solutions
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="sm" data-testid="button-contact">
+                Contact Us
+              </Button>
+              <Button variant="ghost" size="sm" data-testid="button-services">
+                Our Services
+              </Button>
+              <Button variant="outline" size="sm" data-testid="button-powered-by">
+                Powered by MOIC
+              </Button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
