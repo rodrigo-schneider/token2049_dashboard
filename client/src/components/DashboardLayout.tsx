@@ -421,7 +421,6 @@ export default function DashboardLayout() {
                   className="h-6 w-auto"
                   data-testid="img-footer-moic-logo"
                 />
-                <span className="font-semibold text-primary text-lg">MOIC Digital</span>
               </div>
               <p className="text-sm text-muted-foreground italic mb-3">
                 Strategy and marketing that create unstoppable waves
