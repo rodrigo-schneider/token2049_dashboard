@@ -160,11 +160,15 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
                     <div className="flex items-center gap-2">
                       <Linkedin className="h-3 w-3 text-muted-foreground" />
                       <span className="text-muted-foreground">LinkedIn:</span>
-                      <span className="font-medium" data-testid={`text-linkedin-${member.id}`}>
-                        {member.id === 'pedro' ? 'pedro-veiga-726592226' : 
-                         member.id === 'carolina' ? 'carolina-isoppo-b68610192' : 
-                         'victor-cioffi-15218b213'}
-                      </span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="p-0 h-auto text-xs font-medium text-foreground underline hover:no-underline"
+                        onClick={() => handleLinkedInClick(member.linkedin)}
+                        data-testid={`button-linkedin-${member.id}`}
+                      >
+                        Connect
+                      </Button>
                     </div>
                   </div>
                 </div>
