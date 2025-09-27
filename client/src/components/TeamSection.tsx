@@ -29,15 +29,6 @@ interface TeamSectionProps {
 export default function TeamSection({ className = "" }: TeamSectionProps) {
   const teamMembers: TeamMember[] = [
     {
-      id: "carolina",
-      name: "Carolina Isoppo",
-      role: "Business Development Representative",
-      photo: carolinaPhoto,
-      description: "Leading business development initiatives and partner relationships in the Web3 space.",
-      linkedin: "https://br.linkedin.com/in/carolina-isoppo-b68610192/pt",
-      email: "carolina@moicdigital.com"
-    },
-    {
       id: "pedro",
       name: "Pedro Veiga",
       role: "Co-Founder",
@@ -45,6 +36,15 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
       description: "Co-founder driving MOIC Digital's technical vision and Web3 innovation strategy.",
       linkedin: "https://br.linkedin.com/in/pedro-veiga-726592226",
       email: "pedro@moicdigital.com"
+    },
+    {
+      id: "carolina",
+      name: "Carolina Isoppo",
+      role: "Business Development Representative",
+      photo: carolinaPhoto,
+      description: "Leading business development initiatives and partner relationships in the Web3 space.",
+      linkedin: "https://br.linkedin.com/in/carolina-isoppo-b68610192/pt",
+      email: "carolina@moicdigital.com"
     },
     {
       id: "victor",
