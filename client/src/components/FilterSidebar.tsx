@@ -18,15 +18,32 @@ import { useState } from "react";
 interface FilterSidebarProps {
   onClose?: () => void;
   className?: string;
+  onFilterChange?: (filterType: string, value: any) => void;
+  activeFilters?: {
+    freeOnly: boolean;
+    regions: string[];
+    categories: string[];
+    priceRanges: string[];
+  };
 }
 
-export default function FilterSidebar({ onClose, className = "" }: FilterSidebarProps) {
-  // todo: remove mock functionality - these should be real filter states
-  const [freeEventsOnly, setFreeEventsOnly] = useState(false);
-  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
+export default function FilterSidebar({ 
+  onClose, 
+  className = "",
+  onFilterChange,
+  activeFilters = {
+    freeOnly: false,
+    regions: [],
+    categories: [],
+    priceRanges: []
+  }
+}: FilterSidebarProps) {
+  // Use props or local state as fallback
+  const freeEventsOnly = activeFilters.freeOnly;
+  const selectedRegions = activeFilters.regions;
+  const selectedCategories = activeFilters.categories;
+  const selectedPriceRanges = activeFilters.priceRanges;
   const [selectedTimeSlots, setSelectedTimeSlots] = useState<string[]>([]);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [selectedPriceRanges, setSelectedPriceRanges] = useState<string[]>([]);
 
   const regions = [
     "Marina Bay", "Orchard", "CBD", "Sentosa", "Raffles Place", "Clarke Quay"
@@ -44,20 +61,17 @@ export default function FilterSidebar({ onClose, className = "" }: FilterSidebar
     "Free", "Under $50", "$50-200", "$200-500", "$500+"
   ];
 
-  const toggleFilter = (item: string, currentList: string[], setter: (list: string[]) => void) => {
-    if (currentList.includes(item)) {
-      setter(currentList.filter(i => i !== item));
-    } else {
-      setter([...currentList, item]);
-    }
+  const toggleFilter = (filterType: string, item: string) => {
+    onFilterChange?.(filterType, item);
+    console.log(`Toggling filter: ${filterType} - ${item}`);
   };
 
   const clearAllFilters = () => {
-    setFreeEventsOnly(false);
-    setSelectedRegions([]);
+    onFilterChange?.('freeOnly', false);
+    activeFilters.regions.forEach(region => onFilterChange?.('regions', region));
+    activeFilters.categories.forEach(category => onFilterChange?.('categories', category));
+    activeFilters.priceRanges.forEach(price => onFilterChange?.('priceRanges', price));
     setSelectedTimeSlots([]);
-    setSelectedCategories([]);
-    setSelectedPriceRanges([]);
     console.log('All filters cleared');
   };
 
@@ -117,7 +131,7 @@ export default function FilterSidebar({ onClose, className = "" }: FilterSidebar
             <Switch
               id="free-events"
               checked={freeEventsOnly}
-              onCheckedChange={setFreeEventsOnly}
+              onCheckedChange={(checked) => onFilterChange?.('freeOnly', checked)}
               data-testid="switch-free-events"
             />
           </div>
@@ -154,7 +168,7 @@ export default function FilterSidebar({ onClose, className = "" }: FilterSidebar
                 key={region}
                 variant={selectedRegions.includes(region) ? "default" : "outline"}
                 className="cursor-pointer hover-elevate"
-                onClick={() => toggleFilter(region, selectedRegions, setSelectedRegions)}
+                onClick={() => toggleFilter('regions', region)}
                 data-testid={`badge-region-${region.toLowerCase().replace(' ', '-')}`}
               >
                 {region}
@@ -177,7 +191,14 @@ export default function FilterSidebar({ onClose, className = "" }: FilterSidebar
                 key={slot}
                 variant={selectedTimeSlots.includes(slot) ? "default" : "outline"}
                 className="cursor-pointer hover-elevate w-full justify-center"
-                onClick={() => toggleFilter(slot, selectedTimeSlots, setSelectedTimeSlots)}
+                onClick={() => {
+                  if (selectedTimeSlots.includes(slot)) {
+                    setSelectedTimeSlots(selectedTimeSlots.filter(s => s !== slot));
+                  } else {
+                    setSelectedTimeSlots([...selectedTimeSlots, slot]);
+                  }
+                  console.log(`Time slot toggled: ${slot}`);
+                }}
                 data-testid={`badge-timeslot-${slot.split(' ')[0].toLowerCase()}`}
               >
                 {slot}
@@ -200,7 +221,7 @@ export default function FilterSidebar({ onClose, className = "" }: FilterSidebar
                 key={category}
                 variant={selectedCategories.includes(category) ? "default" : "outline"}
                 className="cursor-pointer hover-elevate"
-                onClick={() => toggleFilter(category, selectedCategories, setSelectedCategories)}
+                onClick={() => toggleFilter('categories', category)}
                 data-testid={`badge-category-${category.toLowerCase()}`}
               >
                 {category}
@@ -223,7 +244,7 @@ export default function FilterSidebar({ onClose, className = "" }: FilterSidebar
                 key={range}
                 variant={selectedPriceRanges.includes(range) ? "default" : "outline"}
                 className="cursor-pointer hover-elevate w-full justify-center"
-                onClick={() => toggleFilter(range, selectedPriceRanges, setSelectedPriceRanges)}
+                onClick={() => toggleFilter('priceRanges', range)}
                 data-testid={`badge-price-${range.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
               >
                 {range}

@@ -34,6 +34,12 @@ export default function DashboardLayout() {
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [savedEvents, setSavedEvents] = useState<Set<string>>(new Set());
+  const [activeFilters, setActiveFilters] = useState({
+    freeOnly: false,
+    regions: [] as string[],
+    categories: [] as string[],
+    priceRanges: [] as string[]
+  });
 
   // todo: remove mock functionality - this should come from real API
   const mockEvents = [
@@ -151,6 +157,72 @@ export default function DashboardLayout() {
     console.log(`Searching for: ${query}`);
   };
 
+  const handleFilterChange = (filterType: string, value: any) => {
+    setActiveFilters(prev => {
+      const newFilters = { ...prev };
+      switch (filterType) {
+        case 'freeOnly':
+          newFilters.freeOnly = value;
+          break;
+        case 'regions':
+          if (newFilters.regions.includes(value)) {
+            newFilters.regions = newFilters.regions.filter(r => r !== value);
+          } else {
+            newFilters.regions = [...newFilters.regions, value];
+          }
+          break;
+        case 'categories':
+          if (newFilters.categories.includes(value)) {
+            newFilters.categories = newFilters.categories.filter(c => c !== value);
+          } else {
+            newFilters.categories = [...newFilters.categories, value];
+          }
+          break;
+        case 'priceRanges':
+          if (newFilters.priceRanges.includes(value)) {
+            newFilters.priceRanges = newFilters.priceRanges.filter(p => p !== value);
+          } else {
+            newFilters.priceRanges = [...newFilters.priceRanges, value];
+          }
+          break;
+      }
+      console.log(`Filter changed - ${filterType}:`, value, 'New filters:', newFilters);
+      return newFilters;
+    });
+  };
+
+  // Filter events based on active filters
+  const filteredEvents = mockEvents.filter(event => {
+    // Free events filter
+    if (activeFilters.freeOnly && event.cost.type !== 'free') {
+      return false;
+    }
+    
+    // Search query filter
+    if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
+        !event.venue.toLowerCase().includes(searchQuery.toLowerCase()) &&
+        !event.category.toLowerCase().includes(searchQuery.toLowerCase())) {
+      return false;
+    }
+    
+    // Region filter (simplified - based on venue)
+    if (activeFilters.regions.length > 0) {
+      const eventRegion = event.venue.toLowerCase().includes('marina bay') ? 'Marina Bay' :
+                         event.venue.toLowerCase().includes('orchard') ? 'Orchard' :
+                         event.venue.toLowerCase().includes('raffles') ? 'CBD' : 'Other';
+      if (!activeFilters.regions.includes(eventRegion)) {
+        return false;
+      }
+    }
+    
+    // Category filter
+    if (activeFilters.categories.length > 0 && !activeFilters.categories.includes(event.category)) {
+      return false;
+    }
+    
+    return true;
+  });
+
   const renderViewModeButton = (mode: ViewMode, icon: React.ReactNode, label: string) => (
     <Button
       key={mode}
@@ -170,7 +242,7 @@ export default function DashboardLayout() {
       case 'grid':
         return (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="events-grid">
-            {mockEvents.map((event) => (
+            {filteredEvents.map((event) => (
               <EventCard
                 key={event.id}
                 {...event}
@@ -185,7 +257,7 @@ export default function DashboardLayout() {
       case 'list':
         return (
           <div className="space-y-4" data-testid="events-list">
-            {mockEvents.map((event) => (
+            {filteredEvents.map((event) => (
               <div key={event.id} className="bg-card rounded-lg border p-4 hover-elevate">
                 <div className="flex items-start gap-4">
                   <img 
@@ -243,15 +315,27 @@ export default function DashboardLayout() {
           {/* Sidebar Filters - Desktop */}
           <div className={`hidden lg:block w-80 flex-shrink-0 ${showFilters ? 'block' : 'hidden lg:block'}`}>
             <div className="sticky top-24">
-              <FilterSidebar />
+              <FilterSidebar onFilterChange={handleFilterChange} activeFilters={activeFilters} />
             </div>
           </div>
 
           {/* Mobile Filter Overlay */}
           {showFilters && (
-            <div className="lg:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm">
-              <div className="fixed inset-y-0 left-0 w-80 bg-background border-r border-border overflow-y-auto">
-                <FilterSidebar onClose={() => setShowFilters(false)} />
+            <div 
+              className="lg:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setShowFilters(false);
+                }
+              }}
+              data-testid="mobile-filter-overlay"
+            >
+              <div className="fixed inset-y-0 left-0 w-80 max-w-[80vw] bg-background border-r border-border overflow-y-auto shadow-xl">
+                <FilterSidebar 
+                  onClose={() => setShowFilters(false)} 
+                  onFilterChange={handleFilterChange} 
+                  activeFilters={activeFilters}
+                />
               </div>
             </div>
           )}
@@ -292,7 +376,7 @@ export default function DashboardLayout() {
               {/* Results Info */}
               <div className="flex items-center justify-between text-sm text-muted-foreground">
                 <span data-testid="text-results-count">
-                  Showing {mockEvents.length} of 200+ events
+                  Showing {filteredEvents.length} of 200+ events
                 </span>
                 <div className="flex items-center gap-4">
                   <span>{savedEvents.size} events saved</span>
