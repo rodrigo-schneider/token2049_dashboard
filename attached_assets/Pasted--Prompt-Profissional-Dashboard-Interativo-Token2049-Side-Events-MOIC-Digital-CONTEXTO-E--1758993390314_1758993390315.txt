@@ -1,0 +1,403 @@
+# Prompt Profissional: Dashboard Interativo Token2049 Side Events - MOIC Digital
+
+## **CONTEXTO E OBJETIVO**
+Criar um dashboard web interativo, moderno e impactante para eventos side do Token2049 Singapore, superando a experiência de uma planilha estática. O produto final deve posicionar a MOIC Digital como líder tecnológica no espaço crypto/Web3, impressionando potenciais clientes globais com uma interface profissional de nível enterprise.
+
+**🌍 IDIOMA OBRIGATÓRIO: TODO o conteúdo da página deve estar em INGLÊS - interface, textos, labels, botões, mensagens, tooltips, etc. Nenhum texto em português deve aparecer.**
+
+### **FONTE DOS DADOS**
+**IMPORTANTE**: Todos os eventos devem ser extraídos desta planilha do concorrente:
+**Link**: https://docs.google.com/spreadsheets/d/1qnmmyvFsvxOMcHVDRnNT9CKuiNjJnORT1pISOhMcoAM/edit?gid=0#gid=0
+
+**Instruções para extração**:
+- Acessar o link e copiar TODOS os eventos listados
+- Manter fidelidade aos dados originais (datas, horários, locais, links)
+- Organizar cronologicamente por data/horário
+- Preservar categorização entre eventos "Featured" e eventos regulares
+- Incluir todas as informações disponíveis: local, custo, link de registro
+
+---
+
+## **🎯 DIFERENCIADORES CRÍTICOS PARA AGREGAR VALOR**
+
+**PROBLEMAS IDENTIFICADOS na planilha concorrente que NOSSO dashboard deve resolver:**
+
+### **1. 📍 Visualização Geográfica Inexistente**
+- **Problema**: Impossível ver localização dos eventos em mapa
+- **Nossa Solução**: Mapa interativo com clusters de eventos por região
+- **Valor agregado**: Usuários podem planejar trajetos e escolher eventos por proximidade
+
+### **2. 💰 Filtro Free/Paid Ausente** 
+- **Problema**: Não há como filtrar eventos gratuitos vs. pagos facilmente
+- **Nossa Solução**: Toggle claro "Free Events" / "Premium Events" / "All Events"
+- **Valor agregado**: Usuários encontram eventos dentro do orçamento instantaneamente
+
+### **3. ⏰ Distribuição de Horários Confusa**
+- **Problema**: Impossível visualizar conflitos de horários ou padrões temporais
+- **Nossa Solução**: Timeline visual + grade de horários + indicadores de conflito
+- **Valor agregado**: Planejamento otimizado da agenda pessoal
+
+### **4. 📱 Experiência Mobile Deficiente**
+- **Problema**: Planilha inutilizável em dispositivos móveis
+- **Nossa Solução**: Interface mobile-first responsiva e touch-friendly
+- **Valor agregado**: Acesso completo durante o evento via smartphone
+
+### **FILTROS OBRIGATÓRIOS DE ALTO VALOR:**
+```
+🏙️ REGIÃO/ÁREA: Marina Bay, Orchard, CBD, Sentosa, etc.
+⏱️ HORÁRIO: Morning (6-12h), Afternoon (12-18h), Evening (18-24h), Late Night (24h+)
+💵 CUSTO: Free, Under $50, $50-200, $200+, VIP/Premium
+📅 DATA: Single day picker + multi-day view
+🏷️ CATEGORIA: Networking, Summit, Demo Day, VIP, Entertainment, Technical
+```
+
+---
+
+## **ESPECIFICAÇÕES TÉCNICAS DE UI/UX**
+
+### **Design System & Identidade Visual**
+- **Paleta de cores híbrida**: Combinar brand kit da MOIC Digital com cores oficiais do Token2049
+- **Tipografia**: Fonte moderna, legível (sugestão: Inter/Poppins para textos, fonte display para títulos)
+- **Logo placement**: MOIC Digital em destaque + logo Token2049 como co-branding
+- **Estilo visual**: Clean, minimalista, com elementos premium (glassmorphism, subtle shadows, gradients suaves)
+
+### **Arquitetura da Informação**
+```
+Header: MOIC Digital + Token2049 logos, navigation, main filters
+Hero Section: Countdown timer + key statistics
+Main Dashboard: Events grid/list with advanced filtering
+Sidebar: Detailed filters + interactive map
+Footer: MOIC Digital information + CTAs
+```
+
+**Exemplos de textos obrigatórios em inglês**:
+- "TOKEN2049 Singapore Side Events Dashboard"
+- "Filter Events", "All Events", "Featured Events"
+- "Free Events", "Premium Events", "VIP Access"
+- "Save Event", "Add to Calendar", "Share Event"
+- "Powered by MOIC Digital", "Contact Us", "Our Services"
+
+### **Componentes Interativos Avançados**
+1. **Filtros inteligentes em tempo real**:
+   - Por data (calendar picker visual)
+   - Por tipo de evento (tags coloridas)
+   - Por localização (mapa integrado)
+   - Por custo (range slider)
+   - Por horário (timeline visual)
+
+2. **Cards de eventos premium**:
+   - Design tipo "Netflix cards" com hover effects
+   - Imagens de background dos venues
+   - Status indicators (Gratuito/Pago/Sold Out/VIP)
+   - Quick actions (Save, Share, Calendar export)
+
+3. **Visualizações de dados**:
+   - Timeline interativa dos eventos
+   - Mapa de calor por localizações
+   - Gráficos de distribuição (tipos, custos, horários)
+   - Analytics em tempo real (eventos mais populares)
+
+---
+
+## **FUNCIONALIDADES TÉCNICAS OBRIGATÓRIAS**
+
+### **Performance & Responsividade**
+- **🚨 MOBILE-FIRST OBRIGATÓRIO**: Prioridade absoluta para dispositivos móveis (80% dos usuários durante eventos)
+- **Breakpoints críticos**: 320px (mobile), 768px (tablet), 1024px (desktop)
+- **Touch-friendly**: Botões mínimo 44px, gestos swipe para navegação
+- **Loading states** elegantes com skeleton screens
+- **Lazy loading** para imagens e componentes pesados
+- **PWA capabilities** (installable, offline-ready)
+- **Offline mode**: Cache de eventos favoritos para acesso sem internet
+
+### **🔥 FUNCIONALIDADES MOBILE ESPECÍFICAS**:
+- **Quick filters bar** sempre visível no topo mobile
+- **Swipe cards** para navegação entre eventos
+- **One-thumb navigation** - todos os controles acessíveis com polegar
+- **GPS integration** - mostrar distância atual até eventos
+- **Native sharing** - compartilhar via WhatsApp, Telegram, etc.
+- **Add to phone calendar** com um toque
+
+### **Funcionalidades Avançadas**
+- **Search inteligente** com autocomplete e suggestions
+- **Bookmarking system** para eventos favoritos
+- **Calendar integration** (Google Calendar, Outlook, Apple)
+- **Social sharing** otimizado para cada plataforma
+- **QR codes** para acesso mobile rápido
+- **Export capabilities** (PDF agenda, CSV, iCal)
+
+### **Micro-interações e Animações**
+- **Smooth transitions** entre states
+- **Hover effects** sofisticados nos cards
+- **Loading animations** branded
+- **Scroll-triggered animations** (AOS/Framer Motion)
+- **Parallax effects** sutis no hero section
+
+---
+
+## **DADOS E ESTRUTURA**
+
+### **Processamento da Planilha Fonte**
+**Estrutura Original Identificada**:
+- **Seção Featured Events** (linhas 4-9): Eventos em destaque no topo
+- **Eventos por Data**: Organizados cronologicamente de 29/09 a 03/10
+- **Colunas**: Date | DOW | Start Time | End Time | Event Name | Location | Cost | Link
+
+**Transformação Necessária**:
+1. **Extrair todos os ~200+ eventos** da planilha
+2. **Categorizar automaticamente** eventos featured vs. regulares
+3. **Normalizar dados**:
+   - Converter horários para formato 24h
+   - Padronizar custos (Free, US$X, Range)
+   - Geocodificar endereços quando possível
+   - Categorizar por tipo de evento (networking, summit, VIP, demo, etc.)
+
+### **Schema dos Eventos** (baseado na estrutura da planilha):
+### **📊 Processamento da Planilha → JSON Estático**
+
+**Workflow de Conversão**:
+1. **Extração manual** da planilha Google Sheets
+2. **Conversão automática** para JSON otimizado
+3. **Geocoding batch** dos endereços (uma única vez)
+4. **Categorização inteligente** por keywords nos títulos
+5. **Validação de dados** e cleanup
+6. **Compressão final** do JSON
+
+**Script de Processamento Sugerido**:
+```js
+// scripts/processEvents.js
+const processSpreadsheetToJSON = () => {
+  // 1. Parse da planilha
+  // 2. Normalize dados (horários, preços, endereços)
+  // 3. Geocode endereços para coordenadas
+  // 4. Categorize eventos automaticamente
+  // 5. Gere JSON final otimizado
+  // 6. Valide estrutura final
+}
+```
+
+**Tratamento de Dados Especiais da Planilha**:
+- **Localizações privadas** ("Please register to see exact location"): Mostrar região geral + indicador de "Private Venue"
+- **Links de registro**: Validar e categorizar por plataforma (Luma, Lu.ma, formulários próprios)
+- **Eventos multi-dia**: Tratar corretamente spans de datas (ex: 29/09 a 03/10)
+- **Custos variáveis** (ex: "US$0-40", "US$599-1299"): Criar ranges e filtros apropriados
+- **Geocoding**: Converter endereços em coordenadas lat/lng para o mapa
+- **Auto-categorização**: Classificar eventos por keywords (networking, summit, demo, VIP, etc.)
+
+```json
+{
+  "id": "unique_identifier",
+  "date": "2024-09-30",
+  "dayOfWeek": "Tuesday",
+  "startTime": "18:00",
+  "endTime": "22:00",
+  "title": "Event Name",
+  "description": "Event description",
+  "location": {
+    "venue": "Venue Name",
+    "address": "Full Address",
+    "coordinates": [lat, lng],
+    "isExactLocation": boolean
+  },
+  "cost": {
+    "type": "free|paid|vip",
+    "price": "$0-100",
+    "currency": "USD"
+  },
+  "category": "networking|summit|vip|demo|entertainment",
+  "registrationUrl": "https://...",
+  "organizer": "Company/Organization",
+  "capacity": "number or 'unlimited'",
+  "tags": ["blockchain", "AI", "DeFi", "networking"],
+  "featured": boolean,
+  "image": "event_image_url"
+}
+```
+
+---
+
+## **REQUIREMENTS DE EXPERIÊNCIA DO USUÁRIO**
+
+### **User Personas Principais**:
+1. **Executivos Crypto/Web3** (primary): Precisam de overview rápido e fácil booking
+2. **Investidores/VCs**: Focam em eventos exclusivos e networking de alto nível  
+3. **Desenvolvedores/Founders**: Interessados em technical talks e demos
+4. **Entusiastas Crypto**: Buscam eventos gratuitos e experiências sociais
+
+### **User Journey Otimizada**:
+```
+Landing → Quick Overview → Filter/Search → Event Details → Action (Save/Register) → Share
+```
+
+### **Accessibility & Idioma**:
+- **WCAG 2.1 AA compliance** completo
+- **Idioma principal**: Inglês (obrigatório para todo o conteúdo)
+- **Timezone handling** inteligente baseado na localização (Singapore timezone como padrão)
+- **High contrast mode** disponível
+- **Keyboard navigation** completa
+
+---
+
+## **DIFERENCIAÇÃO COMPETITIVA**
+
+### **🎯 SOLUÇÕES DIRETAS aos Problemas da Planilha Concorrente**:
+
+1. **🗺️ MAPA INTERATIVO INTELIGENTE**:
+   - Cluster de eventos por região (Marina Bay, Orchard, CBD, etc.)
+   - Visualização de densidade de eventos
+   - Rota otimizada entre eventos selecionados
+   - Indicação de transporte público próximo
+
+2. **💰 FILTRO FREE/PAID CRISTALINO**:
+   - Toggle visual destacado: "Free Events" vs "Premium Events"
+   - Badge de preço prominente em cada event card
+   - Ordenação por valor (Free first, cheapest first, etc.)
+   - Budget planner: "Show only events under $X"
+
+3. **⏰ TIMELINE VISUAL DE HORÁRIOS**:
+   - Grade temporal interativa mostrando todos os horários
+   - Indicadores de conflito (eventos simultâneos)
+   - Visualização de "busy periods" vs "quiet periods"
+   - Sugestão automática de agenda otimizada
+
+4. **📱 EXPERIÊNCIA MOBILE SUPERIOR**:
+   - Cards grandes e touch-friendly
+   - Navegação por gestos (swipe left/right entre dias)
+   - Filtros em bottom sheet mobile-native
+   - Quick actions sempre acessíveis
+
+### **Funcionalidades Únicas ADICIONAIS vs. Planilha**:
+5. **AI-powered recommendations** baseadas em interesses
+6. **Real-time updates** com notificações push
+7. **Networking matcher** - conectar pessoas com interesses similares
+8. **Weather integration** - informações climáticas para cada evento
+9. **Capacity tracker** - mostrar disponibilidade em tempo real
+10. **Social proof** - mostrar quantas pessoas salvaram cada evento
+
+### **Elementos de Autoridade MOIC Digital**:
+- **Case studies section** - projetos anteriores da MOIC
+- **Tech stack showcase** - demonstrar expertise técnica
+- **Client testimonials** integrados sutilmente
+- **Blog/insights section** sobre o mercado crypto
+- **CTAs estratégicos** para serviços da MOIC
+
+---
+
+## **ESPECIFICAÇÕES TÉCNICAS DE IMPLEMENTAÇÃO**
+
+### **⚡ ARQUITETURA DE ALTA PERFORMANCE (SEM BANCO DE DADOS)**:
+
+**🎯 OBJETIVO**: Aplicação ultra-leve para acesso instantâneo via link durante o evento
+
+**Stack Otimizado para Velocidade**:
+- **Frontend**: Next.js 14 + TypeScript + Tailwind CSS
+- **Arquitetura**: Static Site Generation (SSG) - 100% estático
+- **Dados**: JSON local (extraído da planilha uma única vez)
+- **State Management**: Zustand (mais leve que Redux)
+- **Animations**: Framer Motion (lazy-loaded)
+- **Maps**: Google Maps API ou Mapbox (com lazy loading)
+- **Charts**: Chart.js (bundle otimizado)
+- **Deploy**: Vercel (CDN global + otimizações automáticas)
+
+**🚀 Vantagens da Arquitetura Sem BD**:
+- **Loading < 1 segundo** (vs 3-5s com banco)
+- **Filtros instantâneos** (client-side, zero latência)
+- **100% offline** após primeiro carregamento
+- **Deploy automático** (git push = live em segundos)
+- **Custo zero** de infraestrutura
+- **Escala infinita** sem bottlenecks de servidor
+- **Zero configuração** de servidor/BD
+
+**📁 Estrutura de Dados Estática**:
+```json
+// /data/events.json (arquivo local)
+{
+  "lastUpdated": "2024-09-27T10:00:00Z",
+  "metadata": {
+    "totalEvents": 200,
+    "dateRange": "2024-09-29 to 2024-10-03",
+    "locations": ["Marina Bay", "Orchard", "CBD", "Sentosa"]
+  },
+  "events": [...todos os eventos da planilha convertidos...]
+}
+```
+
+### **🎯 Performance Targets AGRESSIVOS**:
+- **Lighthouse Score**: 98+ em todas as métricas
+- **First Contentful Paint**: <0.8s (ultra-fast)
+- **Time to Interactive**: <1.2s 
+- **Largest Contentful Paint**: <1.0s
+- **Cumulative Layout Shift**: <0.1
+- **Bundle Size**: <500KB total (gzipped)
+- **Core Web Vitals**: All Green + Perfect scores
+
+### **⚡ Otimizações Obrigatórias**:
+```js
+// Next.js otimizado para velocidade máxima
+export default {
+  output: 'export', // Static export - zero servidor
+  trailingSlash: true,
+  images: { unoptimized: true },
+  compress: true,
+  poweredByHeader: false,
+  experimental: {
+    optimizeCss: true,
+    optimizePackageImports: ['framer-motion', 'lucide-react']
+  }
+}
+```
+
+**Code Splitting Inteligente**:
+- Componentes pesados (mapa, gráficos) carregados sob demanda
+- Lazy loading para imagens de venues
+- Critical CSS inline para first paint
+- Preload de dados essenciais
+
+**🌐 Deploy Strategy**:
+- **Vercel**: Auto-deploy no git push
+- **CDN Global**: Edge locations mundialmente
+- **Compression**: Gzip + Brotli automático
+- **Caching**: Static assets com cache infinito
+- **URL**: Custom domain professional (ex: token2049.moicdigital.com)
+
+---
+
+## **DELIVERABLES ESPERADOS**
+
+1. **✅ Dashboard web completo** - 100% estático, ultra-rápido
+2. **📊 JSON de dados processados** - Planilha convertida e otimizada
+3. **🎨 Design system MOIC Digital** - Componentizado e documentado
+4. **📖 Documentação técnica** - Setup, deploy e manutenção
+5. **🧪 Testes automatizados** - Unit tests + E2E com Playwright
+6. **🔍 SEO otimization** - Meta tags, structured data, sitemap
+7. **📈 Analytics integration** - Google Analytics 4 + heatmaps
+8. **🚀 Deploy automático** - CI/CD pipeline para Vercel
+9. **📱 PWA configurado** - Service worker + offline functionality
+10. **⚡ Performance audit** - Lighthouse reports + otimizações
+
+---
+
+## **CRITÉRIOS DE SUCESSO & IMPACTO PARA MOIC DIGITAL**
+
+### **📊 Métricas de Valor Agregado**:
+- **User Engagement**: Tempo médio na página >3 minutos (vs. <30s na planilha)
+- **Feature Adoption**: >70% dos usuários usando filtros por região/horário/preço
+- **Mobile Usage**: >80% dos acessos via mobile com alta satisfação
+- **Conversion to MOIC**: CTAs para serviços MOIC Digital bem posicionados
+
+### **🚀 Posicionamento da MOIC Digital**:
+- **Visual Impact**: "Wow factor" imediato que impressiona stakeholders
+- **Usabilidade**: Navegação intuitiva, máximo 3 cliques para qualquer ação
+- **Performance**: Loading ultrarrápido, transições suaves
+- **Problem Solving**: Solução clara e superior aos problemas da planilha
+- **Technical Excellence**: Demonstração de capacidade técnica avançada
+- **User-Centric Design**: Foco na experiência real do usuário durante o evento
+
+### **💼 ROI para MOIC Digital**:
+- **Lead Generation**: Dashboard como showcase para capturar leads qualificados
+- **Brand Authority**: Posicionamento como líder em UX/UI para Web3
+- **Case Study Material**: Projeto de referência para novos clientes
+- **Diferenciação**: Claramente superior à solução concorrente
+- **Escalabilidade**: Template replicável para outros eventos/mercados
+
+**O resultado deve ser uma showcase piece que demonstre a excelência técnica da MOIC Digital, resolvendo problemas reais dos usuários e posicionando a empresa como parceira premium para projetos Web3 enterprise-grade.**
