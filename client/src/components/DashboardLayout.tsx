@@ -408,11 +408,11 @@ export default function DashboardLayout() {
       <TeamSection />
 
       {/* Footer */}
-      <footer className="bg-card border-t border-border py-8 mt-12">
+      <footer className="bg-card border-t border-border py-6 mt-12">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="text-center lg:text-left">
-              <div className="flex items-center justify-center lg:justify-start gap-2 mb-2">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
                 <img 
                   src={moicLogo} 
                   alt="MOIC Digital" 
@@ -421,54 +421,35 @@ export default function DashboardLayout() {
                 />
                 <span className="font-semibold text-primary text-lg">MOIC Digital</span>
               </div>
-              <p className="text-sm text-muted-foreground mb-2">
-                Professional Web3 & Crypto Technology Solutions
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Building the future of decentralized technology
+              <p className="text-sm text-muted-foreground italic">
+                Strategy and marketing that create unstoppable waves
               </p>
             </div>
             
-            <div className="flex flex-col sm:flex-row items-center gap-4">
-              <div className="flex items-center gap-3">
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={() => window.open("https://www.moicdigital.com/", "_blank")}
-                  data-testid="button-moic-website"
-                >
-                  Visit Our Website
-                </Button>
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={() => window.open("https://cal.com/carolina-moic/moic-site?month=2025-10", "_blank")}
-                  data-testid="button-book-meeting"
-                >
-                  Book a Meeting
-                </Button>
-              </div>
-              
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => window.open("https://www.moicdigital.com/", "_blank")}
+                data-testid="button-moic-website"
+              >
+                Visit Our Website
+              </Button>
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open("https://www.moicdigital.com/", "_blank")}
-                data-testid="button-powered-by"
+                onClick={() => window.open("https://cal.com/carolina-moic/moic-site?month=2025-10", "_blank")}
+                data-testid="button-book-meeting"
               >
-                <img 
-                  src={moicLogo} 
-                  alt="MOIC Digital" 
-                  className="h-4 w-auto mr-2"
-                />
-                MOIC Digital
+                Book a Meeting
               </Button>
             </div>
           </div>
           
-          {/* Additional Footer Info */}
-          <div className="mt-6 pt-6 border-t border-border/50 text-center">
+          {/* Copyright */}
+          <div className="mt-4 pt-4 border-t border-border/50 text-center">
             <p className="text-xs text-muted-foreground">
-              © 2024 MOIC Digital. Professional dashboard showcasing Token2049 Singapore side events.
+              © 2025 MOIC Digital. Token2049 Singapore side events dashboard.
             </p>
           </div>
         </div>

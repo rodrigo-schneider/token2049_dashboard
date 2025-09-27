@@ -6,7 +6,7 @@ import {
   Calendar, 
   ExternalLink,
   Mail,
-  MessageCircle
+  Linkedin
 } from "lucide-react";
 import carolinaPhoto from "@assets/image_1758994539309.png";
 import pedroPhoto from "@assets/image_1758994474540.png";
@@ -18,7 +18,8 @@ interface TeamMember {
   role: string;
   photo: string;
   description: string;
-  expertise: string[];
+  linkedin: string;
+  email: string;
 }
 
 interface TeamSectionProps {
@@ -33,7 +34,8 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
       role: "Business Development Representative",
       photo: carolinaPhoto,
       description: "Leading business development initiatives and partner relationships in the Web3 space.",
-      expertise: ["Business Development", "Partnership Strategy", "Client Relations"]
+      linkedin: "https://br.linkedin.com/in/carolina-isoppo-b68610192/pt",
+      email: "carolina@moicdigital.com"
     },
     {
       id: "pedro",
@@ -41,7 +43,8 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
       role: "Co-Founder",
       photo: pedroPhoto,
       description: "Co-founder driving MOIC Digital's technical vision and Web3 innovation strategy.",
-      expertise: ["Web3 Architecture", "Technical Leadership", "Product Strategy"]
+      linkedin: "https://br.linkedin.com/in/pedro-veiga-726592226",
+      email: "pedro@moicdigital.com"
     },
     {
       id: "victor",
@@ -49,7 +52,8 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
       role: "Head of Marketing",
       photo: victorPhoto,
       description: "Leading marketing strategy and brand positioning in the crypto and Web3 ecosystem.",
-      expertise: ["Digital Marketing", "Brand Strategy", "Community Growth"]
+      linkedin: "https://br.linkedin.com/in/victor-cioffi-15218b213",
+      email: "cioffi@moicdigital.com"
     }
   ];
 
@@ -58,8 +62,14 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
     console.log("Opening booking calendar");
   };
 
-  const handleContact = (memberName: string) => {
-    console.log(`Contacting ${memberName}`);
+  const handleLinkedInClick = (linkedinUrl: string) => {
+    window.open(linkedinUrl, "_blank");
+    console.log(`Opening LinkedIn profile`);
+  };
+
+  const handleEmailClick = (email: string) => {
+    window.location.href = `mailto:${email}`;
+    console.log(`Opening email to ${email}`);
   };
 
   return (
@@ -116,36 +126,23 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
             >
               <CardContent className="p-0">
                 {/* Photo */}
-                <div className="relative h-64 sm:h-72 overflow-hidden">
+                <div className="relative h-48 sm:h-56 overflow-hidden">
                   <img 
                     src={member.photo} 
                     alt={member.name}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     data-testid={`img-team-${member.id}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-                  
-                  {/* Quick Contact Overlay */}
-                  <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button
-                      size="icon"
-                      variant="secondary"
-                      className="h-10 w-10 bg-background/90 backdrop-blur-sm"
-                      onClick={() => handleContact(member.name)}
-                      data-testid={`button-contact-${member.id}`}
-                    >
-                      <MessageCircle className="h-5 w-5" />
-                    </Button>
-                  </div>
                 </div>
 
                 {/* Member Info */}
-                <div className="p-6">
+                <div className="p-5">
                   <div className="mb-4">
-                    <h3 className="font-semibold text-xl mb-1" data-testid={`text-name-${member.id}`}>
+                    <h3 className="font-semibold text-lg mb-1" data-testid={`text-name-${member.id}`}>
                       {member.name}
                     </h3>
-                    <p className="text-primary font-medium mb-3" data-testid={`text-role-${member.id}`}>
+                    <p className="text-primary font-medium mb-2" data-testid={`text-role-${member.id}`}>
                       {member.role}
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -153,33 +150,29 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
                     </p>
                   </div>
 
-                  {/* Expertise Tags */}
-                  <div className="mb-4">
-                    <p className="text-xs text-muted-foreground mb-2 font-medium">EXPERTISE</p>
-                    <div className="flex flex-wrap gap-2">
-                      {member.expertise.map((skill, index) => (
-                        <Badge 
-                          key={skill} 
-                          variant="secondary" 
-                          className="text-xs"
-                          data-testid={`badge-expertise-${member.id}-${index}`}
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
+                  {/* Contact Buttons */}
+                  <div className="flex gap-2">
+                    <Button
+                      className="flex-1"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleLinkedInClick(member.linkedin)}
+                      data-testid={`button-linkedin-${member.id}`}
+                    >
+                      <Linkedin className="h-4 w-4 mr-1" />
+                      LinkedIn
+                    </Button>
+                    <Button
+                      className="flex-1"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleEmailClick(member.email)}
+                      data-testid={`button-email-${member.id}`}
+                    >
+                      <Mail className="h-4 w-4 mr-1" />
+                      Email
+                    </Button>
                   </div>
-
-                  {/* Contact Button */}
-                  <Button
-                    className="w-full mt-2"
-                    variant="outline"
-                    onClick={() => handleContact(member.name)}
-                    data-testid={`button-connect-${member.id}`}
-                  >
-                    <Mail className="h-4 w-4 mr-2" />
-                    Connect with {member.name.split(' ')[0]}
-                  </Button>
                 </div>
               </CardContent>
             </Card>

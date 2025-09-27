@@ -13,40 +13,40 @@ interface HeaderProps {
 export default function Header({ onMenuClick, onSearchClick, onFilterClick }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card/80 backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between px-4 md:px-6">
-        {/* Logo Section */}
-        <div className="flex items-center gap-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={onMenuClick}
-            data-testid="button-menu-toggle"
-          >
-            <Menu className="h-5 w-5" />
-          </Button>
-          
-          <div className="flex items-center gap-3">
-            <img 
-              src={moicLogo} 
-              alt="MOIC Digital" 
-              className="h-8 w-auto"
-              data-testid="img-moic-logo"
-            />
-            <div className="hidden sm:block w-px h-6 bg-border" />
-            <img 
-              src={tokenLogo} 
-              alt="Token2049" 
-              className="h-6 w-auto hidden sm:block"
-              data-testid="img-token2049-logo"
-            />
-          </div>
+      <div className="flex h-16 items-center px-4 md:px-6 gap-3 md:gap-6">
+        {/* Mobile Menu Button */}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden flex-shrink-0"
+          onClick={onMenuClick}
+          data-testid="button-menu-toggle"
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
+        
+        {/* Logo Section - Responsive */}
+        <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+          <img 
+            src={moicLogo} 
+            alt="MOIC Digital" 
+            className="h-5 sm:h-8 w-auto"
+            data-testid="img-moic-logo"
+          />
+          <div className="hidden sm:block w-px h-6 bg-border" />
+          <img 
+            src={tokenLogo} 
+            alt="Token2049" 
+            className="h-4 sm:h-6 w-auto hidden xs:block"
+            data-testid="img-token2049-logo"
+          />
         </div>
 
-        {/* Title - Responsive */}
-        <div className="hidden md:block lg:flex-1 lg:text-center">
-          <h1 className="font-display font-semibold text-lg lg:text-xl text-foreground">
-            Singapore Side Events Dashboard
+        {/* Title - Responsive with Better Spacing */}
+        <div className="flex-1 min-w-0 mx-1 sm:mx-4 md:mx-6">
+          <h1 className="font-display font-semibold text-xs sm:text-sm md:text-lg lg:text-xl text-foreground text-center md:text-left lg:text-center truncate">
+            <span className="hidden xs:inline">Singapore Side Events Dashboard</span>
+            <span className="xs:hidden">Singapore Events</span>
           </h1>
         </div>
 
