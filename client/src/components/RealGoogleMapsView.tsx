@@ -69,60 +69,60 @@ export default function RealGoogleMapsView({ events, onEventSelect, className = 
   return (
     <div className={`relative w-full ${className}`}>
       {/* Google Maps Style Container */}
-      <div className="relative w-full h-96 bg-gray-100 rounded-lg border-2 border-border overflow-hidden">
+      <div className="relative w-full h-96 bg-white rounded-xl shadow-lg border border-border/50 overflow-hidden">
         
-        {/* Google Maps Style Background */}
+        {/* Modern Google Maps Style Background */}
         <div className="absolute inset-0">
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            {/* Singapore water areas (light blue) */}
-            <rect x="0" y="0" width="100" height="100" fill="#A7D3F0" />
+            {/* Clean water areas */}
+            <rect x="0" y="0" width="100" height="100" fill="#C8E6FC" />
             
-            {/* Singapore main island (land) */}
+            {/* Singapore main island - modern style */}
             <path
               d="M15,35 Q20,30 30,30 Q40,25 50,27 Q65,25 80,30 Q85,35 85,40 Q88,50 85,60 Q80,70 75,75 Q60,80 45,80 Q35,83 25,80 Q15,75 10,65 Q8,55 10,45 Q12,40 15,35 Z"
-              fill="#F0F8E8"
-              stroke="#D0E5B8"
-              strokeWidth="0.3"
+              fill="#F8F9FA"
+              stroke="#E8EAED"
+              strokeWidth="0.5"
             />
             
-            {/* Marina Bay area (darker) */}
-            <ellipse cx="55" cy="50" rx="8" ry="6" fill="#E8F5E8" stroke="#C0D6C0" strokeWidth="0.2" />
+            {/* Marina Bay area - highlighted */}
+            <ellipse cx="55" cy="50" rx="8" ry="6" fill="#F0F4F8" stroke="#D1E7DD" strokeWidth="0.3" />
             
             {/* Sentosa Island */}
-            <ellipse cx="30" cy="75" rx="6" ry="3" fill="#F0F8E8" stroke="#D0E5B8" strokeWidth="0.2" />
+            <ellipse cx="30" cy="75" rx="6" ry="3" fill="#F8F9FA" stroke="#E8EAED" strokeWidth="0.3" />
             
-            {/* Street grid (Google Maps style) */}
-            <g stroke="#E0E0E0" strokeWidth="0.1" opacity="0.6">
-              {Array.from({length: 20}, (_, i) => (
+            {/* Modern street grid */}
+            <g stroke="#F1F3F4" strokeWidth="0.15" opacity="0.8">
+              {Array.from({length: 15}, (_, i) => (
                 <g key={i}>
-                  <line x1={5 + i * 4.5} y1="25" x2={5 + i * 4.5} y2="85" />
-                  <line x1="15" y1={30 + i * 3} x2="85" y2={30 + i * 3} />
+                  <line x1={10 + i * 5.5} y1="25" x2={10 + i * 5.5} y2="85" />
+                  <line x1="15" y1={30 + i * 3.5} x2="85" y2={30 + i * 3.5} />
                 </g>
               ))}
             </g>
           </svg>
         </div>
 
-        {/* Zoom Controls (Google Maps style) */}
-        <div className="absolute top-4 right-4 bg-white rounded-md shadow-md border">
+        {/* Modern Zoom Controls */}
+        <div className="absolute top-3 right-3 bg-white rounded-lg shadow-lg border border-border/20 overflow-hidden">
           <Button
             variant="ghost"
             size="sm"
-            className="p-1 h-8 w-8 rounded-none"
+            className="p-2 h-10 w-10 rounded-none hover:bg-gray-50 transition-colors"
             onClick={() => setZoom(Math.min(18, zoom + 1))}
             data-testid="button-zoom-in"
           >
-            <ZoomIn className="w-4 h-4" />
+            <ZoomIn className="w-4 h-4 text-gray-600" />
           </Button>
-          <div className="h-px bg-border"></div>
+          <div className="h-px bg-border/30"></div>
           <Button
             variant="ghost"
             size="sm"
-            className="p-1 h-8 w-8 rounded-none"
+            className="p-2 h-10 w-10 rounded-none hover:bg-gray-50 transition-colors"
             onClick={() => setZoom(Math.max(8, zoom - 1))}
             data-testid="button-zoom-out"
           >
-            <ZoomOut className="w-4 h-4" />
+            <ZoomOut className="w-4 h-4 text-gray-600" />
           </Button>
         </div>
 

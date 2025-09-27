@@ -13,7 +13,7 @@ export interface EventCost {
 
 export interface Event {
   id: string;
-  title: string;
+  title: string | null;
   date: string | null;
   startTime: string | null;
   endTime: string | null;

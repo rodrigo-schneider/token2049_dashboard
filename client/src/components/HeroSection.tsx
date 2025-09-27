@@ -3,7 +3,11 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, MapPin, Users, Clock } from "lucide-react";
 import heroImage from "@assets/generated_images/Singapore_skyline_hero_background_eaf99e5f.png";
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onViewMap?: () => void;
+}
+
+export default function HeroSection({ onViewMap }: HeroSectionProps) {
   // todo: remove mock functionality - countdown should be dynamic
   const timeUntilEvent = {
     days: 2,
@@ -106,6 +110,7 @@ export default function HeroSection() {
                 size="lg" 
                 variant="outline" 
                 className="bg-background/20 backdrop-blur-sm border-border/30 text-foreground hover:bg-background/30"
+                onClick={onViewMap}
                 data-testid="button-view-map"
               >
                 View Interactive Map

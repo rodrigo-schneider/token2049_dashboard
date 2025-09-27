@@ -7,7 +7,6 @@ import {
   Grid3X3, 
   List, 
   Map,
-  BarChart3,
   Filter,
   SlidersHorizontal,
   X,
@@ -23,7 +22,6 @@ import TeamSection from "./TeamSection";
 
 // Lazy load heavy components for better performance
 const InteractiveMap = lazy(() => import("./InteractiveMap"));
-const TimelineVisualization = lazy(() => import("./TimelineVisualization"));
 const RealGoogleMapsView = lazy(() => import("./RealGoogleMapsView"));
 
 // Import honest events data (verified real events + honest unknowns)
@@ -35,7 +33,7 @@ import ballroomImage from "@assets/generated_images/VIP_summit_ballroom_venue_f1
 import conventionImage from "@assets/generated_images/Marina_Bay_convention_center_9d66ffba.png";
 import moicLogo from "@assets/MOIC_Logo_Blue_1758993398796.png";
 
-type ViewMode = 'grid' | 'list' | 'map' | 'timeline';
+type ViewMode = 'grid' | 'list' | 'map';
 
 export default function DashboardLayout() {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
@@ -48,6 +46,7 @@ export default function DashboardLayout() {
     categories: [] as string[],
     priceRanges: [] as string[]
   });
+  const [displayCount, setDisplayCount] = useState(10);
 
   // Use real events data from Token2049 Singapore
   const events = realEvents;
@@ -70,7 +69,7 @@ export default function DashboardLayout() {
 
   const handleRegisterEvent = (url: string) => {
     console.log(`Opening registration: ${url}`);
-    // todo: remove mock functionality - implement real registration
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleSearch = (query: string) => {
@@ -186,7 +185,7 @@ export default function DashboardLayout() {
       case 'grid':
         return (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="events-grid">
-            {filteredEvents.map((event: Event) => (
+            {filteredEvents.slice(0, displayCount).map((event: Event) => (
               <EventCard
                 key={event.id}
                 {...event}
@@ -201,7 +200,7 @@ export default function DashboardLayout() {
       case 'list':
         return (
           <div className="space-y-4" data-testid="events-list">
-            {filteredEvents.map((event: Event) => (
+            {filteredEvents.slice(0, displayCount).map((event: Event) => (
               <div key={event.id} className="bg-card rounded-lg border p-4 hover-elevate">
                 <div className="flex items-start gap-4">
                   {event.image && (
@@ -259,12 +258,6 @@ export default function DashboardLayout() {
             <RealGoogleMapsView events={filteredEvents} className="min-h-[500px]" />
           </Suspense>
         );
-      case 'timeline':
-        return (
-          <Suspense fallback={<div className="flex items-center justify-center min-h-[400px] bg-muted rounded-lg"><div className="text-sm text-muted-foreground">Loading timeline...</div></div>}>
-            <TimelineVisualization className="min-h-[400px]" />
-          </Suspense>
-        );
       default:
         return null;
     }
@@ -280,7 +273,7 @@ export default function DashboardLayout() {
       />
 
       {/* Hero Section */}
-      <HeroSection />
+      <HeroSection onViewMap={() => setViewMode('map')} />
 
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 py-8">
@@ -342,14 +335,13 @@ export default function DashboardLayout() {
                   {renderViewModeButton('grid', <Grid3X3 className="h-4 w-4" />, 'Grid')}
                   {renderViewModeButton('list', <List className="h-4 w-4" />, 'List')}
                   {renderViewModeButton('map', <Map className="h-4 w-4" />, 'Map')}
-                  {renderViewModeButton('timeline', <BarChart3 className="h-4 w-4" />, 'Timeline')}
                 </div>
               </div>
 
               {/* Results Info */}
               <div className="flex items-center justify-between text-sm text-muted-foreground">
                 <span data-testid="text-results-count">
-                  Showing {filteredEvents.length} of 200+ events
+                  Showing {Math.min(displayCount, filteredEvents.length)} of {filteredEvents.length} events
                 </span>
                 <div className="flex items-center gap-4">
                   <span>{savedEvents.size} events saved</span>
@@ -366,10 +358,15 @@ export default function DashboardLayout() {
             </div>
 
             {/* Load More */}
-            {viewMode === 'grid' || viewMode === 'list' ? (
+            {(viewMode === 'grid' || viewMode === 'list') && displayCount < filteredEvents.length ? (
               <div className="text-center">
-                <Button variant="outline" size="lg" data-testid="button-load-more">
-                  Load More Events
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  onClick={() => setDisplayCount(prev => prev + 10)}
+                  data-testid="button-load-more"
+                >
+                  Load More Events ({filteredEvents.length - displayCount} remaining)
                 </Button>
               </div>
             ) : null}
