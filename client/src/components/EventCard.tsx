@@ -129,7 +129,7 @@ export default function EventCard({
         </div>
       )}
       
-      <CardContent className="p-3">
+      <CardContent className="p-3 flex flex-col">
         {/* Category & Attendees */}
         <div className="flex items-center justify-between mb-2">
           <Badge variant="secondary" className="text-xs">
@@ -180,7 +180,7 @@ export default function EventCard({
         )}
         
         {/* Actions - Enhanced Mobile Touch Targets */}
-        <div className="flex gap-2">
+        <div className="flex gap-2 mt-auto pt-2">
           <Button 
             className="flex-1 h-9 text-xs" 
             onClick={handleRegister}
