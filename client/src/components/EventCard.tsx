@@ -14,19 +14,19 @@ import {
 
 interface EventCardProps {
   id: string;
-  title: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  venue: string;
-  address: string;
+  title: string | null;
+  date: string | null;
+  startTime: string | null;
+  endTime: string | null;
+  venue: string | null;
+  address: string | null;
   cost: {
-    type: 'free' | 'paid' | 'vip';
+    type: 'free' | 'paid' | 'vip' | 'invitation-only' | 'unknown';
     price?: string;
   };
-  category: string;
+  category: string | null;
   featured?: boolean;
-  attendees?: number;
+  attendees?: number | null;
   image?: string;
   registrationUrl?: string;
   isSaved?: boolean;
@@ -75,10 +75,14 @@ export default function EventCard({
     switch (cost.type) {
       case 'free':
         return <Badge className="bg-green-500/20 text-green-400 border-green-500/30">Free</Badge>;
-      case 'vip':
-        return <Badge className="bg-chart-2/20 text-chart-2 border-chart-2/30">VIP</Badge>;
+      case 'invitation-only':
+        return <Badge className="bg-chart-2/20 text-chart-2 border-chart-2/30">Invite Only</Badge>;
+      case 'paid':
+        return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">{cost.price || 'Paid'}</Badge>;
+      case 'unknown':
+        return <Badge className="bg-gray-500/20 text-gray-400 border-gray-500/30">Preço não disponível</Badge>;
       default:
-        return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">{cost.price}</Badge>;
+        return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">{cost.price || 'Paid'}</Badge>;
     }
   };
 
@@ -133,7 +137,7 @@ export default function EventCard({
         {/* Category & Attendees */}
         <div className="flex items-center justify-between mb-2">
           <Badge variant="secondary" className="text-xs">
-            {category}
+            {category || 'Categoria não disponível'}
           </Badge>
           {attendees && (
             <div className="flex items-center gap-1 text-muted-foreground text-sm">
@@ -145,18 +149,24 @@ export default function EventCard({
         
         {/* Title */}
         <h3 className="font-semibold text-sm mb-2 line-clamp-2 group-hover:text-primary transition-colors" data-testid={`text-title-${id}`}>
-          {title}
+          {title || 'Título não disponível'}
         </h3>
         
         {/* Date & Time - Mobile Friendly */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mb-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1">
             <Calendar className="h-4 w-4" />
-            <span data-testid={`text-date-${id}`}>{date}</span>
+            <span data-testid={`text-date-${id}`}>
+              {date || 'Data não disponível'}
+            </span>
           </div>
           <div className="flex items-center gap-1">
             <Clock className="h-4 w-4" />
-            <span data-testid={`text-time-${id}`}>{startTime} - {endTime}</span>
+            <span data-testid={`text-time-${id}`}>
+              {startTime && endTime 
+                ? `${startTime} - ${endTime}` 
+                : 'Horário não disponível'}
+            </span>
           </div>
         </div>
         
@@ -164,8 +174,12 @@ export default function EventCard({
         <div className="flex items-start gap-2 mb-2 text-xs">
           <MapPin className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
           <div>
-            <p className="font-medium text-foreground" data-testid={`text-venue-${id}`}>{venue}</p>
-            <p className="text-muted-foreground line-clamp-1" data-testid={`text-address-${id}`}>{address}</p>
+            <p className="font-medium text-foreground" data-testid={`text-venue-${id}`}>
+              {venue || 'Local não disponível'}
+            </p>
+            <p className="text-muted-foreground line-clamp-1" data-testid={`text-address-${id}`}>
+              {address || 'Endereço não disponível'}
+            </p>
           </div>
         </div>
         

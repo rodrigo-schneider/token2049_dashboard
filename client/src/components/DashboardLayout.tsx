@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -19,11 +19,17 @@ import HeroSection from "./HeroSection";
 import SearchBar from "./SearchBar";
 import FilterSidebar from "./FilterSidebar";
 import EventCard from "./EventCard";
-import InteractiveMap from "./InteractiveMap";
-import TimelineVisualization from "./TimelineVisualization";
 import TeamSection from "./TeamSection";
 
-// Import mock images
+// Lazy load heavy components for better performance
+const InteractiveMap = lazy(() => import("./InteractiveMap"));
+const TimelineVisualization = lazy(() => import("./TimelineVisualization"));
+const RealGoogleMapsView = lazy(() => import("./RealGoogleMapsView"));
+
+// Import honest events data (verified real events + honest unknowns)
+import { honestEvents as realEvents, type Event } from "../data/verifiedEventsOnly";
+
+// Import images
 import rooftopImage from "@assets/generated_images/Rooftop_networking_venue_Singapore_9080e299.png";
 import ballroomImage from "@assets/generated_images/VIP_summit_ballroom_venue_f137dde9.png";
 import conventionImage from "@assets/generated_images/Marina_Bay_convention_center_9d66ffba.png";
@@ -43,95 +49,8 @@ export default function DashboardLayout() {
     priceRanges: [] as string[]
   });
 
-  // todo: remove mock functionality - this should come from real API
-  const mockEvents = [
-    {
-      id: "1",
-      title: "Crypto Venture Capital Night - Exclusive Networking Session",
-      date: "Sep 30, 2024",
-      startTime: "7:00 PM",
-      endTime: "11:00 PM",
-      venue: "Marina Bay Rooftop",
-      address: "10 Bayfront Ave, Marina Bay Sands, Singapore",
-      cost: { type: 'free' as const },
-      category: "Networking",
-      featured: true,
-      attendees: 150,
-      image: rooftopImage,
-      registrationUrl: "https://luma.com/example"
-    },
-    {
-      id: "2", 
-      title: "DeFi Summit 2024: The Future of Decentralized Finance",
-      date: "Oct 1, 2024",
-      startTime: "9:00 AM",
-      endTime: "5:00 PM",
-      venue: "Raffles Hotel Grand Ballroom",
-      address: "1 Beach Rd, Raffles Hotel, Singapore",
-      cost: { type: 'paid' as const, price: "$199" },
-      category: "Summit",
-      attendees: 300,
-      image: ballroomImage,
-      registrationUrl: "https://luma.com/example2"
-    },
-    {
-      id: "3",
-      title: "Web3 Developer Workshop - Build on Ethereum & Solana",
-      date: "Oct 2, 2024", 
-      startTime: "2:00 PM",
-      endTime: "6:00 PM",
-      venue: "Marina Bay Convention Center",
-      address: "Marina Bay Convention Centre, Singapore",
-      cost: { type: 'vip' as const, price: "$499" },
-      category: "Technical",
-      attendees: 80,
-      image: conventionImage,
-      registrationUrl: "https://luma.com/example3"
-    },
-    {
-      id: "4",
-      title: "Blockchain Investment Forum - Meet Top VCs",
-      date: "Oct 1, 2024",
-      startTime: "11:00 AM", 
-      endTime: "3:00 PM",
-      venue: "Fullerton Hotel Singapore",
-      address: "1 Fullerton Square, Singapore",
-      cost: { type: 'paid' as const, price: "$299" },
-      category: "VIP",
-      featured: true,
-      attendees: 75,
-      image: ballroomImage,
-      registrationUrl: "https://luma.com/example4"
-    },
-    {
-      id: "5",
-      title: "NFT & Digital Art Showcase - Interactive Exhibition",
-      date: "Sep 30, 2024",
-      startTime: "3:00 PM",
-      endTime: "8:00 PM", 
-      venue: "Esplanade Theatres",
-      address: "1 Esplanade Dr, Singapore",
-      cost: { type: 'free' as const },
-      category: "Entertainment",
-      attendees: 200,
-      image: conventionImage,
-      registrationUrl: "https://luma.com/example5"
-    },
-    {
-      id: "6",
-      title: "Startup Pitch Competition - Win $100K Funding",
-      date: "Oct 3, 2024",
-      startTime: "10:00 AM",
-      endTime: "4:00 PM",
-      venue: "One Raffles Quay",
-      address: "1 Raffles Quay, North Tower, Singapore",
-      cost: { type: 'free' as const },
-      category: "Demo",
-      attendees: 120,
-      image: rooftopImage,
-      registrationUrl: "https://luma.com/example6"
-    }
-  ];
+  // Use real events data from Token2049 Singapore
+  const events = realEvents;
 
   const handleSaveEvent = (eventId: string) => {
     const newSavedEvents = new Set(savedEvents);
@@ -194,32 +113,55 @@ export default function DashboardLayout() {
   };
 
   // Filter events based on active filters
-  const filteredEvents = mockEvents.filter(event => {
+  const filteredEvents = events.filter((event: Event) => {
     // Free events filter
     if (activeFilters.freeOnly && event.cost.type !== 'free') {
       return false;
     }
     
-    // Search query filter
-    if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
-        !event.venue.toLowerCase().includes(searchQuery.toLowerCase()) &&
-        !event.category.toLowerCase().includes(searchQuery.toLowerCase())) {
-      return false;
-    }
-    
-    // Region filter (simplified - based on venue)
-    if (activeFilters.regions.length > 0) {
-      const eventRegion = event.venue.toLowerCase().includes('marina bay') ? 'Marina Bay' :
-                         event.venue.toLowerCase().includes('orchard') ? 'Orchard' :
-                         event.venue.toLowerCase().includes('raffles') ? 'CBD' : 'Other';
-      if (!activeFilters.regions.includes(eventRegion)) {
+    // Search query filter (with null checks)
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      const titleMatch = event.title?.toLowerCase().includes(query) || false;
+      const venueMatch = event.venue?.toLowerCase().includes(query) || false;
+      const categoryMatch = event.category?.toLowerCase().includes(query) || false;
+      const organizerMatch = event.organizer?.toLowerCase().includes(query) || false;
+      
+      if (!titleMatch && !venueMatch && !categoryMatch && !organizerMatch) {
         return false;
       }
     }
     
-    // Category filter
-    if (activeFilters.categories.length > 0 && !activeFilters.categories.includes(event.category)) {
-      return false;
+    // Region filter (simplified - based on venue, with null checks)
+    if (activeFilters.regions.length > 0) {
+      if (!event.venue) {
+        // If no venue info, only show if "Other" is selected
+        if (!activeFilters.regions.includes('Other')) {
+          return false;
+        }
+      } else {
+        const venueLower = event.venue.toLowerCase();
+        const eventRegion = venueLower.includes('marina bay') ? 'Marina Bay' :
+                           venueLower.includes('orchard') ? 'Orchard' :
+                           venueLower.includes('raffles') ? 'CBD' : 'Other';
+        if (!activeFilters.regions.includes(eventRegion)) {
+          return false;
+        }
+      }
+    }
+    
+    // Category filter (with null checks)
+    if (activeFilters.categories.length > 0) {
+      if (!event.category) {
+        // If no category info, only show if "Other" or "Unknown" is selected
+        if (!activeFilters.categories.includes('Other') && !activeFilters.categories.includes('Unknown')) {
+          return false;
+        }
+      } else {
+        if (!activeFilters.categories.includes(event.category)) {
+          return false;
+        }
+      }
     }
     
     return true;
@@ -244,7 +186,7 @@ export default function DashboardLayout() {
       case 'grid':
         return (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="events-grid">
-            {filteredEvents.map((event) => (
+            {filteredEvents.map((event: Event) => (
               <EventCard
                 key={event.id}
                 {...event}
@@ -259,30 +201,51 @@ export default function DashboardLayout() {
       case 'list':
         return (
           <div className="space-y-4" data-testid="events-list">
-            {filteredEvents.map((event) => (
+            {filteredEvents.map((event: Event) => (
               <div key={event.id} className="bg-card rounded-lg border p-4 hover-elevate">
                 <div className="flex items-start gap-4">
-                  <img 
-                    src={event.image} 
-                    alt={event.venue}
-                    className="w-24 h-24 object-cover rounded-lg flex-shrink-0"
-                  />
+                  {event.image && (
+                    <img 
+                      src={event.image} 
+                      alt={event.venue || 'Event image'}
+                      className="w-24 h-24 object-cover rounded-lg flex-shrink-0"
+                    />
+                  )}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-lg">{event.title}</h3>
-                      <Badge variant={event.cost.type === 'free' ? 'secondary' : 'outline'}>
-                        {event.cost.type === 'free' ? 'Free' : event.cost.price}
+                      <h3 className="font-semibold text-lg">
+                        {event.title || 'Título não disponível'}
+                      </h3>
+                      <Badge variant={
+                        event.cost.type === 'free' ? 'secondary' : 
+                        event.cost.type === 'invitation-only' ? 'default' :
+                        event.cost.type === 'unknown' ? 'outline' : 'outline'
+                      }>
+                        {event.cost.type === 'free' ? 'Gratuito' : 
+                         event.cost.type === 'invitation-only' ? 'Convite' :
+                         event.cost.type === 'unknown' ? 'Preço não disponível' :
+                         event.cost.price || 'Pago'}
                       </Badge>
                     </div>
                     <p className="text-sm text-muted-foreground mb-2">
-                      {event.date} • {event.startTime} - {event.endTime}
+                      {event.date || 'Data não disponível'} • {
+                        event.startTime && event.endTime 
+                          ? `${event.startTime} - ${event.endTime}` 
+                          : 'Horário não disponível'
+                      }
                     </p>
-                    <p className="text-sm text-muted-foreground mb-3">{event.venue}</p>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {event.venue || 'Local não disponível'}
+                    </p>
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline">{event.category}</Badge>
-                      <span className="text-xs text-muted-foreground">
-                        {event.attendees}+ attendees
-                      </span>
+                      <Badge variant="outline">
+                        {event.category || 'Categoria não disponível'}
+                      </Badge>
+                      {event.attendees && (
+                        <span className="text-xs text-muted-foreground">
+                          {event.attendees}+ participantes
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -291,9 +254,17 @@ export default function DashboardLayout() {
           </div>
         );
       case 'map':
-        return <InteractiveMap className="min-h-[500px]" />;
+        return (
+          <Suspense fallback={<div className="flex items-center justify-center min-h-[500px] bg-muted rounded-lg"><div className="text-sm text-muted-foreground">Loading map...</div></div>}>
+            <RealGoogleMapsView events={filteredEvents} className="min-h-[500px]" />
+          </Suspense>
+        );
       case 'timeline':
-        return <TimelineVisualization className="min-h-[400px]" />;
+        return (
+          <Suspense fallback={<div className="flex items-center justify-center min-h-[400px] bg-muted rounded-lg"><div className="text-sm text-muted-foreground">Loading timeline...</div></div>}>
+            <TimelineVisualization className="min-h-[400px]" />
+          </Suspense>
+        );
       default:
         return null;
     }
