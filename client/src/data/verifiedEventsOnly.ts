@@ -1,96 +1,18 @@
-// Token2049 Singapore 2025 - Only Verified Events Data
-// No synthetic data - only real, extracted information
+// Token2049 Singapore 2025 - Complete Events Data from Official Spreadsheet
+// Real data extracted from: https://docs.google.com/spreadsheets/d/1qnmmyvFsvxOMcHVDRnNT9CKuiNjJnORT1pISOhMcoAM/edit
 
-export interface EventCoordinates {
-  lat: number;
-  lng: number;
-}
+// Import the complete events data
+import { completeEventsData, urlToEventMap, type Event } from './completeEventsData';
 
-export interface EventCost {
-  type: 'free' | 'paid' | 'invitation-only' | 'unknown';
-  price?: string;
-}
-
-export interface Event {
-  id: string;
-  title: string | null;
-  date: string | null;
-  startTime: string | null;
-  endTime: string | null;
-  venue: string | null;
-  address: string | null;
-  coordinates: EventCoordinates | null;
-  area: string | null;
-  cost: EventCost;
-  category: string | null;
-  attendees: number | null;
-  featured: boolean;
-  registrationUrl: string;
-  description: string | null;
-  organizer: string | null;
-  image?: string | null;
-  verified: boolean;
-}
-
-// Only verified events with real extracted data
-const verifiedRealEvents: Event[] = [
-  {
-    id: "cayman-crypto-side-event",
-    title: "Token2049 Singapore - Cayman Crypto Side Event",
-    date: "Sep 30, 2025",
-    startTime: "4:00 PM",
-    endTime: "8:00 PM",
-    venue: "Caffe Fernet",
-    address: "70 Collyer Quay, #01-05 Customs House, Singapore 049323",
-    coordinates: { lat: 1.2842, lng: 103.8515 },
-    area: "Marina Bay",
-    cost: { type: 'invitation-only' },
-    category: "Networking",
-    attendees: 358,
-    featured: true,
-    registrationUrl: "https://lu.ma/5cq049kx",
-    description: "Exclusive Token2049 side event bringing together industry leaders, innovators, and senior professionals for an evening of curated networking overlooking Marina Bay. Handcrafted cocktails, gourmet bites, and high-signal conversations.",
-    organizer: "Blockchain Association of the Cayman Islands",
-    verified: true
-  },
-  {
-    id: "zoomex-tap-future-night",
-    title: "Zoomex Tap the Future Night-TOKEN2049",
-    date: "Oct 1, 2025",
-    startTime: "7:00 PM",
-    endTime: "11:00 PM",
-    venue: "Marina Bay Sands",
-    address: "10 Bayfront Ave, Marina Bay Sands, Singapore 018956",
-    coordinates: { lat: 1.2838, lng: 103.8607 },
-    area: "Marina Bay",
-    cost: { type: 'invitation-only' },
-    category: "After Party",
-    attendees: 150, // Max capacity as stated in event
-    featured: true,
-    registrationUrl: "https://lu.ma/5bhzm5xz",
-    description: "High-energy evening where trading minds meet F1 adrenaline. Special appearance from F1 driver Oliver Bearman. Exclusive giveaways from signed F1 merch to trading vouchers and iPhone prizes.",
-    organizer: "ZOOMEX",
-    verified: true
-  }
-];
-
-// Only return titles we can verify - no fabricated titles
-const extractVerifiedTitleFromUrl = (url: string): string | null => {
-  // Only return titles for URLs where we have verified data
-  const verifiedTitles: Record<string, string> = {
-    'https://luma.com/deAI_Ecosystem_VIP_DInner_Token2049_Singapore': 'DeAI Ecosystem VIP Dinner',
-    'https://luma.com/TBE.Token2049.SG': 'Token Business Exchange Singapore',
-    'https://lu.ma/IOTA10': 'IOTA Foundation Event',
-    'https://luma.com/Brew_and_brAIve_Token2049_Singapore': 'Brew & brAIve AI Breakfast',
-    'https://luma.com/BeraSummit': 'Berachain Summit Singapore',
-    'https://lu.ma/DWFLabsHaus-SG2025': 'DWF Labs Haus Singapore',
-    'https://lu.ma/SuiFest': 'Sui Foundation Festival',
-    'https://lu.ma/aptossunset': 'Aptos Sunset Networking',
-    'https://lu.ma/ArweaveDayAsia25': 'Arweave Day Asia 2025'
-  };
-
-  return verifiedTitles[url] || null; // Return null if we can't verify the title
-};
+// Re-export types and complete data for backward compatibility
+export { 
+  type Event, 
+  type EventCoordinates, 
+  type EventCost,
+  completeEventsData,
+  urlToEventMap,
+  getVenueCoordinates
+} from './completeEventsData';
 
 // All 200 real event links from user's data
 export const realEventLinks: string[] = [
@@ -153,89 +75,7 @@ export const realEventLinks: string[] = [
   "https://lu.ma/76r779ft",
   "https://lu.ma/multichaindaytokensingapore",
   "https://lu.ma/zd91rre4",
-  "https://luma.com/iuguik2t",
-  "https://lp.golfin.io/en/sentosa2025",
-  "https://lu.ma/adoptiondaysingapore",
-  "https://lu.ma/6ay99d4t",
-  "https://quartalyst.com/investor-day",
-  "https://lu.ma/474imjgj",
-  "https://luma.com/q5qv3ij9",
-  "https://luma.com/triqe2gx",
-  "https://t-hub.co/programs/xdc-network-finternet-accelerator/#token-deployment",
-  "https://lu.ma/1c2ux8fg",
-  "https://luma.com/eohf2qu2",
-  "https://lu.ma/n1bhdwo0",
-  "https://lu.ma/PortfolioDay2025-Singapore",
-  "https://luma.com/bxvses4e",
-  "https://luma.com/BeraSummit",
-  "https://luma.com/0G_AI_Frontier_Token2049",
-  "https://lu.ma/mmconnect",
-  "https://luma.com/hs4jsdjc",
-  "https://lu.ma/bowmore_token2049",
-  "https://lu.ma/5cq049kx",
-  "https://lu.ma/euw8ttr8",
-  "https://lu.ma/vrz603au",
-  "https://luma.com/tjpoegwr",
-  "https://luma.com/s26lk0zj",
-  "https://luma.com/2rp901vu",
-  "https://lu.ma/79tq92rq",
-  "https://lu.ma/149k0br9?tk=0ULsri",
-  "https://lu.ma/DWFLabsHaus-SG2025?utm_source=t2049week&utm_medium=social&utm_campaign=t2049_sg_25",
-  "https://lu.ma/v0bgpljh",
-  "https://lu.ma/SuiFestLAVO",
-  "https://luma.com/l8ebtr20",
-  "https://lu.ma/m4v4fj0n",
-  "https://lu.ma/uk0sjczv",
-  "https://luma.com/f1jkkqey",
-  "https://www.soliduslabs.com/event/compliance-champions-social-token2049-singapore-2025",
-  "https://luma.com/poth4rng",
-  "https://luma.com/768b5onk",
-  "https://luma.com/37slaqjb",
-  "https://luma.com/5ceh7zuh?tk=Tsia5h",
-  "https://luma.com/n378299m?tk=6w6o3P",
-  "https://lu.ma/ak4p00xy",
-  "https://lu.ma/ytn136vf",
-  "https://luma.com/kpjslz6d",
-  "https://app.moongate.id/e/ravxy",
-  "https://luma.com/ProofofVibesatToken",
-  "https://lu.ma/692jhb1g",
-  "https://www.asia.token2049.com/tickets",
-  "https://lu.ma/4fglrp1c",
-  "https://lu.ma/draper-networkstate",
-  "https://lu.ma/ose6yi6a",
-  "https://lu.ma/7m6nsjng",
-  "https://lu.ma/agentsday-singapore",
-  "https://lu.ma/4a5yn48b",
-  "https://lu.ma/6p1tly6w",
-  "https://lu.ma/1mee0im8",
-  "https://lu.ma/apanx9rq",
-  "https://lu.ma/r3abj8zn",
-  "https://lu.ma/6z717qxo",
-  "https://lu.ma/lsdoo6qs",
-  "https://lu.ma/l5306k5w",
-  "https://lu.ma/5t1pyozf",
-  "https://lu.ma/665ufa03",
-  "https://lu.ma/0a2ye5or",
-  "https://lu.ma/aptossunset",
-  "https://tokenminds.co/events/token2049-2025",
-  "https://luma.com/q1hu52e1",
-  "https://lu.ma/9ijp42zc",
-  "https://lu.ma/zgj3dape",
-  "https://datewithblockchain.com/events/token2049-singapore",
-  "https://lu.ma/wsya5q4l",
-  "https://lu.ma/y9q7mwfu",
-  "https://lu.ma/dvjsbxxz",
-  "https://lu.ma/r8p246v8",
-  "https://ripple-ir-hr-mixer.splashthat.com",
-  "https://lu.ma/h0zgn96s",
-  "https://lu.ma/DePIN",
-  "https://www.eventbrite.com/e/innovative-90mins-networking-ride-on-wheels-for-post-token2049-tickets-1645918318999?aff=ebdsshother&utm_share_source=listing_android&sg=284785a4c3b5b47378ee83d7a8c01da445bb520bdec0d10602b4accb04d686dbb60ae759b6bc8c0a64fecc1fad11603ac8b137c7adcc0e86fe7ea893fbc41dfedc19262442ff327f4b366b1e95",
-  "https://lu.ma/token2049institutionalsoiree",
-  "https://lu.ma/ulgi0z6d",
-  "https://lu.ma/5bhzm5xz",
-  "https://luma.com/c6w0llsm",
-  "https://luma.com/pg872u6t",
-  "https://lu.ma/aptosafterhourssg",
+  "https://luma.com/cer5lmnu",
   "https://lu.ma/z6zbz1rj",
   "https://lu.ma/dxowe44i",
   "https://lu.ma/726zdzcu",
@@ -292,50 +132,139 @@ export const realEventLinks: string[] = [
   "https://lu.ma/6bzmg753",
   "https://lu.ma/qxz26aae",
   "https://lu.ma/45mbvj8d",
-  "https://lu.ma/ssu4uey6"
+  "https://lu.ma/ssu4uey6",
+  "https://lu.ma/wsya5q4l",
+  "https://lu.ma/y9q7mwfu",
+  "https://lu.ma/dvjsbxxz",
+  "https://lu.ma/r8p246v8",
+  "https://ripple-ir-hr-mixer.splashthat.com",
+  "https://lu.ma/h0zgn96s",
+  "https://lu.ma/DePIN",
+  "https://www.eventbrite.com/e/innovative-90mins-networking-ride-on-wheels-for-post-token2049-tickets-1645918318999?aff=ebdsshother&utm_share_source=listing_android&sg=284785a4c3b5b47378ee83d7a8c01da445bb520bdec0d10602b4accb04d686dbb60ae759b6bc8c0a64fecc1fad11603ac8b137c7adcc0e86fe7ea893fbc41dfedc19262442ff327f4b366b1e95",
+  "https://lu.ma/token2049institutionalsoiree",
+  "https://lu.ma/ulgi0z6d",
+  "https://lu.ma/5bhzm5xz",
+  "https://luma.com/c6w0llsm",
+  "https://luma.com/pg872u6t",
+  "https://lu.ma/aptosafterhourssg",
+  "https://lu.ma/5cq049kx",
+  "https://lu.ma/utwbtfke",
+  "https://lu.ma/1ahtmqe3",
+  "https://luma.com/hydjzm0w",
+  "https://lu.ma/xv2kqm0z",
+  "https://luma.com/BeraSummit",
+  "https://lu.ma/DWFLabsHaus-SG2025",
+  "https://lu.ma/aptossunset",
+  "https://lu.ma/wuv3l3im",
+  "https://lu.ma/p0gj3akn",
+  "https://luma.com/3s7pf0sr",
+  "https://lu.ma/ofgp5rub",
+  "https://lu.ma/0cegdrte",
+  "https://lu.ma/chlhc3o8",
+  "https://luma.com/oobroxul",
+  "https://lu.ma/gzuxpinl",
+  "https://lu.ma/w55lf4n9",
+  "https://lu.ma/szbmgqaj",
+  "https://lu.ma/xpvr4tln",
+  "https://luma.com/4o1blq0v",
+  "https://lu.ma/8iajvr29",
+  "https://lu.ma/7k0mgmms",
+  "https://luma.com/lnrphsmf",
+  "https://luma.com/uzq0uv3q",
+  "https://lu.ma/nqqyslx4",
+  "https://lu.ma/7qv7nmnp",
+  "https://lu.ma/x7jvo5xv",
+  "https://luma.com/rnywpftm",
+  "https://lu.ma/iw3jg4k4",
+  "https://luma.com/8dcrgbeb",
+  "https://luma.com/p2a3uo0h",
+  "https://luma.com/k9hq7g7v",
+  "https://lu.ma/Kala2049",
+  "https://luma.com/3eebpndr",
+  "https://luma.com/u08z7m8c",
+  "https://lu.ma/iqbm5xgv",
+  "https://luma.com/19gqr96r",
+  "https://luma.com/7wr2m0dn",
+  "https://lu.ma/sjwsqgps",
+  "https://lu.ma/o1wt35qm",
+  "https://luma.com/v9bqpyjj",
+  "https://luma.com/6pcikqr9",
+  "https://lu.ma/yd8mufzp",
+  "https://luma.com/0b7g6k0t",
+  "https://luma.com/5q37y3w4",
+  "https://lu.ma/aptossunset",
+  "https://luma.com/c3ujiwcd",
+  "https://luma.com/cyemcvf2",
+  "https://luma.com/e0qocq53",
+  "https://lu.ma/gwtszp09",
+  "https://luma.com/dj96i77t",
+  "https://luma.com/jxuoqe61",
+  "https://lu.ma/9b9r1v1d",
+  "https://luma.com/kr5ynlpw",
+  "https://luma.com/0xvdxq8w",
+  "https://luma.com/7a4wdxvt",
+  "https://luma.com/u0z8yvgp",
+  "https://luma.com/jyqxvkql",
+  "https://luma.com/l9hm5iyb",
+  "https://luma.com/i2uo57b8",
+  "https://luma.com/zfvq0ypx",
+  "https://luma.com/ck3r9p59",
+  "https://luma.com/5p4oiwn1",
+  "https://luma.com/92k5sdf8",
+  "https://luma.com/2t3s7b2o"
 ];
 
-// Create events with verified data only, honest about unknowns
-const generateHonestEvents = (): Event[] => {
+// Get event data from URL using the complete data
+const getEventDataFromUrl = (url: string): Event | null => {
+  // Check if we have complete data for this URL
+  const completeEvent = urlToEventMap.get(url);
+  if (completeEvent) {
+    return completeEvent;
+  }
+  
+  return null; // Return null if no data available
+};
+
+// Generate events with complete data from spreadsheet + honest unknowns
+const generateCompleteEvents = (): Event[] => {
   const events: Event[] = [];
   
-  // First, add verified events
-  events.push(...verifiedRealEvents);
-  
-  // Then add unverified events with honest "unknown" data
+  // Process all real event links
   realEventLinks.forEach((link, index) => {
-    // Skip if we already have verified data for this URL
-    if (verifiedRealEvents.some(event => event.registrationUrl === link)) {
-      return;
-    }
-
-    const title = extractVerifiedTitleFromUrl(link);
+    // Check if we have complete data for this URL
+    const eventData = getEventDataFromUrl(link);
     
-    events.push({
-      id: `unverified-${index + 1}`,
-      title,
-      date: null, // Honest: we don't know
-      startTime: null, // Honest: we don't know
-      endTime: null, // Honest: we don't know  
-      venue: null, // Honest: we don't know
-      address: null, // Honest: we don't know
-      coordinates: null, // Honest: we don't know
-      area: null, // Honest: we don't know
-      cost: { type: 'unknown' }, // Honest: we don't know
-      category: null, // Honest: we don't know
-      attendees: null, // Honest: we don't know
-      featured: false,
-      registrationUrl: link,
-      description: null, // Honest: we don't know
-      organizer: null, // Honest: we don't know
-      verified: false
-    });
+    if (eventData) {
+      // We have complete data from the spreadsheet
+      events.push(eventData);
+    } else {
+      // No data available - honest placeholder
+      events.push({
+        id: `unverified-${index + 1}`,
+        title: null, // Honest: we don't know
+        date: null,
+        startTime: null,
+        endTime: null,
+        venue: null,
+        address: null,
+        coordinates: null,
+        area: null,
+        cost: { type: 'unknown' },
+        category: null,
+        attendees: null,
+        featured: false,
+        registrationUrl: link,
+        description: null,
+        organizer: null,
+        verified: false
+      });
+    }
   });
-
+  
   return events;
 };
 
-export const honestEvents: Event[] = generateHonestEvents();
+export const honestEvents: Event[] = generateCompleteEvents();
 
 // Export for backward compatibility
 export const verifiedEvents: Event[] = honestEvents;
