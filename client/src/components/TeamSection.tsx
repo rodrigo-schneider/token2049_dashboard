@@ -151,32 +151,20 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
                   </div>
 
                   {/* Contact Info */}
-                  <div className="space-y-2">
-                    <div className="text-xs text-muted-foreground">
-                      <span className="font-medium">Email:</span> <span data-testid={`text-email-${member.id}`}>{member.email}</span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <Mail className="h-3 w-3 text-muted-foreground" />
+                      <span className="text-muted-foreground">Email:</span>
+                      <span className="font-medium" data-testid={`text-email-${member.id}`}>{member.email}</span>
                     </div>
-                    
-                    <div className="flex gap-2">
-                      <Button
-                        className="flex-1"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleLinkedInClick(member.linkedin)}
-                        data-testid={`button-linkedin-${member.id}`}
-                      >
-                        <Linkedin className="h-4 w-4 mr-1" />
-                        LinkedIn
-                      </Button>
-                      <Button
-                        className="flex-1"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleEmailClick(member.email)}
-                        data-testid={`button-email-${member.id}`}
-                      >
-                        <Mail className="h-4 w-4 mr-1" />
-                        Email
-                      </Button>
+                    <div className="flex items-center gap-2">
+                      <Linkedin className="h-3 w-3 text-muted-foreground" />
+                      <span className="text-muted-foreground">LinkedIn:</span>
+                      <span className="font-medium" data-testid={`text-linkedin-${member.id}`}>
+                        {member.id === 'pedro' ? 'pedro-veiga-726592226' : 
+                         member.id === 'carolina' ? 'carolina-isoppo-b68610192' : 
+                         'victor-cioffi-15218b213'}
+                      </span>
                     </div>
                   </div>
                 </div>

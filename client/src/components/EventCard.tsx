@@ -83,7 +83,7 @@ export default function EventCard({
   };
 
   return (
-    <Card className="group hover-elevate overflow-hidden border-border/50" data-testid={`card-event-${id}`}>
+    <Card className="group hover-elevate overflow-hidden border-border/50 flex flex-col" data-testid={`card-event-${id}`}>
       {/* Event Image */}
       {image && (
         <div className="relative h-32 overflow-hidden">
@@ -129,7 +129,7 @@ export default function EventCard({
         </div>
       )}
       
-      <CardContent className="p-3 flex flex-col">
+      <CardContent className="p-3 flex flex-col flex-1">
         {/* Category & Attendees */}
         <div className="flex items-center justify-between mb-2">
           <Badge variant="secondary" className="text-xs">
