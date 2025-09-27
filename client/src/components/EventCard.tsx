@@ -148,8 +148,8 @@ export default function EventCard({
           {title}
         </h3>
         
-        {/* Date & Time */}
-        <div className="flex items-center gap-4 mb-3 text-sm text-muted-foreground">
+        {/* Date & Time - Mobile Friendly */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-3 text-sm text-muted-foreground">
           <div className="flex items-center gap-1">
             <Calendar className="h-4 w-4" />
             <span data-testid={`text-date-${id}`}>{date}</span>
@@ -179,10 +179,10 @@ export default function EventCard({
           </div>
         )}
         
-        {/* Actions */}
-        <div className="flex gap-2 pt-2">
+        {/* Actions - Enhanced Mobile Touch Targets */}
+        <div className="flex gap-3 pt-2">
           <Button 
-            className="flex-1"
+            className="flex-1 h-11 text-base" 
             onClick={handleRegister}
             disabled={!registrationUrl}
             data-testid={`button-register-${id}`}
@@ -193,10 +193,11 @@ export default function EventCard({
           <Button
             variant="outline"
             size="icon"
+            className="h-11 w-11 flex-shrink-0"
             onClick={handleSave}
             data-testid={`button-save-detail-${id}`}
           >
-            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
+            <Bookmark className={`h-5 w-5 ${isSaved ? 'fill-current' : ''}`} />
           </Button>
         </div>
       </CardContent>

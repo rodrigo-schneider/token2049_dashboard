@@ -43,9 +43,9 @@ export default function Header({ onMenuClick, onSearchClick, onFilterClick }: He
           </div>
         </div>
 
-        {/* Title */}
-        <div className="hidden md:block">
-          <h1 className="font-display font-semibold text-lg text-foreground">
+        {/* Title - Responsive */}
+        <div className="hidden md:block lg:flex-1 lg:text-center">
+          <h1 className="font-display font-semibold text-lg lg:text-xl text-foreground">
             Singapore Side Events Dashboard
           </h1>
         </div>
