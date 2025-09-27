@@ -10,7 +10,9 @@ import {
   BarChart3,
   Filter,
   SlidersHorizontal,
-  X
+  X,
+  Linkedin,
+  Instagram
 } from "lucide-react";
 import Header from "./Header";
 import HeroSection from "./HeroSection";
@@ -421,9 +423,40 @@ export default function DashboardLayout() {
                 />
                 <span className="font-semibold text-primary text-lg">MOIC Digital</span>
               </div>
-              <p className="text-sm text-muted-foreground italic">
+              <p className="text-sm text-muted-foreground italic mb-3">
                 Strategy and marketing that create unstoppable waves
               </p>
+              
+              {/* Social Media Links */}
+              <div className="flex items-center justify-center md:justify-start gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 rounded-md bg-muted/40 hover:bg-muted/60"
+                  onClick={() => window.open("https://x.com/moic_digital", "_blank")}
+                  data-testid="button-moic-x"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 rounded-md bg-muted/40 hover:bg-muted/60"
+                  onClick={() => window.open("https://www.linkedin.com/company/moic-digital/", "_blank")}
+                  data-testid="button-moic-linkedin"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 rounded-md bg-muted/40 hover:bg-muted/60"
+                  onClick={() => window.open("https://www.instagram.com/moicdigital/", "_blank")}
+                  data-testid="button-moic-instagram"
+                >
+                  <Instagram className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
             
             <div className="flex items-center gap-3">
