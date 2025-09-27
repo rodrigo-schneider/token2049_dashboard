@@ -206,9 +206,6 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
 
         {/* Dashboard Credits */}
         <div className="text-center mt-8 p-4 bg-muted/30 rounded-lg border border-border/30">
-          <h4 className="font-medium text-sm mb-2 text-foreground">
-            Dashboard created by Rodrigo
-          </h4>
           <p className="text-xs text-muted-foreground mb-3">
             To include your event in this dashboard, please contact:
           </p>
