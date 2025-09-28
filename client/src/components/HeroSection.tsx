@@ -89,10 +89,10 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 <div className="flex items-center gap-2 text-primary-foreground">
                   <Clock className="h-5 w-5" />
                   <div>
-                    <p className="text-2xl font-bold" data-testid="text-live-status">
-                      LIVE
+                    <p className="text-base font-bold" data-testid="text-event-dates">
+                      29 SET - 05 OUT
                     </p>
-                    <p className="text-sm opacity-80">Event Status</p>
+                    <p className="text-sm opacity-80">Event Period</p>
                   </div>
                 </div>
               </div>

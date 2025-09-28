@@ -272,6 +272,9 @@ export default function DashboardLayout() {
                 console.log('Event selected from map:', event.title);
               }}
             />
+            <div className="mt-4 text-center text-sm text-muted-foreground">
+              Showing all {filteredEvents.length} events on map
+            </div>
           </div>
         );
       default:
