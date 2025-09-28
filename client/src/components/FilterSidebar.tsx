@@ -24,6 +24,8 @@ interface FilterSidebarProps {
     regions: string[];
     categories: string[];
     priceRanges: string[];
+    timeSlots?: string[];
+    dateRange?: { start: string; end: string } | null;
   };
 }
 
@@ -35,7 +37,9 @@ export default function FilterSidebar({
     freeOnly: false,
     regions: [],
     categories: [],
-    priceRanges: []
+    priceRanges: [],
+    timeSlots: [],
+    dateRange: null
   }
 }: FilterSidebarProps) {
   // Use props or local state as fallback
@@ -43,7 +47,8 @@ export default function FilterSidebar({
   const selectedRegions = activeFilters.regions;
   const selectedCategories = activeFilters.categories;
   const selectedPriceRanges = activeFilters.priceRanges;
-  const [selectedTimeSlots, setSelectedTimeSlots] = useState<string[]>([]);
+  const selectedTimeSlots = activeFilters.timeSlots || [];
+  const selectedDateRange = activeFilters.dateRange;
 
   const regions = [
     "Marina Bay", "Orchard", "CBD", "Sentosa", "Raffles Place", "Clarke Quay"
@@ -71,7 +76,10 @@ export default function FilterSidebar({
     activeFilters.regions.forEach(region => onFilterChange?.('regions', region));
     activeFilters.categories.forEach(category => onFilterChange?.('categories', category));
     activeFilters.priceRanges.forEach(price => onFilterChange?.('priceRanges', price));
-    setSelectedTimeSlots([]);
+    activeFilters.timeSlots?.forEach(slot => onFilterChange?.('timeSlots', slot));
+    if (activeFilters.dateRange) {
+      onFilterChange?.('dateRange', null);
+    }
     console.log('All filters cleared');
   };
 
@@ -80,7 +88,8 @@ export default function FilterSidebar({
     selectedRegions.length +
     selectedTimeSlots.length +
     selectedCategories.length +
-    selectedPriceRanges.length;
+    selectedPriceRanges.length +
+    (selectedDateRange ? 1 : 0);
 
   return (
     <Card className={`${className} border-border/50`} data-testid="card-filter-sidebar">
@@ -143,9 +152,15 @@ export default function FilterSidebar({
           <Button 
             variant="outline" 
             className="w-full justify-start"
+            onClick={() => {
+              // Toggle between preset date range and no filter
+              const newDateRange = selectedDateRange ? null : { start: '2024-09-29', end: '2024-10-03' };
+              onFilterChange?.('dateRange', newDateRange);
+            }}
             data-testid="button-date-picker"
           >
-            Sep 29 - Oct 3, 2024
+            <Calendar className="h-4 w-4 mr-2" />
+            {selectedDateRange ? 'Sep 29 - Oct 3, 2024' : 'Select Date Range'}
           </Button>
         </div>
 
@@ -186,14 +201,7 @@ export default function FilterSidebar({
                 key={slot}
                 variant={selectedTimeSlots.includes(slot) ? "default" : "outline"}
                 className="cursor-pointer hover-elevate w-full justify-center"
-                onClick={() => {
-                  if (selectedTimeSlots.includes(slot)) {
-                    setSelectedTimeSlots(selectedTimeSlots.filter(s => s !== slot));
-                  } else {
-                    setSelectedTimeSlots([...selectedTimeSlots, slot]);
-                  }
-                  console.log(`Time slot toggled: ${slot}`);
-                }}
+                onClick={() => toggleFilter('timeSlots', slot)}
                 data-testid={`badge-timeslot-${slot.split(' ')[0].toLowerCase()}`}
               >
                 {slot}

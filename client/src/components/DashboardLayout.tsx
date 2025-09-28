@@ -42,7 +42,9 @@ export default function DashboardLayout() {
     freeOnly: false,
     regions: [] as string[],
     categories: [] as string[],
-    priceRanges: [] as string[]
+    priceRanges: [] as string[],
+    timeSlots: [] as string[],
+    dateRange: null as { start: string; end: string } | null
   });
   const [displayCount, setDisplayCount] = useState(10);
 
@@ -91,6 +93,16 @@ export default function DashboardLayout() {
           } else {
             newFilters.priceRanges = [...newFilters.priceRanges, value];
           }
+          break;
+        case 'timeSlots':
+          if (newFilters.timeSlots.includes(value)) {
+            newFilters.timeSlots = newFilters.timeSlots.filter(t => t !== value);
+          } else {
+            newFilters.timeSlots = [...newFilters.timeSlots, value];
+          }
+          break;
+        case 'dateRange':
+          newFilters.dateRange = value;
           break;
       }
       console.log(`Filter changed - ${filterType}:`, value, 'New filters:', newFilters);
@@ -159,6 +171,62 @@ export default function DashboardLayout() {
         if (!categoryMatches) {
           return false;
         }
+      }
+    }
+
+    // Time Slots filter
+    if (activeFilters.timeSlots.length > 0) {
+      if (!event.time || !event.time.start) {
+        return false;
+      }
+      
+      // Extract hour from time (assuming format like "18:00" or "6:00 PM")
+      const timeStr = event.time.start.toLowerCase().replace(/\s+/g, '');
+      let hour = 0;
+      
+      if (timeStr.includes('pm') || timeStr.includes('am')) {
+        // 12-hour format
+        const match = timeStr.match(/(\d+)(?::(\d+))?\s*(am|pm)/);
+        if (match) {
+          hour = parseInt(match[1]);
+          if (match[3] === 'pm' && hour !== 12) hour += 12;
+          if (match[3] === 'am' && hour === 12) hour = 0;
+        }
+      } else {
+        // 24-hour format
+        const match = timeStr.match(/(\d+)(?::(\d+))?/);
+        if (match) {
+          hour = parseInt(match[1]);
+        }
+      }
+      
+      // Check if hour falls in selected time slots
+      const timeSlotMatches = activeFilters.timeSlots.some(slot => {
+        if (slot.includes('Morning') && hour >= 6 && hour < 12) return true;
+        if (slot.includes('Afternoon') && hour >= 12 && hour < 18) return true;
+        if (slot.includes('Evening') && hour >= 18 && hour < 24) return true;
+        if (slot.includes('Late Night') && (hour >= 0 && hour < 6)) return true;
+        return false;
+      });
+      
+      if (!timeSlotMatches) {
+        return false;
+      }
+    }
+
+    // Date Range filter
+    if (activeFilters.dateRange) {
+      if (!event.date) {
+        return false;
+      }
+      
+      // Parse event date and check if it falls within the range
+      const eventDate = new Date(event.date);
+      const startDate = new Date(activeFilters.dateRange.start);
+      const endDate = new Date(activeFilters.dateRange.end);
+      
+      if (eventDate < startDate || eventDate > endDate) {
+        return false;
       }
     }
     
