@@ -226,7 +226,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "jupnet-aggregate-everything",
+    id: "jupnet-aggregate-everything-unique",
     title: "Jupnet: Aggregate Everything",
     date: "29th September",
     startTime: "9:00 AM",
@@ -806,7 +806,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "pre-token-cafe-meetup",
+    id: "pre-token-cafe-meetup-unique",
     title: "Pre Token Café Meetup",
     date: "29th September",
     startTime: "8:30 PM",
@@ -826,7 +826,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "late-night-football-warmup",
+    id: "late-night-football-warmup-unique",
     title: "Late Night Football Warm-Up @ Token2049",
     date: "29th September",
     startTime: "9:30 PM",
@@ -930,7 +930,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "chill-vibes-bcgame-yoga",
+    id: "chill-vibes-bcgame-yoga-unique",
     title: "CHILL VIBES W BC.GAME | VIP ROOFTOP YOGA",
     date: "30th September",
     startTime: "8:30 AM",
@@ -1070,7 +1070,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "biggest-reveal-2025",
+    id: "biggest-reveal-singapore-unique",
     title: "Biggest Reveal of 2025",
     date: "30th September",
     startTime: "9:00 AM",
@@ -1090,7 +1090,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "capitalx-feat-onchain",
+    id: "capitalx-feat-onchain-unique",
     title: "CapitalX feat. ONCHAIN",
     date: "30th September",
     startTime: "9:30 AM",
@@ -1313,7 +1313,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "suifest-singapore",
+    id: "suifest-singapore-unique",
     title: "SuiFest Singapore",
     date: "1st October",
     startTime: "9:00 AM",
@@ -1333,7 +1333,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "global-digital-assets-summit",
+    id: "global-digital-assets-summit-unique",
     title: "Global Digital Assets Summit",
     date: "1st October",
     startTime: "9:00 AM",
@@ -1353,7 +1353,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "depin-day-singapore",
+    id: "depin-day-singapore-unique",
     title: "DePIN Day Singapore",
     date: "1st October",
     startTime: "10:00 AM",
@@ -1373,7 +1373,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "bera-summit-singapore",
+    id: "bera-summit-singapore-unique",
     title: "Bera Summit Singapore",
     date: "1st October",
     startTime: "2:00 PM",
@@ -1393,7 +1393,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "aptos-after-hours-sg",
+    id: "aptos-after-hours-singapore-unique",
     title: "Aptos After Hours SG",
     date: "1st October",
     startTime: "7:00 PM",
@@ -1413,7 +1413,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "arweave-day-asia-2025",
+    id: "arweave-day-asia-singapore-unique",
     title: "Arweave Day Asia 2025",
     date: "1st October",
     startTime: "10:00 AM",
@@ -1433,7 +1433,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "ripple-ir-hr-mixer",
+    id: "ripple-ir-hr-mixer-unique",
     title: "Ripple IR & HR Mixer",
     date: "1st October",
     startTime: "6:00 PM",
@@ -1659,7 +1659,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "singapore-fintech-festival-blockchain",
+    id: "singapore-fintech-festival-blockchain-unique",
     title: "Singapore FinTech Festival - Blockchain Track",
     date: "3rd October",
     startTime: "9:00 AM",
@@ -1800,7 +1800,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "jupnet-aggregate-everything",
+    id: "jupnet-aggregate-everything-unique",
     title: "Jupnet: Aggregate Everything",
     date: "29th September",
     startTime: "9:00 AM",
@@ -1900,7 +1900,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "pre-token-cafe-meetup",
+    id: "pre-token-cafe-meetup-unique",
     title: "Pre Token Café Meetup",
     date: "29th September",
     startTime: "8:30 PM",
@@ -1920,7 +1920,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "late-night-football-warmup",
+    id: "late-night-football-warmup-unique",
     title: "Late Night Football Warm-Up @ Token2049",
     date: "29th September",
     startTime: "9:30 PM",
@@ -1961,7 +1961,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "chill-vibes-bcgame-yoga",
+    id: "chill-vibes-bcgame-yoga-unique",
     title: "CHILL VIBES W BC.GAME | VIP ROOFTOP YOGA",
     date: "30th September",
     startTime: "8:30 AM",
@@ -2041,7 +2041,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "biggest-reveal-2025",
+    id: "biggest-reveal-singapore-unique",
     title: "Biggest Reveal of 2025",
     date: "30th September",
     startTime: "9:00 AM",
@@ -2061,7 +2061,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "capitalx-feat-onchain",
+    id: "capitalx-feat-onchain-unique",
     title: "CapitalX feat. ONCHAIN",
     date: "30th September",
     startTime: "9:30 AM",
@@ -2222,7 +2222,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "suifest-singapore",
+    id: "suifest-singapore-unique",
     title: "SuiFest Singapore",
     date: "1st October",
     startTime: "10:00 AM",
@@ -2242,7 +2242,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "arweave-day-asia-2025",
+    id: "arweave-day-asia-singapore-unique",
     title: "Arweave Day Asia 2025",
     date: "1st October",
     startTime: "9:00 AM",
@@ -2262,7 +2262,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "global-digital-assets-summit",
+    id: "global-digital-assets-summit-unique",
     title: "Global Digital Assets Summit",
     date: "1st October",
     startTime: "8:00 AM",
@@ -2282,7 +2282,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "depin-day-singapore",
+    id: "depin-day-singapore-unique",
     title: "DePIN Day Singapore",
     date: "1st October",
     startTime: "9:00 AM",
@@ -2322,7 +2322,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "bera-summit-singapore",
+    id: "bera-summit-singapore-unique",
     title: "Bera Summit Singapore",
     date: "1st October",
     startTime: "10:00 AM",
@@ -2382,7 +2382,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "aptos-after-hours-sg",
+    id: "aptos-after-hours-singapore-unique",
     title: "Aptos After Hours Singapore",
     date: "2nd October",
     startTime: "8:00 PM",
@@ -2402,7 +2402,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "ripple-ir-hr-mixer",
+    id: "ripple-ir-hr-mixer-unique",
     title: "Ripple IR & HR Mixer",
     date: "3rd October",
     startTime: "6:00 PM",
@@ -3486,7 +3486,7 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "singapore-fintech-festival-blockchain",
+    id: "singapore-fintech-festival-blockchain-unique",
     title: "Singapore FinTech Festival Blockchain Track",
     date: "1st October",
     startTime: "9:00 AM",
