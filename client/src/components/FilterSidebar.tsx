@@ -55,8 +55,10 @@ export default function FilterSidebar({
   const eventDates = [
     { label: "29th September", value: "2024-09-29" },
     { label: "30th September", value: "2024-09-30" },
+    { label: "1st October", value: "2024-10-01" },
     { label: "2nd October", value: "2024-10-02" },
-    { label: "3rd October", value: "2024-10-03" }
+    { label: "3rd October", value: "2024-10-03" },
+    { label: "5th October", value: "2024-10-05" }
   ];
 
   // Sync selectedEventDates with activeFilters.dateRange
