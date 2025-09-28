@@ -55,11 +55,18 @@ export default function LeafletMapView({
   selectedEvent, 
   onEventSelect 
 }: LeafletMapViewProps) {
+  // Filter out events with "register to see" addresses for map display
+  const mapEvents = useMemo(() => {
+    return events.filter(event => 
+      !event.address.includes("Please register to see the exact location")
+    );
+  }, [events]);
+
   // Group events by coordinates to handle overlapping venues
   const eventGroups = useMemo(() => {
     const groups = new Map<string, Event[]>();
     
-    events.forEach(event => {
+    mapEvents.forEach(event => {
       const key = `${event.coordinates.lat},${event.coordinates.lng}`;
       if (!groups.has(key)) {
         groups.set(key, []);
@@ -91,7 +98,7 @@ export default function LeafletMapView({
   // Singapore center coordinates
   const singaporeCenter: [number, number] = [1.3521, 103.8198];
   
-  console.log(`LeafletMapView: Rendering ${events.length} events, ${eventGroups.length} groups`);
+  console.log(`LeafletMapView: Rendering ${mapEvents.length} events (${events.length - mapEvents.length} filtered out), ${eventGroups.length} groups`);
 
   return (
     <div className="relative h-96 rounded-lg overflow-hidden border">
@@ -106,7 +113,7 @@ export default function LeafletMapView({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         
-        <FitBounds events={events} />
+        <FitBounds events={mapEvents} />
         
         {eventGroups.map(({ lat, lng, events: groupEvents }, index) => (
           <Marker
@@ -176,26 +183,6 @@ export default function LeafletMapView({
         ))}
       </MapContainer>
 
-      {/* Stats overlay */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-sm rounded-lg p-3 border shadow-sm z-[1000]">
-        <div className="flex items-center gap-4 text-sm">
-          <span className="flex items-center gap-1">
-            <MapPin className="w-4 h-4 text-red-500" />
-            <span className="font-medium">{events.filter(e => e.coordinates).length}</span>
-            <span className="text-muted-foreground">Located</span>
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-            <span className="font-medium">{events.filter(e => e.cost.type === 'free').length}</span>
-            <span className="text-muted-foreground">Free Events</span>
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-            <span className="font-medium">{events.filter(e => e.cost.type === 'invitation-only').length}</span>
-            <span className="text-muted-foreground">Invite Only</span>
-          </span>
-        </div>
-      </div>
     </div>
   );
 }
