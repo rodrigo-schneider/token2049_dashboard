@@ -20,15 +20,17 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
     <section className="relative h-[400px] md:h-[500px] overflow-hidden">
       {/* Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
           backgroundImage: `url(${heroImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center'
         }}
         data-testid="img-hero-background"
       />
       
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/40" />
+      {/* Gradient Overlay - More mobile friendly */}
+      <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60" />
       
       {/* Content */}
       <div className="relative h-full flex items-center">

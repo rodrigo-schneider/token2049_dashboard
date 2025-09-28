@@ -165,19 +165,11 @@ export default function LeafletMapView({
                       </div>
                       
                       <div className="flex gap-1 pt-1">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="text-xs h-5 px-1.5 flex-1"
-                          onClick={() => onEventSelect?.(event)}
-                        >
-                          Details
-                        </Button>
                         {event.registrationUrl && (
                           <Button
                             size="sm"
                             variant="default"
-                            className="text-xs h-5 px-1.5 flex-1"
+                            className="text-xs h-5 px-1.5 w-full"
                             onClick={() => window.open(event.registrationUrl, '_blank')}
                           >
                             Register

@@ -38,7 +38,6 @@ export default function DashboardLayout() {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [savedEvents, setSavedEvents] = useState<Set<string>>(new Set());
   const [activeFilters, setActiveFilters] = useState({
     freeOnly: false,
     regions: [] as string[],
@@ -49,17 +48,6 @@ export default function DashboardLayout() {
 
   // Use real events data from Token2049 Singapore
   const events = realEvents;
-
-  const handleSaveEvent = (eventId: string) => {
-    const newSavedEvents = new Set(savedEvents);
-    if (newSavedEvents.has(eventId)) {
-      newSavedEvents.delete(eventId);
-    } else {
-      newSavedEvents.add(eventId);
-    }
-    setSavedEvents(newSavedEvents);
-    console.log(`Event ${eventId} ${savedEvents.has(eventId) ? 'unsaved' : 'saved'}`);
-  };
 
   const handleShareEvent = (eventId: string) => {
     console.log(`Sharing event ${eventId}`);
@@ -200,8 +188,6 @@ export default function DashboardLayout() {
               <EventCard
                 key={event.id}
                 {...event}
-                isSaved={savedEvents.has(event.id)}
-                onSave={handleSaveEvent}
                 onShare={handleShareEvent}
                 onRegister={handleRegisterEvent}
               />

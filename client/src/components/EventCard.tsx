@@ -115,15 +115,6 @@ export default function EventCard({
               size="icon"
               variant="secondary"
               className="h-8 w-8 bg-background/80 backdrop-blur-sm"
-              onClick={handleSave}
-              data-testid={`button-save-${id}`}
-            >
-              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
-            </Button>
-            <Button
-              size="icon"
-              variant="secondary"
-              className="h-8 w-8 bg-background/80 backdrop-blur-sm"
               onClick={handleShare}
               data-testid={`button-share-${id}`}
             >
@@ -196,22 +187,13 @@ export default function EventCard({
         {/* Actions - Enhanced Mobile Touch Targets */}
         <div className="flex gap-2 mt-auto pt-2">
           <Button 
-            className="flex-1 h-9 text-xs" 
+            className="w-full h-9 text-xs" 
             onClick={handleRegister}
             disabled={!registrationUrl}
             data-testid={`button-register-${id}`}
           >
             <ExternalLink className="h-4 w-4 mr-1" />
             Register
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-9 w-9 flex-shrink-0"
-            onClick={handleSave}
-            data-testid={`button-save-detail-${id}`}
-          >
-            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
           </Button>
         </div>
       </CardContent>
