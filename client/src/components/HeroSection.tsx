@@ -107,18 +107,16 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
               <Button 
                 size="lg" 
                 className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                onClick={() => {
+                  // Scroll to events section
+                  const eventsSection = document.querySelector('[data-section="events"]');
+                  if (eventsSection) {
+                    eventsSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
                 data-testid="button-explore-events"
               >
                 Explore Events
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="bg-background/20 backdrop-blur-sm border-border/30 text-foreground hover:bg-background/30"
-                onClick={onViewMap}
-                data-testid="button-view-map"
-              >
-                View Interactive Map
               </Button>
             </div>
           </div>

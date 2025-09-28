@@ -6,7 +6,6 @@ import {
   Search, 
   Grid3X3, 
   List, 
-  Map,
   Filter,
   SlidersHorizontal,
   X,
@@ -21,8 +20,6 @@ import EventCard from "./EventCard";
 import TeamSection from "./TeamSection";
 
 // Lazy load heavy components for better performance
-const InteractiveMap = lazy(() => import("./InteractiveMap"));
-const RealGoogleMapsView = lazy(() => import("./RealGoogleMapsView"));
 
 // Import complete events data - ALL 200+ events from official Token2049 spreadsheet
 import { completeEventsData as realEvents, type Event } from "../data/completeEventsData";
@@ -33,7 +30,7 @@ import ballroomImage from "@assets/generated_images/VIP_summit_ballroom_venue_f1
 import conventionImage from "@assets/generated_images/Marina_Bay_convention_center_9d66ffba.png";
 import moicLogo from "@assets/MOIC_Logo_Blue_1758993398796.png";
 
-type ViewMode = 'grid' | 'list' | 'map';
+type ViewMode = 'grid' | 'list';
 
 export default function DashboardLayout() {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
@@ -264,12 +261,6 @@ export default function DashboardLayout() {
             ))}
           </div>
         );
-      case 'map':
-        return (
-          <Suspense fallback={<div className="flex items-center justify-center min-h-[500px] bg-muted rounded-lg"><div className="text-sm text-muted-foreground">Loading map...</div></div>}>
-            <RealGoogleMapsView events={filteredEvents} className="min-h-[500px]" />
-          </Suspense>
-        );
       default:
         return null;
     }
@@ -285,7 +276,7 @@ export default function DashboardLayout() {
       />
 
       {/* Hero Section */}
-      <HeroSection onViewMap={() => setViewMode('map')} />
+      <HeroSection onViewMap={() => {}} />
 
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 py-8">
@@ -346,7 +337,6 @@ export default function DashboardLayout() {
                 <div className="flex items-center gap-2">
                   {renderViewModeButton('grid', <Grid3X3 className="h-4 w-4" />, 'Grid')}
                   {renderViewModeButton('list', <List className="h-4 w-4" />, 'List')}
-                  {renderViewModeButton('map', <Map className="h-4 w-4" />, 'Map')}
                 </div>
               </div>
 

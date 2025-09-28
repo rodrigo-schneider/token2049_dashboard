@@ -126,19 +126,19 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
             >
               <CardContent className="p-0">
                 {/* Photo */}
-                <div className="relative h-48 sm:h-52 overflow-hidden bg-muted">
+                <div className="relative h-32 sm:h-36 overflow-hidden bg-muted">
                   <img 
                     src={member.photo} 
                     alt={member.name}
                     className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     style={{ 
-                      imageRendering: 'crisp-edges',
-                      filter: 'contrast(1.05) brightness(1.02) saturate(1.1)',
+                      imageRendering: 'auto',
+                      filter: 'contrast(1.1) brightness(1.05) saturate(1.15)',
                     }}
                     loading="lazy"
                     data-testid={`img-team-${member.id}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
                 </div>
 
                 {/* Member Info */}
