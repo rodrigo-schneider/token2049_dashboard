@@ -90,6 +90,8 @@ export default function LeafletMapView({
 
   // Singapore center coordinates
   const singaporeCenter: [number, number] = [1.3521, 103.8198];
+  
+  console.log(`LeafletMapView: Rendering ${events.length} events, ${eventGroups.length} groups`);
 
   return (
     <div className="relative h-96 rounded-lg overflow-hidden border">

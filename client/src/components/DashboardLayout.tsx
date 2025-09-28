@@ -292,7 +292,16 @@ export default function DashboardLayout() {
       />
 
       {/* Hero Section */}
-      <HeroSection onViewMap={() => {}} />
+      <HeroSection onViewMap={() => {
+        setViewMode('map');
+        // Scroll to events section
+        setTimeout(() => {
+          const eventsSection = document.querySelector('[data-testid="events-map"]');
+          if (eventsSection) {
+            eventsSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }} />
 
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 py-8">

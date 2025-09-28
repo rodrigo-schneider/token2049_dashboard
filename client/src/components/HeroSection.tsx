@@ -48,10 +48,28 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
             </h1>
             
             {/* Description */}
-            <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl">
+            <p className="text-lg md:text-xl text-primary-foreground/80 mb-6 max-w-2xl">
               Discover and navigate {totalEvents}+ exclusive crypto and Web3 events happening alongside 
               Token2049 Singapore. Advanced filtering, real-time updates, and interactive maps.
             </p>
+            
+            {/* Official Token2049 Link */}
+            <div className="mb-8 p-4 bg-primary/10 backdrop-blur-sm rounded-lg border border-primary/20">
+              <div className="flex items-center gap-3">
+                <div className="text-primary-foreground">
+                  <p className="font-semibold">Official Token2049 Singapore</p>
+                  <a 
+                    href="https://www.asia.token2049.com/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground underline transition-colors"
+                    data-testid="link-token2049-hero"
+                  >
+                    www.asia.token2049.com →
+                  </a>
+                </div>
+              </div>
+            </div>
             
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -96,6 +114,18 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                   </div>
                 </div>
               </div>
+            </div>
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                size="lg" 
+                className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                onClick={onViewMap}
+                data-testid="button-view-interactive-maps"
+              >
+                View Interactive Maps
+              </Button>
             </div>
             
           </div>
