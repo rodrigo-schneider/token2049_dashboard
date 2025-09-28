@@ -176,12 +176,12 @@ export default function DashboardLayout() {
 
     // Time Slots filter
     if (activeFilters.timeSlots.length > 0) {
-      if (!event.time || !event.time.start) {
+      if (!event.startTime) {
         return false;
       }
       
-      // Extract hour from time (assuming format like "18:00" or "6:00 PM")
-      const timeStr = event.time.start.toLowerCase().replace(/\s+/g, '');
+      // Extract hour from startTime (format like "7:00 PM", "10:00 AM", etc.)
+      const timeStr = event.startTime.toLowerCase().replace(/\s+/g, '');
       let hour = 0;
       
       if (timeStr.includes('pm') || timeStr.includes('am')) {
@@ -220,8 +220,31 @@ export default function DashboardLayout() {
         return false;
       }
       
-      // Parse event date and check if it falls within the range
-      const eventDate = new Date(event.date);
+      // Convert event date format ("29th September", "30th September", etc.) to proper date
+      // Token2049 is September 18-19, 2024, but side events run Sept 29 - Oct 3, 2024
+      const eventDateStr = event.date.toLowerCase();
+      let eventDate: Date | null = null;
+      
+      if (eventDateStr.includes('29') && eventDateStr.includes('september')) {
+        eventDate = new Date('2024-09-29');
+      } else if (eventDateStr.includes('30') && eventDateStr.includes('september')) {
+        eventDate = new Date('2024-09-30');
+      } else if (eventDateStr.includes('1st') && eventDateStr.includes('october')) {
+        eventDate = new Date('2024-10-01');
+      } else if (eventDateStr.includes('2nd') && eventDateStr.includes('october')) {
+        eventDate = new Date('2024-10-02');
+      } else if (eventDateStr.includes('3rd') && eventDateStr.includes('october')) {
+        eventDate = new Date('2024-10-03');
+      } else if (eventDateStr.includes('18') && eventDateStr.includes('september')) {
+        eventDate = new Date('2024-09-18');
+      } else if (eventDateStr.includes('19') && eventDateStr.includes('september')) {
+        eventDate = new Date('2024-09-19');
+      }
+      
+      if (!eventDate) {
+        return false; // Can't parse date, exclude from filter
+      }
+      
       const startDate = new Date(activeFilters.dateRange.start);
       const endDate = new Date(activeFilters.dateRange.end);
       
