@@ -120,9 +120,9 @@ export default function LeafletMapView({
             key={index}
             position={[lat, lng]}
           >
-            <Popup maxWidth={400} maxHeight={300} className="leaflet-popup-mobile-scroll">
+            <Popup maxWidth={280} maxHeight={200} className="leaflet-popup-mobile-scroll">
               <div 
-                className="space-y-3 p-1 max-h-64 overflow-y-auto" 
+                className="space-y-2 p-1 max-h-40 overflow-y-auto" 
                 style={{
                   WebkitOverflowScrolling: 'touch', 
                   touchAction: 'pan-y',
@@ -134,53 +134,52 @@ export default function LeafletMapView({
                 onTouchEnd={(e) => e.stopPropagation()}
               >
                 {groupEvents.length > 1 && (
-                  <div className="text-sm font-medium text-center mb-2">
-                    {groupEvents.length} events at this location
+                  <div className="text-xs font-medium text-center mb-1">
+                    {groupEvents.length} events here
                   </div>
                 )}
                 
                 {groupEvents.map((event) => (
                   <Card key={event.id} className="border-0 shadow-none">
-                    <CardContent className="p-3 space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-semibold text-sm line-clamp-2">
+                    <CardContent className="p-2 space-y-1">
+                      <div className="flex items-start justify-between gap-1">
+                        <h4 className="font-semibold text-xs line-clamp-1">
                           {event.title}
                         </h4>
                         {getCostBadge(event.cost)}
                       </div>
                       
-                      <div className="space-y-1 text-xs text-muted-foreground">
+                      <div className="space-y-0.5 text-xs text-muted-foreground">
                         <div className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          <span>{event.date}</span>
+                          <Calendar className="w-2.5 h-2.5" />
+                          <span className="truncate">{event.date}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          <span>{event.startTime} - {event.endTime}</span>
+                          <Clock className="w-2.5 h-2.5" />
+                          <span className="truncate">{event.startTime}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <MapPin className="w-3 h-3" />
-                          <span className="line-clamp-1">{event.venue}</span>
+                          <MapPin className="w-2.5 h-2.5" />
+                          <span className="truncate">{event.venue}</span>
                         </div>
                       </div>
                       
-                      <div className="flex gap-2 pt-1">
+                      <div className="flex gap-1 pt-1">
                         <Button
                           size="sm"
                           variant="outline"
-                          className="text-xs h-6 px-2"
+                          className="text-xs h-5 px-1.5 flex-1"
                           onClick={() => onEventSelect?.(event)}
                         >
-                          View Details
+                          Details
                         </Button>
                         {event.registrationUrl && (
                           <Button
                             size="sm"
                             variant="default"
-                            className="text-xs h-6 px-2"
+                            className="text-xs h-5 px-1.5 flex-1"
                             onClick={() => window.open(event.registrationUrl, '_blank')}
                           >
-                            <ExternalLink className="w-3 h-3 mr-1" />
                             Register
                           </Button>
                         )}

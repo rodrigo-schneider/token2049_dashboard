@@ -96,7 +96,7 @@ export default function SearchBar({
     <div className={`relative ${className}`} data-testid="container-search">
       {/* Search Input */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
         <Input
           ref={inputRef}
           type="text"
@@ -106,23 +106,24 @@ export default function SearchBar({
           onFocus={() => setShowSuggestions(query.length > 0)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
+              e.preventDefault();
               handleSearch(query);
             } else if (e.key === 'Escape') {
               setShowSuggestions(false);
             }
           }}
-          className="pl-10 pr-12 h-11"
+          className="pl-10 pr-10 h-11"
           data-testid="input-search"
         />
         {query && (
           <Button
             variant="ghost"
-            size="icon"
+            size="sm"
             onClick={clearSearch}
-            className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8"
+            className="absolute right-1 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-muted/80"
             data-testid="button-clear-search"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3 w-3" />
           </Button>
         )}
       </div>

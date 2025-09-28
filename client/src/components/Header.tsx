@@ -58,34 +58,9 @@ export default function Header({ onMenuClick, onSearchClick, onFilterClick }: He
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onSearchClick}
-            className="md:hidden"
-            data-testid="button-search-mobile"
-          >
-            <Search className="h-5 w-5" />
-          </Button>
-          
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onFilterClick}
-            className="md:hidden relative"
-            data-testid="button-filter-mobile"
-          >
-            <Filter className="h-5 w-5" />
-            <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 text-xs bg-primary">
-              3
-            </Badge>
-          </Button>
-
-          <div className="hidden md:block">
-            <Badge variant="secondary" data-testid="badge-event-count">
-              {totalEvents}+ Events
-            </Badge>
-          </div>
+          <Badge variant="secondary" data-testid="badge-event-count">
+            {totalEvents}+ Events
+          </Badge>
         </div>
       </div>
     </header>
