@@ -222,7 +222,7 @@ export default function DashboardLayout() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between mb-2">
                       <h3 className="font-semibold text-lg">
-                        {event.title || 'Título não disponível'}
+                        {event.title || 'Title unavailable'}
                       </h3>
                       <Badge variant={
                         event.cost.type === 'free' ? 'secondary' : 
@@ -239,15 +239,15 @@ export default function DashboardLayout() {
                       {event.date || 'Date unavailable'} • {
                         event.startTime && event.endTime 
                           ? `${event.startTime} - ${event.endTime}` 
-                          : 'Horário não disponível'
+                          : 'Time unavailable'
                       }
                     </p>
                     <p className="text-sm text-muted-foreground mb-3">
-                      {event.venue || 'Local não disponível'}
+                      {event.venue || 'Venue unavailable'}
                     </p>
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">
-                        {event.category || 'Categoria não disponível'}
+                        {event.category || 'Category unavailable'}
                       </Badge>
                       {event.attendees && (
                         <span className="text-xs text-muted-foreground">

@@ -80,7 +80,7 @@ export default function EventCard({
       case 'paid':
         return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">{cost.price || 'Paid'}</Badge>;
       case 'unknown':
-        return <Badge className="bg-gray-500/20 text-gray-400 border-gray-500/30">Preço não disponível</Badge>;
+        return <Badge className="bg-gray-500/20 text-gray-400 border-gray-500/30">Price unavailable</Badge>;
       default:
         return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">{cost.price || 'Paid'}</Badge>;
     }
@@ -137,7 +137,7 @@ export default function EventCard({
         {/* Category & Attendees */}
         <div className="flex items-center justify-between mb-2">
           <Badge variant="secondary" className="text-xs">
-            {category || 'Categoria não disponível'}
+            {category || 'Category unavailable'}
           </Badge>
           {attendees && (
             <div className="flex items-center gap-1 text-muted-foreground text-sm">
@@ -149,7 +149,7 @@ export default function EventCard({
         
         {/* Title */}
         <h3 className="font-semibold text-sm mb-2 line-clamp-2 group-hover:text-primary transition-colors" data-testid={`text-title-${id}`}>
-          {title || 'Título não disponível'}
+          {title || 'Title unavailable'}
         </h3>
         
         {/* Date & Time - Mobile Friendly */}
@@ -157,7 +157,7 @@ export default function EventCard({
           <div className="flex items-center gap-1">
             <Calendar className="h-4 w-4" />
             <span data-testid={`text-date-${id}`}>
-              {date || 'Data não disponível'}
+              {date || 'Date unavailable'}
             </span>
           </div>
           <div className="flex items-center gap-1">
@@ -165,7 +165,7 @@ export default function EventCard({
             <span data-testid={`text-time-${id}`}>
               {startTime && endTime 
                 ? `${startTime} - ${endTime}` 
-                : 'Horário não disponível'}
+                : 'Time unavailable'}
             </span>
           </div>
         </div>
@@ -175,10 +175,10 @@ export default function EventCard({
           <MapPin className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
           <div>
             <p className="font-medium text-foreground" data-testid={`text-venue-${id}`}>
-              {venue || 'Local não disponível'}
+              {venue || 'Venue unavailable'}
             </p>
             <p className="text-muted-foreground line-clamp-1" data-testid={`text-address-${id}`}>
-              {address || 'Endereço não disponível'}
+              {address || 'Address unavailable'}
             </p>
           </div>
         </div>
