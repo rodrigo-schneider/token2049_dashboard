@@ -4,8 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Label } from "@/components/ui/label";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { 
   CalendarIcon, 
   MapPin, 
@@ -15,8 +13,7 @@ import {
   X,
   Tag
 } from "lucide-react";
-import { useState } from "react";
-import { format } from "date-fns";
+import { useState, useEffect } from "react";
 
 interface FilterSidebarProps {
   onClose?: () => void;
@@ -52,11 +49,34 @@ export default function FilterSidebar({
   const selectedPriceRanges = activeFilters.priceRanges;
   const selectedTimeSlots = activeFilters.timeSlots || [];
   const selectedDateRange = activeFilters.dateRange;
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-  const [dateRange, setDateRange] = useState<{from: Date | undefined; to: Date | undefined}>({
-    from: selectedDateRange ? new Date(selectedDateRange.start) : undefined,
-    to: selectedDateRange ? new Date(selectedDateRange.end) : undefined,
-  });
+  const [selectedEventDates, setSelectedEventDates] = useState<string[]>([]);
+
+  // Available event dates from Token2049 Singapore
+  const eventDates = [
+    { label: "29th September", value: "2024-09-29" },
+    { label: "30th September", value: "2024-09-30" },
+    { label: "2nd October", value: "2024-10-02" },
+    { label: "3rd October", value: "2024-10-03" }
+  ];
+
+  // Sync selectedEventDates with activeFilters.dateRange
+  useEffect(() => {
+    if (selectedDateRange && selectedDateRange.start && selectedDateRange.end) {
+      // Convert dateRange back to selectedEventDates
+      const eventDatesInRange = eventDates
+        .filter(eventDate => {
+          const eventDateObj = new Date(eventDate.value);
+          const startDate = new Date(selectedDateRange.start);
+          const endDate = new Date(selectedDateRange.end);
+          return eventDateObj >= startDate && eventDateObj <= endDate;
+        })
+        .map(eventDate => eventDate.value);
+      
+      setSelectedEventDates(eventDatesInRange);
+    } else {
+      setSelectedEventDates([]);
+    }
+  }, [selectedDateRange]);
 
   const regions = [
     "Marina Bay", "Orchard", "CBD", "Sentosa", "Raffles Place", "Clarke Quay"
@@ -88,6 +108,7 @@ export default function FilterSidebar({
     if (activeFilters.dateRange) {
       onFilterChange?.('dateRange', null);
     }
+    setSelectedEventDates([]);
     console.log('All filters cleared');
   };
 
@@ -97,7 +118,7 @@ export default function FilterSidebar({
     selectedTimeSlots.length +
     selectedCategories.length +
     selectedPriceRanges.length +
-    (selectedDateRange ? 1 : 0);
+    selectedEventDates.length;
 
   return (
     <Card className={`${className} border-border/50`} data-testid="card-filter-sidebar">
@@ -151,73 +172,48 @@ export default function FilterSidebar({
 
         <Separator />
 
-        {/* Date Filter */}
+        {/* Event Dates Filter */}
         <div className="space-y-3">
           <Label className="flex items-center gap-2 font-medium">
             <CalendarIcon className="h-4 w-4" />
-            Date Range
+            Event Dates
           </Label>
-          <Popover open={isDatePickerOpen} onOpenChange={setIsDatePickerOpen}>
-            <PopoverTrigger asChild>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start"
-                data-testid="button-date-picker"
-              >
-                <CalendarIcon className="h-4 w-4 mr-2" />
-                {dateRange.from && dateRange.to ? (
-                  `${format(dateRange.from, "MMM dd")} - ${format(dateRange.to, "MMM dd, yyyy")}`
-                ) : selectedDateRange ? (
-                  'Sep 29 - Oct 3, 2024'
-                ) : (
-                  'Select Date Range'
-                )}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-              <Calendar
-                mode="range"
-                defaultMonth={dateRange.from || new Date(2024, 8, 29)} // September 2024
-                selected={{from: dateRange.from, to: dateRange.to}}
-                onSelect={(range) => {
-                  if (range) {
-                    setDateRange({
-                      from: range.from,
-                      to: range.to
-                    });
-                    if (range.from && range.to) {
-                      // Apply the date range filter
-                      const newDateRange = {
-                        start: format(range.from, "yyyy-MM-dd"),
-                        end: format(range.to, "yyyy-MM-dd")
-                      };
-                      onFilterChange?.('dateRange', newDateRange);
-                      setIsDatePickerOpen(false);
-                    }
+          <div className="space-y-2">
+            {eventDates.map((eventDate) => (
+              <Badge
+                key={eventDate.value}
+                variant={selectedEventDates.includes(eventDate.value) ? "default" : "outline"}
+                className="cursor-pointer hover-elevate w-full justify-center"
+                onClick={() => {
+                  let newSelected: string[];
+                  
+                  if (selectedEventDates.includes(eventDate.value)) {
+                    // Remove the date
+                    newSelected = selectedEventDates.filter(d => d !== eventDate.value);
+                  } else {
+                    // Add the date
+                    newSelected = [...selectedEventDates, eventDate.value];
                   }
-                }}
-                numberOfMonths={2}
-                disabled={(date) => 
-                  date < new Date(2024, 8, 18) || // September 18, 2024
-                  date > new Date(2024, 9, 10)   // October 10, 2024
-                }
-              />
-              <div className="p-3 border-t">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="w-full"
-                  onClick={() => {
-                    setDateRange({from: undefined, to: undefined});
+                  
+                  // Update date range filter immediately
+                  if (newSelected.length === 0) {
                     onFilterChange?.('dateRange', null);
-                    setIsDatePickerOpen(false);
-                  }}
-                >
-                  Clear Date Range
-                </Button>
-              </div>
-            </PopoverContent>
-          </Popover>
+                  } else {
+                    const sortedDates = newSelected.sort();
+                    onFilterChange?.('dateRange', { 
+                      start: sortedDates[0], 
+                      end: sortedDates[sortedDates.length - 1] 
+                    });
+                  }
+                  
+                  console.log(`Event date ${selectedEventDates.includes(eventDate.value) ? 'removed' : 'added'}: ${eventDate.value}`);
+                }}
+                data-testid={`badge-event-date-${eventDate.value}`}
+              >
+                {eventDate.label}
+              </Badge>
+            ))}
+          </div>
         </div>
 
         <Separator />
