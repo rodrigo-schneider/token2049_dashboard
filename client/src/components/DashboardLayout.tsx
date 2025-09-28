@@ -208,61 +208,6 @@ export default function DashboardLayout() {
             ))}
           </div>
         );
-      case 'list':
-        return (
-          <div className="space-y-4" data-testid="events-list">
-            {filteredEvents.slice(0, displayCount).map((event: Event) => (
-              <div key={event.id} className="bg-card rounded-lg border p-4 hover-elevate">
-                <div className="flex items-start gap-4">
-                  {event.image && (
-                    <img 
-                      src={event.image} 
-                      alt={event.venue || 'Event image'}
-                      className="w-24 h-24 object-cover rounded-lg flex-shrink-0"
-                    />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-lg">
-                        {event.title || 'Title unavailable'}
-                      </h3>
-                      <Badge variant={
-                        event.cost.type === 'free' ? 'secondary' : 
-                        event.cost.type === 'invitation-only' ? 'default' :
-                        event.cost.type === 'unknown' ? 'outline' : 'outline'
-                      }>
-                        {event.cost.type === 'free' ? 'Free' : 
-                         event.cost.type === 'invitation-only' ? 'Invitation Only' :
-                         event.cost.type === 'unknown' ? 'Price unavailable' :
-                         event.cost.price || 'Paid'}
-                      </Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-2">
-                      {event.date || 'Date unavailable'} • {
-                        event.startTime && event.endTime 
-                          ? `${event.startTime} - ${event.endTime}` 
-                          : 'Time unavailable'
-                      }
-                    </p>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      {event.venue || 'Venue unavailable'}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline">
-                        {event.category || 'Category unavailable'}
-                      </Badge>
-                      {event.attendees && (
-                        <span className="text-xs text-muted-foreground">
-                          {event.attendees}+ attendees
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        );
       case 'map':
         return (
           <div data-testid="events-map">
@@ -358,7 +303,6 @@ export default function DashboardLayout() {
 
                 <div className="flex items-center gap-2">
                   {renderViewModeButton('grid', <Grid3X3 className="h-4 w-4" />, 'Grid')}
-                  {renderViewModeButton('list', <List className="h-4 w-4" />, 'List')}
                   {renderViewModeButton('map', <MapPin className="h-4 w-4" />, 'Map')}
                 </div>
               </div>
@@ -379,7 +323,7 @@ export default function DashboardLayout() {
             </div>
 
             {/* Load More */}
-            {(viewMode === 'grid' || viewMode === 'list') && displayCount < filteredEvents.length ? (
+            {viewMode === 'grid' && displayCount < filteredEvents.length ? (
               <div className="text-center">
                 <Button 
                   variant="outline" 
