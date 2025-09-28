@@ -13,12 +13,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
   const totalEvents = completeEventsData.length;
   const freeEvents = completeEventsData.filter(event => event.cost.type === 'free').length;
   
-  // todo: remove mock functionality - countdown should be dynamic
-  const timeUntilEvent = {
-    days: 2,
-    hours: 14,
-    minutes: 23
-  };
+  // Calculate additional statistics
+  const totalVenues = new Set(completeEventsData.map(event => event.venue)).size;
 
   return (
     <section className="relative h-[400px] md:h-[500px] overflow-hidden">
@@ -73,7 +69,7 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 <div className="flex items-center gap-2 text-primary-foreground">
                   <MapPin className="h-5 w-5" />
                   <div>
-                    <p className="text-2xl font-bold" data-testid="text-venue-count">50+</p>
+                    <p className="text-2xl font-bold" data-testid="text-venue-count">{totalVenues}+</p>
                     <p className="text-sm opacity-80">Venues</p>
                   </div>
                 </div>
@@ -93,10 +89,10 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 <div className="flex items-center gap-2 text-primary-foreground">
                   <Clock className="h-5 w-5" />
                   <div>
-                    <p className="text-2xl font-bold" data-testid="text-countdown">
-                      {timeUntilEvent.days}d {timeUntilEvent.hours}h
+                    <p className="text-2xl font-bold" data-testid="text-live-status">
+                      LIVE
                     </p>
-                    <p className="text-sm opacity-80">Until Event</p>
+                    <p className="text-sm opacity-80">Event Status</p>
                   </div>
                 </div>
               </div>

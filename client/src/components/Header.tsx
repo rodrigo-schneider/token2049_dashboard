@@ -37,12 +37,20 @@ export default function Header({ onMenuClick, onSearchClick, onFilterClick }: He
             data-testid="img-moic-logo"
           />
           <div className="hidden sm:block w-px h-6 bg-border" />
-          <img 
-            src={tokenLogo} 
-            alt="Token2049" 
-            className="h-4 sm:h-6 w-auto hidden xs:block"
-            data-testid="img-token2049-logo"
-          />
+          <a 
+            href="https://www.asia.token2049.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden xs:block"
+            data-testid="link-token2049-official"
+          >
+            <img 
+              src={tokenLogo} 
+              alt="Token2049" 
+              className="h-4 sm:h-6 w-auto hover:opacity-80 transition-opacity"
+              data-testid="img-token2049-logo"
+            />
+          </a>
         </div>
 
         {/* Spacer */}
