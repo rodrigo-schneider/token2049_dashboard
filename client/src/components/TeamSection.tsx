@@ -126,11 +126,11 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
             >
               <CardContent className="p-0">
                 {/* Photo */}
-                <div className="relative h-40 sm:h-44 overflow-hidden bg-muted flex items-center justify-center">
+                <div className="relative h-32 sm:h-36 overflow-hidden bg-muted">
                   <img 
                     src={member.photo} 
                     alt={member.name}
-                    className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     style={{ 
                       imageRendering: 'auto',
                       filter: 'contrast(1.05) brightness(1.02) saturate(1.1)',

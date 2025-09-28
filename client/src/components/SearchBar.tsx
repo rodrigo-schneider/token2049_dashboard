@@ -95,42 +95,44 @@ export default function SearchBar({
   return (
     <div className={`relative ${className}`} data-testid="container-search">
       {/* Search Input */}
-      <div className="relative flex">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
-        <Input
-          ref={inputRef}
-          type="text"
-          placeholder={placeholder}
-          value={query}
-          onChange={(e) => handleInputChange(e.target.value)}
-          onFocus={() => setShowSuggestions(query.length > 0)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              handleSearch(query);
-            } else if (e.key === 'Escape') {
-              setShowSuggestions(false);
-            }
-          }}
-          className="pl-10 pr-20 h-11 flex-1"
-          data-testid="input-search"
-        />
-        {query && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={clearSearch}
-            className="absolute right-12 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-muted/80 z-20"
-            data-testid="button-clear-search"
-          >
-            <X className="h-3 w-3" />
-          </Button>
-        )}
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          <Input
+            ref={inputRef}
+            type="text"
+            placeholder={placeholder}
+            value={query}
+            onChange={(e) => handleInputChange(e.target.value)}
+            onFocus={() => setShowSuggestions(query.length > 0)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearch(query);
+              } else if (e.key === 'Escape') {
+                setShowSuggestions(false);
+              }
+            }}
+            className="pl-10 pr-10 h-11"
+            data-testid="input-search"
+          />
+          {query && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={clearSearch}
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-muted/80"
+              data-testid="button-clear-search"
+            >
+              <X className="h-3 w-3" />
+            </Button>
+          )}
+        </div>
         <Button
-          variant="ghost"
+          variant="outline"
           size="sm"
           onClick={() => handleSearch(query)}
-          className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted/80 z-20"
+          className="h-11 px-3 flex-shrink-0"
           data-testid="button-search-enter"
           disabled={!query.trim()}
         >
