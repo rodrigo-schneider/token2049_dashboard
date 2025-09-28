@@ -17,51 +17,68 @@ export default function Header({ onMenuClick, onSearchClick, onFilterClick }: He
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card/80 backdrop-blur-md">
       <div className="flex h-16 items-center px-4 md:px-6 gap-3 md:gap-6">
-        {/* Mobile Menu Button */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden flex-shrink-0"
-          onClick={onMenuClick}
-          data-testid="button-menu-toggle"
-        >
-          <Menu className="h-5 w-5" />
-        </Button>
-        
-        {/* Logo Section - Responsive */}
-        <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+        {/* Left Side - Mobile Menu + MOIC Logo */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden flex-shrink-0"
+            onClick={onMenuClick}
+            data-testid="button-menu-toggle"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+          
           <img 
             src={moicLogo} 
             alt="MOIC Digital" 
             className="h-5 sm:h-8 w-auto"
             data-testid="img-moic-logo"
           />
-          <div className="hidden sm:block w-px h-6 bg-border" />
+        </div>
+
+        {/* Desktop Logo Section - Hidden on mobile */}
+        <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
+          <div className="w-px h-6 bg-border" />
           <a 
             href="https://www.asia.token2049.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden xs:block"
             data-testid="link-token2049-official"
           >
             <img 
               src={tokenLogo} 
               alt="Token2049" 
-              className="h-4 sm:h-6 w-auto hover:opacity-80 transition-opacity"
+              className="h-6 w-auto hover:opacity-80 transition-opacity"
               data-testid="img-token2049-logo"
             />
           </a>
         </div>
 
-        {/* Spacer */}
-        <div className="flex-1"></div>
-
-        {/* Actions */}
-        <div className="flex items-center gap-2">
+        {/* Center - Badge (Desktop only) */}
+        <div className="flex-1 hidden sm:block"></div>
+        <div className="hidden sm:flex items-center gap-2">
           <Badge variant="secondary" data-testid="badge-event-count">
             {totalEvents}+ Events
           </Badge>
         </div>
+
+        {/* Right Side - Token2049 Logo (Mobile only) */}
+        <div className="flex-1 sm:hidden"></div>
+        <a 
+          href="https://www.asia.token2049.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sm:hidden flex-shrink-0"
+          data-testid="link-token2049-official-mobile"
+        >
+          <img 
+            src={tokenLogo} 
+            alt="Token2049" 
+            className="h-5 w-auto hover:opacity-80 transition-opacity"
+            data-testid="img-token2049-logo-mobile"
+          />
+        </a>
       </div>
     </header>
   );
