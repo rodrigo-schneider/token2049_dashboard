@@ -216,8 +216,8 @@ export const realEventLinks: string[] = [
 
 // Get event data from URL using the complete data
 const getEventDataFromUrl = (url: string): Event | null => {
-  // Check if we have complete data for this URL
-  const completeEvent = urlToEventMap.get(url);
+  // Find event by registration URL in the complete data
+  const completeEvent = completeEventsData.find(event => event.registrationUrl === url);
   if (completeEvent) {
     return completeEvent;
   }
