@@ -97,6 +97,7 @@ export default function SearchBar({
       {/* Search Input */}
       <div className="flex items-center gap-3">
         <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           <Input
             ref={inputRef}
             type="text"
@@ -112,26 +113,15 @@ export default function SearchBar({
                 setShowSuggestions(false);
               }
             }}
-            className="pl-4 pr-10 h-11"
+            className="pl-10 pr-4 h-11"
             data-testid="input-search"
           />
-          {query && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={clearSearch}
-              className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted/80 z-10"
-              data-testid="button-clear-search"
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          )}
         </div>
         <Button
           variant="outline"
           size="sm"
           onClick={() => handleSearch(query)}
-          className="h-11 px-4 flex-shrink-0 hover:bg-primary hover:text-primary-foreground transition-colors enabled:opacity-100 disabled:opacity-50"
+          className="h-11 px-4 flex-shrink-0 hover:bg-primary hover:text-primary-foreground transition-colors"
           data-testid="button-search-enter"
         >
           <Search className="h-4 w-4" />
