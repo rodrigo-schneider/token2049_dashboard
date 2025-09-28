@@ -120,10 +120,10 @@ export default function SearchBar({
               variant="ghost"
               size="sm"
               onClick={clearSearch}
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-muted/80"
+              className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted/80 z-10"
               data-testid="button-clear-search"
             >
-              <X className="h-3 w-3" />
+              <X className="h-4 w-4" />
             </Button>
           )}
         </div>
@@ -131,9 +131,8 @@ export default function SearchBar({
           variant="outline"
           size="sm"
           onClick={() => handleSearch(query)}
-          className="h-11 px-4 flex-shrink-0 hover:bg-primary hover:text-primary-foreground transition-colors"
+          className="h-11 px-4 flex-shrink-0 hover:bg-primary hover:text-primary-foreground transition-colors enabled:opacity-100 disabled:opacity-50"
           data-testid="button-search-enter"
-          disabled={!query.trim()}
         >
           <Search className="h-4 w-4" />
         </Button>

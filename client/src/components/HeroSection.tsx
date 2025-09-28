@@ -30,10 +30,10 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
       />
       
       {/* Gradient Overlay - Dark overlay for better text visibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/50" />
+      <div className="absolute inset-0 bg-black/70" />
       
       {/* Content */}
-      <div className="relative h-full flex items-center z-10">
+      <div className="relative h-full flex items-center z-20">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl">
             {/* Badge */}
@@ -78,7 +78,7 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 </div>
               </div>
               
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 col-span-2 md:col-span-1 md:mx-0 mx-auto max-w-xs">
                 <div className="flex items-center gap-2 text-white">
                   <Users className="h-5 w-5" />
                   <div>

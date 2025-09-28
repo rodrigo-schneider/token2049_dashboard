@@ -283,7 +283,6 @@ export default function DashboardLayout() {
                   >
                     <SlidersHorizontal className="h-4 w-4 mr-2" />
                     Filters
-                    <Badge variant="secondary" className="ml-2">3</Badge>
                   </Button>
                 </div>
 

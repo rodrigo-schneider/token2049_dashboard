@@ -89,11 +89,6 @@ export default function FilterSidebar({
           <div className="flex items-center gap-2">
             <Filter className="h-5 w-5" />
             <CardTitle className="text-lg">Filters</CardTitle>
-            {activeFilterCount > 0 && (
-              <Badge variant="secondary" data-testid="badge-active-filters">
-                {activeFilterCount}
-              </Badge>
-            )}
           </div>
           {onClose && (
             <Button
