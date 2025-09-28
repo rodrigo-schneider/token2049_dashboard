@@ -120,8 +120,19 @@ export default function LeafletMapView({
             key={index}
             position={[lat, lng]}
           >
-            <Popup maxWidth={400} maxHeight={300}>
-              <div className="space-y-3 p-1 max-h-64 overflow-y-auto">
+            <Popup maxWidth={400} maxHeight={300} className="leaflet-popup-mobile-scroll">
+              <div 
+                className="space-y-3 p-1 max-h-64 overflow-y-auto" 
+                style={{
+                  WebkitOverflowScrolling: 'touch', 
+                  touchAction: 'pan-y',
+                  overscrollBehavior: 'contain',
+                  scrollbarWidth: 'thin'
+                }}
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchMove={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
+              >
                 {groupEvents.length > 1 && (
                   <div className="text-sm font-medium text-center mb-2">
                     {groupEvents.length} events at this location

@@ -326,3 +326,14 @@
     inset: -1px;
   }
 }
+
+/* Mobile scroll fix for Leaflet popups */
+.leaflet-popup-mobile-scroll .leaflet-popup-content-wrapper {
+  overflow: visible !important;
+}
+
+.leaflet-popup-mobile-scroll .leaflet-popup-content {
+  overflow: visible !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
