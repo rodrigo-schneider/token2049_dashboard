@@ -4,8 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Label } from "@/components/ui/label";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { 
-  Calendar, 
+  CalendarIcon, 
   MapPin, 
   Clock, 
   DollarSign, 
@@ -14,6 +16,7 @@ import {
   Tag
 } from "lucide-react";
 import { useState } from "react";
+import { format } from "date-fns";
 
 interface FilterSidebarProps {
   onClose?: () => void;
@@ -49,6 +52,11 @@ export default function FilterSidebar({
   const selectedPriceRanges = activeFilters.priceRanges;
   const selectedTimeSlots = activeFilters.timeSlots || [];
   const selectedDateRange = activeFilters.dateRange;
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [dateRange, setDateRange] = useState<{from: Date | undefined; to: Date | undefined}>({
+    from: selectedDateRange ? new Date(selectedDateRange.start) : undefined,
+    to: selectedDateRange ? new Date(selectedDateRange.end) : undefined,
+  });
 
   const regions = [
     "Marina Bay", "Orchard", "CBD", "Sentosa", "Raffles Place", "Clarke Quay"
@@ -146,22 +154,70 @@ export default function FilterSidebar({
         {/* Date Filter */}
         <div className="space-y-3">
           <Label className="flex items-center gap-2 font-medium">
-            <Calendar className="h-4 w-4" />
+            <CalendarIcon className="h-4 w-4" />
             Date Range
           </Label>
-          <Button 
-            variant="outline" 
-            className="w-full justify-start"
-            onClick={() => {
-              // Toggle between preset date range and no filter
-              const newDateRange = selectedDateRange ? null : { start: '2024-09-29', end: '2024-10-03' };
-              onFilterChange?.('dateRange', newDateRange);
-            }}
-            data-testid="button-date-picker"
-          >
-            <Calendar className="h-4 w-4 mr-2" />
-            {selectedDateRange ? 'Sep 29 - Oct 3, 2024' : 'Select Date Range'}
-          </Button>
+          <Popover open={isDatePickerOpen} onOpenChange={setIsDatePickerOpen}>
+            <PopoverTrigger asChild>
+              <Button 
+                variant="outline" 
+                className="w-full justify-start"
+                data-testid="button-date-picker"
+              >
+                <CalendarIcon className="h-4 w-4 mr-2" />
+                {dateRange.from && dateRange.to ? (
+                  `${format(dateRange.from, "MMM dd")} - ${format(dateRange.to, "MMM dd, yyyy")}`
+                ) : selectedDateRange ? (
+                  'Sep 29 - Oct 3, 2024'
+                ) : (
+                  'Select Date Range'
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="range"
+                defaultMonth={dateRange.from || new Date(2024, 8, 29)} // September 2024
+                selected={{from: dateRange.from, to: dateRange.to}}
+                onSelect={(range) => {
+                  if (range) {
+                    setDateRange({
+                      from: range.from,
+                      to: range.to
+                    });
+                    if (range.from && range.to) {
+                      // Apply the date range filter
+                      const newDateRange = {
+                        start: format(range.from, "yyyy-MM-dd"),
+                        end: format(range.to, "yyyy-MM-dd")
+                      };
+                      onFilterChange?.('dateRange', newDateRange);
+                      setIsDatePickerOpen(false);
+                    }
+                  }
+                }}
+                numberOfMonths={2}
+                disabled={(date) => 
+                  date < new Date(2024, 8, 18) || // September 18, 2024
+                  date > new Date(2024, 9, 10)   // October 10, 2024
+                }
+              />
+              <div className="p-3 border-t">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => {
+                    setDateRange({from: undefined, to: undefined});
+                    onFilterChange?.('dateRange', null);
+                    setIsDatePickerOpen(false);
+                  }}
+                >
+                  Clear Date Range
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
         <Separator />
