@@ -29,28 +29,28 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
         data-testid="img-hero-background"
       />
       
-      {/* Gradient Overlay - More mobile friendly */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60" />
+      {/* Gradient Overlay - Dark overlay for better text visibility */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/50" />
       
       {/* Content */}
-      <div className="relative h-full flex items-center">
+      <div className="relative h-full flex items-center z-10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl">
             {/* Badge */}
-            <Badge className="mb-4 bg-primary/20 text-primary border-primary/30" data-testid="badge-event-status">
+            <Badge className="mb-4 bg-primary/30 text-white border-primary/50" data-testid="badge-event-status">
               Live Event Dashboard
             </Badge>
             
             {/* Title */}
-            <h1 className="font-display font-bold text-4xl md:text-6xl text-primary-foreground mb-4">
+            <h1 className="font-display font-bold text-4xl md:text-6xl text-white mb-4 drop-shadow-lg">
               TOKEN2049
-              <span className="block text-2xl md:text-4xl font-medium text-primary-foreground/90">
+              <span className="block text-2xl md:text-4xl font-medium text-white/95">
                 Singapore Side Events
               </span>
             </h1>
             
             {/* Description */}
-            <p className="text-lg md:text-xl text-primary-foreground/80 mb-6 max-w-2xl">
+            <p className="text-lg md:text-xl text-white/90 mb-6 max-w-2xl drop-shadow-md">
               Discover and navigate {totalEvents}+ exclusive crypto and Web3 events happening alongside 
               Token2049 Singapore. Advanced filtering, real-time updates, and interactive maps.
             </p>
@@ -58,8 +58,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
             
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-              <div className="bg-card/20 backdrop-blur-sm rounded-lg p-4 border border-border/20">
-                <div className="flex items-center gap-2 text-primary-foreground">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center gap-2 text-white">
                   <Calendar className="h-5 w-5" />
                   <div>
                     <p className="text-2xl font-bold" data-testid="text-total-events">{totalEvents}+</p>
@@ -68,8 +68,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 </div>
               </div>
               
-              <div className="bg-card/20 backdrop-blur-sm rounded-lg p-4 border border-border/20">
-                <div className="flex items-center gap-2 text-primary-foreground">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center gap-2 text-white">
                   <MapPin className="h-5 w-5" />
                   <div>
                     <p className="text-2xl font-bold" data-testid="text-venue-count">{totalVenues}+</p>
@@ -78,8 +78,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 </div>
               </div>
               
-              <div className="bg-card/20 backdrop-blur-sm rounded-lg p-4 border border-border/20">
-                <div className="flex items-center gap-2 text-primary-foreground">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div className="flex items-center gap-2 text-white">
                   <Users className="h-5 w-5" />
                   <div>
                     <p className="text-2xl font-bold" data-testid="text-free-events">{freeEvents}+</p>
@@ -94,7 +94,7 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 size="lg" 
-                className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg"
                 onClick={onViewMap}
                 data-testid="button-view-interactive-maps"
               >

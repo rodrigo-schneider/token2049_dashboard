@@ -117,16 +117,16 @@ export default function TeamSection({ className = "" }: TeamSectionProps) {
         </div>
 
         {/* Team Members Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 max-w-4xl mx-auto">
           {teamMembers.map((member) => (
             <Card 
               key={member.id} 
-              className="group hover-elevate overflow-hidden border-border/50 bg-card"
+              className="group hover-elevate overflow-hidden border-border/50 bg-card max-w-sm mx-auto"
               data-testid={`card-team-${member.id}`}
             >
               <CardContent className="p-0">
                 {/* Photo */}
-                <div className="relative h-32 sm:h-36 overflow-hidden bg-muted">
+                <div className="relative h-48 sm:h-52 overflow-hidden bg-muted">
                   <img 
                     src={member.photo} 
                     alt={member.name}

@@ -95,9 +95,8 @@ export default function SearchBar({
   return (
     <div className={`relative ${className}`} data-testid="container-search">
       {/* Search Input */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           <Input
             ref={inputRef}
             type="text"
@@ -113,7 +112,7 @@ export default function SearchBar({
                 setShowSuggestions(false);
               }
             }}
-            className="pl-10 pr-10 h-11"
+            className="pl-4 pr-10 h-11"
             data-testid="input-search"
           />
           {query && (
@@ -132,7 +131,7 @@ export default function SearchBar({
           variant="outline"
           size="sm"
           onClick={() => handleSearch(query)}
-          className="h-11 px-3 flex-shrink-0"
+          className="h-11 px-4 flex-shrink-0 hover:bg-primary hover:text-primary-foreground transition-colors"
           data-testid="button-search-enter"
           disabled={!query.trim()}
         >
