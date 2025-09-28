@@ -229,14 +229,14 @@ export default function DashboardLayout() {
                         event.cost.type === 'invitation-only' ? 'default' :
                         event.cost.type === 'unknown' ? 'outline' : 'outline'
                       }>
-                        {event.cost.type === 'free' ? 'Gratuito' : 
-                         event.cost.type === 'invitation-only' ? 'Convite' :
-                         event.cost.type === 'unknown' ? 'Preço não disponível' :
-                         event.cost.price || 'Pago'}
+                        {event.cost.type === 'free' ? 'Free' : 
+                         event.cost.type === 'invitation-only' ? 'Invitation Only' :
+                         event.cost.type === 'unknown' ? 'Price unavailable' :
+                         event.cost.price || 'Paid'}
                       </Badge>
                     </div>
                     <p className="text-sm text-muted-foreground mb-2">
-                      {event.date || 'Data não disponível'} • {
+                      {event.date || 'Date unavailable'} • {
                         event.startTime && event.endTime 
                           ? `${event.startTime} - ${event.endTime}` 
                           : 'Horário não disponível'

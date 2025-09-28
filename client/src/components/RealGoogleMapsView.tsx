@@ -183,17 +183,17 @@ export default function RealGoogleMapsView({ events, onEventSelect, className = 
             <span className="flex items-center gap-1">
               <MapPin className="w-4 h-4 text-red-500" />
               <span className="font-medium">{events.filter(e => e.coordinates).length}</span>
-              <span className="text-muted-foreground">Localizados</span>
+              <span className="text-muted-foreground">Located</span>
             </span>
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 bg-green-500 rounded-full"></span>
               <span className="font-medium">{events.filter(e => e.cost.type === 'free').length}</span>
-              <span className="text-muted-foreground">Gratuitos</span>
+              <span className="text-muted-foreground">Free Events</span>
             </span>
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
               <span className="font-medium">{events.filter(e => e.verified).length}</span>
-              <span className="text-muted-foreground">Verificados</span>
+              <span className="text-muted-foreground">Verified</span>
             </span>
           </div>
         </div>
