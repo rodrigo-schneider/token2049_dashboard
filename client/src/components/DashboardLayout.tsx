@@ -252,6 +252,34 @@ export default function DashboardLayout() {
         return false;
       }
     }
+
+    // Price Ranges filter
+    if (activeFilters.priceRanges.length > 0) {
+      const eventCost = event.cost;
+      
+      // Check if any selected price range matches the event
+      const priceMatches = activeFilters.priceRanges.some(range => {
+        if (range === 'Free' && eventCost.type === 'free') {
+          return true;
+        }
+        
+        if (eventCost.type === 'paid' && eventCost.price) {
+          const priceStr = eventCost.price.toLowerCase().replace(/[^0-9.\-]/g, ''); // Extract numbers
+          const priceNum = parseFloat(priceStr.split('-')[0]); // Get first price if range
+          
+          if (range === 'Under $50' && priceNum < 50) return true;
+          if (range === '$50-200' && priceNum >= 50 && priceNum <= 200) return true;
+          if (range === '$200-500' && priceNum >= 200 && priceNum <= 500) return true;
+          if (range === '$500+' && priceNum >= 500) return true;
+        }
+        
+        return false;
+      });
+      
+      if (!priceMatches) {
+        return false;
+      }
+    }
     
     return true;
   });
