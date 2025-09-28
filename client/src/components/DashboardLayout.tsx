@@ -341,7 +341,7 @@ export default function DashboardLayout() {
                 />
               </div>
               <p className="text-sm text-muted-foreground italic mb-3">
-                Strategy and marketing that create unstoppable waves
+                Strategy and marketing that create<br className="sm:hidden" /> unstoppable waves
               </p>
               
               {/* Social Media Links */}

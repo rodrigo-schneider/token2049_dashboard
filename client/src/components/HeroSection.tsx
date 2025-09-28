@@ -58,8 +58,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
             
             {/* Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 md:mb-6 max-w-sm sm:max-w-lg mx-auto md:mx-0">
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 sm:p-3 border border-white/20 max-w-[200px] mx-auto sm:mx-0">
-                <div className="flex items-center justify-center md:justify-start gap-1 sm:gap-2 text-white">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 sm:p-3 border border-white/20 w-full max-w-[200px] mx-auto sm:mx-0 h-[60px] sm:h-[70px]">
+                <div className="flex items-center justify-center md:justify-start gap-1 sm:gap-2 text-white h-full">
                   <Calendar className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5 flex-shrink-0" />
                   <div className="text-center md:text-left">
                     <p className="text-base sm:text-lg md:text-2xl font-bold" data-testid="text-total-events">{totalEvents}+</p>
@@ -68,8 +68,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 </div>
               </div>
               
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 sm:p-3 border border-white/20 max-w-[200px] mx-auto sm:mx-0">
-                <div className="flex items-center justify-center md:justify-start gap-1 sm:gap-2 text-white">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 sm:p-3 border border-white/20 w-full max-w-[200px] mx-auto sm:mx-0 h-[60px] sm:h-[70px]">
+                <div className="flex items-center justify-center md:justify-start gap-1 sm:gap-2 text-white h-full">
                   <MapPin className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5 flex-shrink-0" />
                   <div className="text-center md:text-left">
                     <p className="text-base sm:text-lg md:text-2xl font-bold" data-testid="text-venue-count">{totalVenues}+</p>
@@ -78,8 +78,8 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 </div>
               </div>
               
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 sm:p-3 border border-white/20 max-w-[200px] mx-auto sm:mx-0">
-                <div className="flex items-center justify-center md:justify-start gap-1 sm:gap-2 text-white">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 sm:p-3 border border-white/20 w-full max-w-[200px] mx-auto sm:mx-0 h-[60px] sm:h-[70px]">
+                <div className="flex items-center justify-center md:justify-start gap-1 sm:gap-2 text-white h-full">
                   <Users className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5 flex-shrink-0" />
                   <div className="text-center md:text-left">
                     <p className="text-base sm:text-lg md:text-2xl font-bold" data-testid="text-free-events">{freeEvents}+</p>
