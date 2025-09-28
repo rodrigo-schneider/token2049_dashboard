@@ -24,8 +24,8 @@ import TeamSection from "./TeamSection";
 const InteractiveMap = lazy(() => import("./InteractiveMap"));
 const RealGoogleMapsView = lazy(() => import("./RealGoogleMapsView"));
 
-// Import honest events data (verified real events + honest unknowns)
-import { honestEvents as realEvents, type Event } from "../data/verifiedEventsOnly";
+// Import complete events data - ALL 200+ events from official Token2049 spreadsheet
+import { completeEventsData as realEvents, type Event } from "../data/completeEventsData";
 
 // Import images
 import rooftopImage from "@assets/generated_images/Rooftop_networking_venue_Singapore_9080e299.png";
@@ -149,7 +149,7 @@ export default function DashboardLayout() {
       }
     }
     
-    // Category filter (with null checks)
+    // Category filter (with null checks and partial matching)
     if (activeFilters.categories.length > 0) {
       if (!event.category) {
         // If no category info, only show if "Other" or "Unknown" is selected
@@ -157,7 +157,19 @@ export default function DashboardLayout() {
           return false;
         }
       } else {
-        if (!activeFilters.categories.includes(event.category)) {
+        // Check if any selected category matches the event category (partial match)
+        const categoryMatches = activeFilters.categories.some(filterCategory => {
+          // Exact match
+          if (event.category === filterCategory) return true;
+          // Partial match - if filter category is contained in event category
+          if (event.category.toLowerCase().includes(filterCategory.toLowerCase())) return true;
+          // Special case mappings
+          if (filterCategory === 'VIP' && (event.category.includes('VIP') || event.category.includes('Dinner') || event.category.includes('Exclusive'))) return true;
+          if (filterCategory === 'Technical' && (event.category.includes('Technical') || event.category.includes('AI') || event.category.includes('DeFi') || event.category.includes('Blockchain'))) return true;
+          if (filterCategory === 'Entertainment' && (event.category.includes('Party') || event.category.includes('Entertainment') || event.category.includes('Closing'))) return true;
+          return false;
+        });
+        if (!categoryMatches) {
           return false;
         }
       }

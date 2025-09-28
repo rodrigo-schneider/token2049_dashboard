@@ -2,12 +2,17 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, MapPin, Users, Clock } from "lucide-react";
 import heroImage from "@assets/generated_images/Singapore_skyline_hero_background_eaf99e5f.png";
+import { completeEventsData } from '@/data/completeEventsData';
 
 interface HeroSectionProps {
   onViewMap?: () => void;
 }
 
 export default function HeroSection({ onViewMap }: HeroSectionProps) {
+  // Calculate real statistics from data
+  const totalEvents = completeEventsData.length;
+  const freeEvents = completeEventsData.filter(event => event.cost.type === 'free').length;
+  
   // todo: remove mock functionality - countdown should be dynamic
   const timeUntilEvent = {
     days: 2,
@@ -48,7 +53,7 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
             
             {/* Description */}
             <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl">
-              Discover and navigate 200+ exclusive crypto and Web3 events happening alongside 
+              Discover and navigate {totalEvents}+ exclusive crypto and Web3 events happening alongside 
               Token2049 Singapore. Advanced filtering, real-time updates, and interactive maps.
             </p>
             
@@ -58,7 +63,7 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 <div className="flex items-center gap-2 text-primary-foreground">
                   <Calendar className="h-5 w-5" />
                   <div>
-                    <p className="text-2xl font-bold" data-testid="text-event-count">200+</p>
+                    <p className="text-2xl font-bold" data-testid="text-event-count">{totalEvents}+</p>
                     <p className="text-sm opacity-80">Events</p>
                   </div>
                 </div>
@@ -78,7 +83,7 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 <div className="flex items-center gap-2 text-primary-foreground">
                   <Users className="h-5 w-5" />
                   <div>
-                    <p className="text-2xl font-bold" data-testid="text-free-events">120+</p>
+                    <p className="text-2xl font-bold" data-testid="text-free-events">{freeEvents}+</p>
                     <p className="text-sm opacity-80">Free Events</p>
                   </div>
                 </div>

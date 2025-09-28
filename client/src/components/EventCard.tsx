@@ -27,7 +27,7 @@ interface EventCardProps {
   category: string | null;
   featured?: boolean;
   attendees?: number | null;
-  image?: string;
+  image?: string | null;
   registrationUrl?: string;
   isSaved?: boolean;
   onSave?: (id: string) => void;
@@ -93,7 +93,7 @@ export default function EventCard({
         <div className="relative h-32 overflow-hidden">
           <img 
             src={image} 
-            alt={venue}
+            alt={venue || 'Event venue'}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             data-testid={`img-event-${id}`}
           />
