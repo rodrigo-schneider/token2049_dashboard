@@ -22,27 +22,14 @@ interface LeafletMapViewProps {
   onEventSelect?: (event: Event) => void;
 }
 
-// Custom icon for different event types
-const createCustomIcon = (cost: Event['cost']) => {
-  const color = cost.type === 'free' ? '#22c55e' : 
-                cost.type === 'invitation-only' ? '#8b5cf6' :
-                cost.type === 'paid' ? '#3b82f6' : '#6b7280';
-  
-  return L.divIcon({
-    className: '',
-    html: `
-      <div style="
-        background-color: ${color};
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        border: 2px solid white;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-      "></div>
-    `,
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
-  });
+// Create color for event markers
+const getMarkerColor = (cost: Event['cost']) => {
+  switch (cost.type) {
+    case 'free': return '#22c55e';
+    case 'invitation-only': return '#8b5cf6';
+    case 'paid': return '#3b82f6';
+    default: return '#6b7280';
+  }
 };
 
 // Component to fit bounds after markers are loaded
@@ -123,12 +110,8 @@ export default function LeafletMapView({
           <Marker
             key={index}
             position={[lat, lng]}
-            icon={createCustomIcon(groupEvents[0].cost)}
           >
-            <Popup 
-              maxWidth={300} 
-              className="custom-popup"
-            >
+            <Popup>
               <div className="space-y-3 p-1">
                 {groupEvents.length > 1 && (
                   <div className="text-sm font-medium text-center mb-2">

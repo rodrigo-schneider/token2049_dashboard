@@ -6,6 +6,7 @@ import {
   Search, 
   Grid3X3, 
   List, 
+  MapPin,
   Filter,
   SlidersHorizontal,
   X,
@@ -18,6 +19,7 @@ import SearchBar from "./SearchBar";
 import FilterSidebar from "./FilterSidebar";
 import EventCard from "./EventCard";
 import TeamSection from "./TeamSection";
+import LeafletMapView from "./LeafletMapView";
 
 // Lazy load heavy components for better performance
 
@@ -30,7 +32,7 @@ import ballroomImage from "@assets/generated_images/VIP_summit_ballroom_venue_f1
 import conventionImage from "@assets/generated_images/Marina_Bay_convention_center_9d66ffba.png";
 import moicLogo from "@assets/MOIC_Logo_Blue_1758993398796.png";
 
-type ViewMode = 'grid' | 'list';
+type ViewMode = 'grid' | 'list' | 'map';
 
 export default function DashboardLayout() {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
@@ -251,7 +253,7 @@ export default function DashboardLayout() {
                       </Badge>
                       {event.attendees && (
                         <span className="text-xs text-muted-foreground">
-                          {event.attendees}+ participantes
+                          {event.attendees}+ attendees
                         </span>
                       )}
                     </div>
@@ -259,6 +261,17 @@ export default function DashboardLayout() {
                 </div>
               </div>
             ))}
+          </div>
+        );
+      case 'map':
+        return (
+          <div data-testid="events-map">
+            <LeafletMapView 
+              events={filteredEvents}
+              onEventSelect={(event) => {
+                console.log('Event selected from map:', event.title);
+              }}
+            />
           </div>
         );
       default:
@@ -337,6 +350,7 @@ export default function DashboardLayout() {
                 <div className="flex items-center gap-2">
                   {renderViewModeButton('grid', <Grid3X3 className="h-4 w-4" />, 'Grid')}
                   {renderViewModeButton('list', <List className="h-4 w-4" />, 'List')}
+                  {renderViewModeButton('map', <MapPin className="h-4 w-4" />, 'Map')}
                 </div>
               </div>
 
