@@ -53,26 +53,9 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
               Token2049 Singapore. Advanced filtering, real-time updates, and interactive maps.
             </p>
             
-            {/* Official Token2049 Link */}
-            <div className="mb-8 p-4 bg-primary/10 backdrop-blur-sm rounded-lg border border-primary/20">
-              <div className="flex items-center gap-3">
-                <div className="text-primary-foreground">
-                  <p className="font-semibold">Official Token2049 Singapore</p>
-                  <a 
-                    href="https://www.asia.token2049.com/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground underline transition-colors"
-                    data-testid="link-token2049-hero"
-                  >
-                    www.asia.token2049.com →
-                  </a>
-                </div>
-              </div>
-            </div>
             
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
               <div className="bg-card/20 backdrop-blur-sm rounded-lg p-4 border border-border/20">
                 <div className="flex items-center gap-2 text-primary-foreground">
                   <Calendar className="h-5 w-5" />
@@ -93,27 +76,6 @@ export default function HeroSection({ onViewMap }: HeroSectionProps) {
                 </div>
               </div>
               
-              <div className="bg-card/20 backdrop-blur-sm rounded-lg p-4 border border-border/20">
-                <div className="flex items-center gap-2 text-primary-foreground">
-                  <Users className="h-5 w-5" />
-                  <div>
-                    <p className="text-2xl font-bold" data-testid="text-free-events">{freeEvents}+</p>
-                    <p className="text-sm opacity-80">Free Events</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-card/20 backdrop-blur-sm rounded-lg p-4 border border-border/20">
-                <div className="flex items-center gap-2 text-primary-foreground">
-                  <Clock className="h-5 w-5" />
-                  <div>
-                    <p className="text-base font-bold" data-testid="text-event-dates">
-                      29 SET - 05 OUT
-                    </p>
-                    <p className="text-sm opacity-80">Event Period</p>
-                  </div>
-                </div>
-              </div>
             </div>
             
             {/* CTA Buttons */}

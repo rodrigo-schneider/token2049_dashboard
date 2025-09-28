@@ -113,15 +113,15 @@ export default function LeafletMapView({
             key={index}
             position={[lat, lng]}
           >
-            <Popup>
-              <div className="space-y-3 p-1">
+            <Popup maxWidth={400} maxHeight={300}>
+              <div className="space-y-3 p-1 max-h-64 overflow-y-auto">
                 {groupEvents.length > 1 && (
                   <div className="text-sm font-medium text-center mb-2">
                     {groupEvents.length} events at this location
                   </div>
                 )}
                 
-                {groupEvents.slice(0, 3).map((event) => (
+                {groupEvents.map((event) => (
                   <Card key={event.id} className="border-0 shadow-none">
                     <CardContent className="p-3 space-y-2">
                       <div className="flex items-start justify-between gap-2">
@@ -170,12 +170,6 @@ export default function LeafletMapView({
                     </CardContent>
                   </Card>
                 ))}
-                
-                {groupEvents.length > 3 && (
-                  <div className="text-xs text-center text-muted-foreground">
-                    +{groupEvents.length - 3} more events
-                  </div>
-                )}
               </div>
             </Popup>
           </Marker>
