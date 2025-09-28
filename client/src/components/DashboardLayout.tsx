@@ -355,12 +355,6 @@ export default function DashboardLayout() {
                 <span data-testid="text-results-count">
                   Showing {Math.min(displayCount, filteredEvents.length)} of {filteredEvents.length} events
                 </span>
-                <div className="flex items-center gap-4">
-                  <span>{savedEvents.size} events saved</span>
-                  <Button variant="ghost" size="sm" data-testid="button-export">
-                    Export Calendar
-                  </Button>
-                </div>
               </div>
             </div>
 

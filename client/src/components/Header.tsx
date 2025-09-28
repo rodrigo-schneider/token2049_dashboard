@@ -73,15 +73,6 @@ export default function Header({ onMenuClick, onSearchClick, onFilterClick }: He
             </Badge>
           </Button>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="hidden md:flex"
-            data-testid="button-notifications"
-          >
-            <Bell className="h-5 w-5" />
-          </Button>
-
           <div className="hidden md:block">
             <Badge variant="secondary" data-testid="badge-event-count">
               {totalEvents}+ Events

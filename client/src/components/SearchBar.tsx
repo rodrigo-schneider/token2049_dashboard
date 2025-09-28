@@ -162,24 +162,6 @@ export default function SearchBar({
       )}
 
       {/* Popular Searches (when no query) */}
-      {!query && !showSuggestions && (
-        <div className="mt-4">
-          <p className="text-xs text-muted-foreground mb-2">Popular searches:</p>
-          <div className="flex flex-wrap gap-2">
-            {["Free events", "VIP networking", "Marina Bay", "Demo Day", "Technical"].map((term) => (
-              <Badge
-                key={term}
-                variant="outline"
-                className="cursor-pointer hover-elevate"
-                onClick={() => handleSearch(term)}
-                data-testid={`popular-search-${term.toLowerCase().replace(' ', '-')}`}
-              >
-                {term}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
