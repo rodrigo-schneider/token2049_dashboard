@@ -364,11 +364,13 @@ export default function DashboardLayout() {
               </div>
 
               {/* Results Info */}
-              <div className="flex items-center justify-between text-sm text-muted-foreground">
-                <span data-testid="text-results-count">
-                  Showing {Math.min(displayCount, filteredEvents.length)} of {filteredEvents.length} events
-                </span>
-              </div>
+              {viewMode !== 'map' && (
+                <div className="flex items-center justify-between text-sm text-muted-foreground">
+                  <span data-testid="text-results-count">
+                    Showing {Math.min(displayCount, filteredEvents.length)} of {filteredEvents.length} events
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Events Display */}
