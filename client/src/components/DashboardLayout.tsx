@@ -45,7 +45,7 @@ export default function DashboardLayout() {
     timeSlots: [] as string[],
     dateRange: null as { start: string; end: string } | null
   });
-  const [displayCount, setDisplayCount] = useState(50);
+  const [displayCount, setDisplayCount] = useState(10);
 
   // Use real events data from Token2049 Singapore
   const events = realEvents;
