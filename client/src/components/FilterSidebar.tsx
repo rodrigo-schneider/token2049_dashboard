@@ -17,7 +17,6 @@ import { useState, useEffect } from "react";
 import { 
   getUniqueDates, 
   getUniqueAreas, 
-  getUniqueCategories, 
   getUniqueCostTypes 
 } from "@/data/completeEventsData";
 
@@ -28,7 +27,6 @@ interface FilterSidebarProps {
   activeFilters?: {
     freeOnly: boolean;
     regions: string[];
-    categories: string[];
     priceRanges: string[];
     timeSlots?: string[];
     dateRange?: { start: string; end: string } | null;
@@ -42,7 +40,6 @@ export default function FilterSidebar({
   activeFilters = {
     freeOnly: false,
     regions: [],
-    categories: [],
     priceRanges: [],
     timeSlots: [],
     dateRange: null
@@ -51,21 +48,32 @@ export default function FilterSidebar({
   // Use props or local state as fallback
   const freeEventsOnly = activeFilters.freeOnly;
   const selectedRegions = activeFilters.regions;
-  const selectedCategories = activeFilters.categories;
   const selectedPriceRanges = activeFilters.priceRanges;
   const selectedTimeSlots = activeFilters.timeSlots || [];
   const selectedDateRange = activeFilters.dateRange;
   const [selectedEventDates, setSelectedEventDates] = useState<string[]>([]);
 
-  // Get available event dates dynamically from the dataset  
-  const eventDates = getUniqueDates().map(date => ({
-    label: date,
-    value: date // Keep original date format for proper filtering
-  }));
+  // Get available event dates dynamically from the dataset, sorted chronologically
+  const eventDates = getUniqueDates()
+    .sort((a, b) => {
+      // Convert date strings like "29th September" to proper Date objects
+      const parseDate = (dateStr: string) => {
+        // Remove ordinal suffixes (st, nd, rd, th) and parse
+        const cleaned = dateStr.replace(/(\d+)(st|nd|rd|th)/, '$1');
+        // Add current year for proper parsing
+        const fullDate = `${cleaned} 2024`;
+        return new Date(fullDate);
+      };
+      
+      return parseDate(a).getTime() - parseDate(b).getTime();
+    })
+    .map(date => ({
+      label: date,
+      value: date // Keep original date format for proper filtering
+    }));
   
   // Get dynamic filter options from the dataset
   const availableRegions = getUniqueAreas();
-  const availableCategories = getUniqueCategories();
   const availableCostTypes = getUniqueCostTypes();
 
   // Sync selectedEventDates with activeFilters.dateRange
@@ -93,7 +101,6 @@ export default function FilterSidebar({
     "Morning (6AM-12PM)", "Afternoon (12PM-6PM)", "Evening (6PM-12AM)", "Late Night (12AM+)"
   ];
 
-  const categories = availableCategories;
 
   const priceRanges = [
     "Free", "Under $50", "$50-200", "$200-500", "$500+"
@@ -107,7 +114,6 @@ export default function FilterSidebar({
   const clearAllFilters = () => {
     onFilterChange?.('freeOnly', false);
     activeFilters.regions.forEach(region => onFilterChange?.('regions', region));
-    activeFilters.categories.forEach(category => onFilterChange?.('categories', category));
     activeFilters.priceRanges.forEach(price => onFilterChange?.('priceRanges', price));
     activeFilters.timeSlots?.forEach(slot => onFilterChange?.('timeSlots', slot));
     if (activeFilters.dateRange) {
@@ -121,7 +127,6 @@ export default function FilterSidebar({
     (freeEventsOnly ? 1 : 0) +
     selectedRegions.length +
     selectedTimeSlots.length +
-    selectedCategories.length +
     selectedPriceRanges.length +
     selectedEventDates.length;
 
@@ -267,28 +272,6 @@ export default function FilterSidebar({
           </div>
         </div>
 
-        <Separator />
-
-        {/* Categories */}
-        <div className="space-y-3">
-          <Label className="flex items-center gap-2 font-medium">
-            <Tag className="h-4 w-4" />
-            Event Categories
-          </Label>
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Badge
-                key={category}
-                variant={selectedCategories.includes(category) ? "default" : "outline"}
-                className="cursor-pointer hover-elevate"
-                onClick={() => toggleFilter('categories', category)}
-                data-testid={`badge-category-${category.toLowerCase()}`}
-              >
-                {category}
-              </Badge>
-            ))}
-          </div>
-        </div>
 
         <Separator />
 

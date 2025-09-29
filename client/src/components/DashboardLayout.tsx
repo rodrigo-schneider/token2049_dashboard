@@ -41,7 +41,6 @@ export default function DashboardLayout() {
   const [activeFilters, setActiveFilters] = useState({
     freeOnly: false,
     regions: [] as string[],
-    categories: [] as string[],
     priceRanges: [] as string[],
     timeSlots: [] as string[],
     dateRange: null as { start: string; end: string } | null
@@ -80,13 +79,6 @@ export default function DashboardLayout() {
             newFilters.regions = [...newFilters.regions, value];
           }
           break;
-        case 'categories':
-          if (newFilters.categories.includes(value)) {
-            newFilters.categories = newFilters.categories.filter(c => c !== value);
-          } else {
-            newFilters.categories = [...newFilters.categories, value];
-          }
-          break;
         case 'priceRanges':
           if (newFilters.priceRanges.includes(value)) {
             newFilters.priceRanges = newFilters.priceRanges.filter(p => p !== value);
@@ -122,10 +114,9 @@ export default function DashboardLayout() {
       const query = searchQuery.toLowerCase();
       const titleMatch = event.title?.toLowerCase().includes(query) || false;
       const venueMatch = event.venue?.toLowerCase().includes(query) || false;
-      const categoryMatch = event.category?.toLowerCase().includes(query) || false;
       const organizerMatch = event.organizer?.toLowerCase().includes(query) || false;
       
-      if (!titleMatch && !venueMatch && !categoryMatch && !organizerMatch) {
+      if (!titleMatch && !venueMatch && !organizerMatch) {
         return false;
       }
     }
@@ -148,31 +139,6 @@ export default function DashboardLayout() {
       }
     }
     
-    // Category filter (with null checks and partial matching)
-    if (activeFilters.categories.length > 0) {
-      if (!event.category) {
-        // If no category info, only show if "Other" or "Unknown" is selected
-        if (!activeFilters.categories.includes('Other') && !activeFilters.categories.includes('Unknown')) {
-          return false;
-        }
-      } else {
-        // Check if any selected category matches the event category (partial match)
-        const categoryMatches = activeFilters.categories.some(filterCategory => {
-          // Exact match
-          if (event.category === filterCategory) return true;
-          // Partial match - if filter category is contained in event category
-          if (event.category.toLowerCase().includes(filterCategory.toLowerCase())) return true;
-          // Special case mappings
-          if (filterCategory === 'VIP' && (event.category.includes('VIP') || event.category.includes('Dinner') || event.category.includes('Exclusive'))) return true;
-          if (filterCategory === 'Technical' && (event.category.includes('Technical') || event.category.includes('AI') || event.category.includes('DeFi') || event.category.includes('Blockchain'))) return true;
-          if (filterCategory === 'Entertainment' && (event.category.includes('Party') || event.category.includes('Entertainment') || event.category.includes('Closing'))) return true;
-          return false;
-        });
-        if (!categoryMatches) {
-          return false;
-        }
-      }
-    }
 
     // Time Slots filter
     if (activeFilters.timeSlots.length > 0) {
@@ -247,8 +213,27 @@ export default function DashboardLayout() {
         return false; // Can't parse date, exclude from filter
       }
       
-      const startDate = new Date(activeFilters.dateRange.start);
-      const endDate = new Date(activeFilters.dateRange.end);
+      // Convert filter date strings to proper Date objects using same logic as event dates
+      const convertFilterDate = (dateStr: string) => {
+        const lowerDateStr = dateStr.toLowerCase();
+        if (lowerDateStr.includes('29') && lowerDateStr.includes('september')) return new Date('2024-09-29');
+        if (lowerDateStr.includes('30') && lowerDateStr.includes('september')) return new Date('2024-09-30');
+        if (lowerDateStr.includes('1st') && lowerDateStr.includes('october')) return new Date('2024-10-01');
+        if (lowerDateStr.includes('2nd') && lowerDateStr.includes('october')) return new Date('2024-10-02');
+        if (lowerDateStr.includes('3rd') && lowerDateStr.includes('october')) return new Date('2024-10-03');
+        if (lowerDateStr.includes('4th') && lowerDateStr.includes('october')) return new Date('2024-10-04');
+        if (lowerDateStr.includes('5th') && lowerDateStr.includes('october')) return new Date('2024-10-05');
+        if (lowerDateStr.includes('18') && lowerDateStr.includes('september')) return new Date('2024-09-18');
+        if (lowerDateStr.includes('19') && lowerDateStr.includes('september')) return new Date('2024-09-19');
+        return null;
+      };
+      
+      const startDate = convertFilterDate(activeFilters.dateRange.start);
+      const endDate = convertFilterDate(activeFilters.dateRange.end);
+      
+      if (!startDate || !endDate) {
+        return false; // Can't parse filter dates
+      }
       
       if (eventDate < startDate || eventDate > endDate) {
         return false;

@@ -125,18 +125,13 @@ export default function EventCard({
       )}
       
       <CardContent className="p-3 flex flex-col flex-1">
-        {/* Category & Attendees */}
-        <div className="flex items-center justify-between mb-2">
-          <Badge variant="secondary" className="text-xs">
-            {category || 'Category unavailable'}
-          </Badge>
-          {attendees && (
-            <div className="flex items-center gap-1 text-muted-foreground text-sm">
-              <Users className="h-4 w-4" />
-              <span data-testid={`text-attendees-${id}`}>{attendees}+</span>
-            </div>
-          )}
-        </div>
+        {/* Attendees */}
+        {attendees && (
+          <div className="flex items-center gap-1 text-muted-foreground text-sm mb-2">
+            <Users className="h-4 w-4" />
+            <span data-testid={`text-attendees-${id}`}>{attendees}+</span>
+          </div>
+        )}
         
         {/* Title */}
         <h3 className="font-semibold text-sm mb-2 line-clamp-2 group-hover:text-primary transition-colors" data-testid={`text-title-${id}`}>
