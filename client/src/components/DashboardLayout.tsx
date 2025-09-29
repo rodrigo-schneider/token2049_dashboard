@@ -201,6 +201,8 @@ export default function DashboardLayout() {
         eventDate = new Date('2024-10-02');
       } else if (eventDateStr.includes('3rd') && eventDateStr.includes('october')) {
         eventDate = new Date('2024-10-03');
+      } else if (eventDateStr.includes('4th') && eventDateStr.includes('october')) {
+        eventDate = new Date('2024-10-04');
       } else if (eventDateStr.includes('5th') && eventDateStr.includes('october')) {
         eventDate = new Date('2024-10-05');
       } else if (eventDateStr.includes('18') && eventDateStr.includes('september')) {

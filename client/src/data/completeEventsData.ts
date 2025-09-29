@@ -693,25 +693,6 @@ export const completeEventsData: Event[] = [
     verified: true
   },
 
-  {
-    id: "global-digital-assets-investment-summit-day-2",
-    title: "Global Digital Assets Investment Summit - Day 2",
-    date: "4th October",
-    startTime: "9:00 AM",
-    endTime: "7:00 AM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'paid', price: 'US$499' },
-    category: "Investment Summit",
-    attendees: null,
-    featured: true,
-    registrationUrl: "https://globaldigitalassetssummit.com/",
-    description: "Global Digital Assets Investment Summit Day 2.",
-    organizer: "Digital Assets Institute",
-    verified: true
-  },
 
   {
     id: "web3-ai-pitch-competition-vc-networking",
@@ -4388,25 +4369,6 @@ export const completeEventsData: Event[] = [
     verified: true
   },
 
-  {
-    id: "simpleswap-moonshot-connections",
-    title: "SIMPLESWAP MOONSHOT CONNECTIONS",
-    date: "1st October",
-    startTime: "6:00 PM",
-    endTime: "11:00 PM",
-    venue: "Moon Rooftop Bar & Lounge",
-    address: "70 Anson Rd, #27-01 Hub Synergy Point, Singapore 079905",
-    coordinates: getCoordinatesForVenue("Moon Rooftop Bar & Lounge"),
-    area: "Tanjong Pagar",
-    cost: { type: 'free' },
-    category: "Exchange Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/dvjsbxxz",
-    description: "SimpleSwap moonshot connections networking at Moon Rooftop Bar.",
-    organizer: "SimpleSwap",
-    verified: true
-  },
 
   {
     id: "convergence-singapore",
