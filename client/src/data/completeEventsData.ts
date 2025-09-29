@@ -230,26 +230,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "cigars-whiskey-night-day-2",
-    title: "CIGARS & WHISKEY NIGHT - Day 2",
-    date: "2nd October",
-    startTime: "8:00 PM",
-    endTime: "1:00 AM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Premium Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/zs5dzvxs",
-    description: "Premium cigars and whiskey networking night - Day 2.",
-    organizer: "Premium Events",
-    verified: true
-  },
-
-  {
     id: "midnight-plates",
     title: "midnight plates",
     date: "2nd October",
@@ -1081,26 +1061,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "all-day-network-state-coworking-day-2",
-    title: "All-Day Network State Co-Working & Evening Meetups - Day 2",
-    date: "2nd October",
-    startTime: "8:00 AM",
-    endTime: "10:00 PM",
-    venue: "Draper at The Working Capitol",
-    address: "39 Ann Siang Rd, Singapore 069716",
-    coordinates: getCoordinatesForVenue("Draper at The Working Capitol"),
-    area: "Tanjong Pagar",
-    cost: { type: 'paid', price: 'US$20' },
-    category: "Network State",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/draper-networkstate",
-    description: "All-day network state co-working and evening meetups - Day 2.",
-    organizer: "Network State",
-    verified: true
-  },
-
-  {
     id: "vip-institutional-crypto-breakfast-2-oct",
     title: "VIP Institutional Crypto Breakfast - 2nd Oct",
     date: "2nd October",
@@ -1161,26 +1121,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "back-buidlers-finding-next-satoshi",
-    title: "Back The Buidlers: Finding the Next Satoshi Token",
-    date: "2nd October",
-    startTime: "9:00 AM",
-    endTime: "12:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Builders",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/33p3mdwh",
-    description: "Back the builders event to find the next Satoshi token.",
-    organizer: "Builders Alliance",
-    verified: true
-  },
-
-  {
     id: "hack-seasons-conference-singapore",
     title: "Hack Seasons Conference Singapore",
     date: "2nd October",
@@ -1217,26 +1157,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://lu.ma/25b93x6x",
     description: "Pickleball breakfast club for sports and networking enthusiasts.",
     organizer: "Pickleball Club",
-    verified: true
-  },
-
-  {
-    id: "web-proof-resilience-ice-immersion",
-    title: "Web Proof of Resilience (Ice Immersion)",
-    date: "2nd October",
-    startTime: "9:00 AM",
-    endTime: "1:00 PM",
-    venue: "Sentosa",
-    address: "25 Lakeshore View, Singapore 098525",
-    coordinates: getCoordinatesForVenue("Sentosa"),
-    area: "Sentosa",
-    cost: { type: 'free' },
-    category: "Wellness",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/dca5aw96",
-    description: "Web3 proof of resilience through ice immersion therapy.",
-    organizer: "Resilience Alliance",
     verified: true
   },
 
@@ -1341,26 +1261,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "dna-house-token2049-day-2",
-    title: "DNA House at TOKEN2049 - Day 2",
-    date: "2nd October",
-    startTime: "11:00 AM",
-    endTime: "5:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Networking Hub",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/6p1tly6w",
-    description: "DNA House networking hub at TOKEN2049 - Day 2.",
-    organizer: "DNA",
-    verified: true
-  },
-
-  {
     id: "xstocks-summit",
     title: "xStocks Summit",
     date: "2nd October",
@@ -1377,26 +1277,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://lu.ma/0wccy8km",
     description: "xStocks summit on stock tokenization and digital securities.",
     organizer: "xStocks",
-    verified: true
-  },
-
-  {
-    id: "assembly-women-shaping-web3",
-    title: "The Assembly: Women Shaping Web3",
-    date: "2nd October",
-    startTime: "1:00 PM",
-    endTime: "4:00 PM",
-    venue: "Sentosa",
-    address: "25 Lakeshore View, Singapore 098525",
-    coordinates: getCoordinatesForVenue("Sentosa"),
-    area: "Sentosa",
-    cost: { type: 'free' },
-    category: "Women in Web3",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/yk7kb27k",
-    description: "The Assembly event for women shaping the Web3 industry.",
-    organizer: "Women in Web3",
     verified: true
   },
 
@@ -2325,46 +2205,6 @@ export const completeEventsData: Event[] = [
   // ============ TUESDAY, 30th September ============
 
   {
-    id: "coinferencex-day-2",
-    title: "CoinFerenceX - Day 2",
-    date: "30th September",
-    startTime: "7:00 AM",
-    endTime: "5:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Conference",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://coinferencex.com",
-    description: "Day 2 of CoinFerenceX - comprehensive cryptocurrency conference.",
-    organizer: "CoinFerenceX",
-    verified: true
-  },
-
-  {
-    id: "one-of-us-run-coffee-30-09",
-    title: "ONE OF US Run & Coffee - 30/09",
-    date: "30th September",
-    startTime: "7:30 AM",
-    endTime: "8:30 AM",
-    venue: "Bayfront Plaza Carpark",
-    address: "Bayfront Plaza Carpark, Gardens by the Bay, Singapore",
-    coordinates: getCoordinatesForVenue("Bayfront Plaza Carpark"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Fitness & Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/48orn565",
-    description: "Morning run and coffee networking session at Gardens by the Bay.",
-    organizer: "ONE OF US",
-    verified: true
-  },
-
-  {
     id: "vip-institutional-crypto-breakfast-30",
     title: "VIP Institutional Crypto Breakfast - 30th Sep",
     date: "30th September",
@@ -2461,26 +2301,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://lu.ma/6qvfccmv",
     description: "Quantitative finance event for allocators and asset managers.",
     organizer: "Quants Space",
-    verified: true
-  },
-
-  {
-    id: "investor-roundtable-singapore",
-    title: "Investor Roundtable Singapore",
-    date: "30th September",
-    startTime: "9:00 AM",
-    endTime: "1:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Investor Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://app.vntr.vc/dl/6471c6/s/4ed487/r/ibFeU0A7RuGBAXK3f63Arg?ref=6q0mxqasSxi2NA4l6uG.GA",
-    description: "Investor roundtable for cryptocurrency and blockchain investments.",
-    organizer: "VNTR",
     verified: true
   },
 
@@ -3305,26 +3125,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "new-friendship-tech-singapore",
-    title: "🇸🇬 New Friendship Tech Singapore",
-    date: "30th September",
-    startTime: "6:00 PM",
-    endTime: "12:00 AM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://luma.com/l8ebtr20",
-    description: "New friendship and tech networking event in Singapore.",
-    organizer: "Friendship Tech",
-    verified: true
-  },
-
-  {
     id: "vc-founder-happy-hour",
     title: "VC x Founder Happy Hour",
     date: "30th September",
@@ -3501,26 +3301,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://luma.com/n378299m?tk=6w6o3P",
     description: "Hyperliquid trading night for traders and tycoons meetup.",
     organizer: "Hyperliquid",
-    verified: true
-  },
-
-  {
-    id: "circle-49-private-dinner",
-    title: "Circle 49: The Private Dinner",
-    date: "30th September",
-    startTime: "7:30 PM",
-    endTime: "11:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Private Dinner",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/ak4p00xy",
-    description: "Circle 49 exclusive private dinner for select participants.",
-    organizer: "Circle 49",
     verified: true
   },
 
@@ -3707,26 +3487,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "one-of-us-games",
-    title: "ONE OF US GAMES",
-    date: "1st October",
-    startTime: "9:00 AM",
-    endTime: "11:00 AM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Gaming",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/7m6nsjng",
-    description: "ONE OF US gaming event for Web3 gaming community.",
-    organizer: "ONE OF US",
-    verified: true
-  },
-
-  {
     id: "all-that-matters-2025-day-3",
     title: "All That Matters 2025 - Day 3",
     date: "1st October",
@@ -3843,26 +3603,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://lu.ma/apanx9rq",
     description: "Tokenization connect networking event for digital asset professionals.",
     organizer: "Tokenization Alliance",
-    verified: true
-  },
-
-  {
-    id: "crypto-vs-quantum-ready-q-day",
-    title: "Crypto vs Quantum: Are We Ready for Q-Day?",
-    date: "1st October",
-    startTime: "1:00 PM",
-    endTime: "5:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Quantum Computing",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/qowlxujq",
-    description: "Discussion on cryptocurrency vs quantum computing readiness for Q-Day.",
-    organizer: "Quantum Alliance",
     verified: true
   },
 
@@ -4165,27 +3905,6 @@ export const completeEventsData: Event[] = [
     organizer: "AI Data Alliance",
     verified: true
   },
-
-
-  {
-    id: "convergence-singapore",
-    title: "Convergence Singapore",
-    date: "2nd October",
-    startTime: "3:00 PM",
-    endTime: "6:00 PM",
-    venue: "LeVeL33",
-    address: "8 Marina Blvd, #33 - 01 Tower 1, Singapore",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Tech Convergence",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/6tgeozv2",
-    description: "Convergence Singapore exploring technology integration.",
-    organizer: "Convergence",
-    verified: true
-  }
 
 ];
 
