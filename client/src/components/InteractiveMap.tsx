@@ -9,7 +9,8 @@ import {
   Navigation,
   Filter
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { completeEventsData, type Event } from "@/data/completeEventsData";
 
 interface MapCluster {
   id: string;
@@ -38,49 +39,52 @@ export default function InteractiveMap({
   const [selectedCluster, setSelectedCluster] = useState<string | null>(null);
   const [mapView, setMapView] = useState<'overview' | 'detailed'>('overview');
 
-  // todo: remove mock functionality - this should come from real geolocation data
-  const mapClusters: MapCluster[] = [
-    {
-      id: "marina-bay",
-      region: "Marina Bay",
-      eventCount: 45,
-      position: { x: 60, y: 70 },
-      events: [
-        { id: "1", title: "Crypto VIP Night", venue: "Marina Bay Sands", cost: "Free" },
-        { id: "2", title: "DeFi Summit", venue: "Fullerton Hotel", cost: "$199" },
-        { id: "3", title: "Web3 Networking", venue: "Esplanade", cost: "Free" }
-      ]
-    },
-    {
-      id: "orchard",
-      region: "Orchard",
-      eventCount: 32,
-      position: { x: 35, y: 40 },
-      events: [
-        { id: "4", title: "Tech Demo Day", venue: "ION Orchard", cost: "$50" },
-        { id: "5", title: "Blockchain Workshop", venue: "Hilton Singapore", cost: "$99" }
-      ]
-    },
-    {
-      id: "cbd",
-      region: "CBD",
-      eventCount: 28,
-      position: { x: 50, y: 55 },
-      events: [
-        { id: "6", title: "Investor Meetup", venue: "Raffles Place", cost: "Free" },
-        { id: "7", title: "Startup Pitch", venue: "One Raffles Quay", cost: "$25" }
-      ]
-    },
-    {
-      id: "sentosa",
-      region: "Sentosa",
-      eventCount: 15,
-      position: { x: 45, y: 85 },
-      events: [
-        { id: "8", title: "Beach Networking", venue: "Sentosa Beach", cost: "Free" }
-      ]
-    }
-  ];
+  // Generate map clusters from real event data
+  const mapClusters: MapCluster[] = useMemo(() => {
+    // Group events by area/region
+    const eventsByArea = new Map<string, Event[]>();
+    
+    completeEventsData.forEach(event => {
+      const area = event.area || 'Other';
+      if (!eventsByArea.has(area)) {
+        eventsByArea.set(area, []);
+      }
+      eventsByArea.get(area)!.push(event);
+    });
+    
+    // Singapore bounds for coordinate normalization
+    const sgBounds = {
+      minLat: 1.15, maxLat: 1.48,
+      minLng: 103.60, maxLng: 104.05
+    };
+    
+    // Function to convert lat/lng to percentage position
+    const latLngToPosition = (lat: number, lng: number) => ({
+      x: Math.round(((lng - sgBounds.minLng) / (sgBounds.maxLng - sgBounds.minLng)) * 100),
+      y: Math.round(100 - ((lat - sgBounds.minLat) / (sgBounds.maxLat - sgBounds.minLat)) * 100)
+    });
+    
+    return Array.from(eventsByArea.entries()).map(([area, events]) => {
+      // Calculate centroid position from actual event coordinates
+      const avgLat = events.reduce((sum, event) => sum + event.coordinates.lat, 0) / events.length;
+      const avgLng = events.reduce((sum, event) => sum + event.coordinates.lng, 0) / events.length;
+      
+      return {
+        id: area.toLowerCase().replace(/\s+/g, '-'),
+        region: area,
+        eventCount: events.length,
+        position: latLngToPosition(avgLat, avgLng),
+        events: events.slice(0, 5).map(event => ({
+          id: event.id,
+          title: event.title,
+          venue: event.venue,
+          cost: event.cost.type === 'free' ? 'Free' : 
+              event.cost.type === 'paid' && event.cost.price ? event.cost.price :
+              event.cost.type === 'invitation-only' ? 'Invite Only' : 'TBD'
+        }))
+      };
+    }).sort((a, b) => b.eventCount - a.eventCount);
+  }, []);
 
   const handleClusterClick = (cluster: MapCluster) => {
     setSelectedCluster(cluster.id);

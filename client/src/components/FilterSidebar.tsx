@@ -14,6 +14,12 @@ import {
   Tag
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { 
+  getUniqueDates, 
+  getUniqueAreas, 
+  getUniqueCategories, 
+  getUniqueCostTypes 
+} from "@/data/completeEventsData";
 
 interface FilterSidebarProps {
   onClose?: () => void;
@@ -51,15 +57,16 @@ export default function FilterSidebar({
   const selectedDateRange = activeFilters.dateRange;
   const [selectedEventDates, setSelectedEventDates] = useState<string[]>([]);
 
-  // Available event dates from Token2049 Singapore
-  const eventDates = [
-    { label: "29th September", value: "2024-09-29" },
-    { label: "30th September", value: "2024-09-30" },
-    { label: "1st October", value: "2024-10-01" },
-    { label: "2nd October", value: "2024-10-02" },
-    { label: "3rd October", value: "2024-10-03" },
-    { label: "5th October", value: "2024-10-05" }
-  ];
+  // Get available event dates dynamically from the dataset  
+  const eventDates = getUniqueDates().map(date => ({
+    label: date,
+    value: date // Keep original date format for proper filtering
+  }));
+  
+  // Get dynamic filter options from the dataset
+  const availableRegions = getUniqueAreas();
+  const availableCategories = getUniqueCategories();
+  const availableCostTypes = getUniqueCostTypes();
 
   // Sync selectedEventDates with activeFilters.dateRange
   useEffect(() => {
@@ -80,17 +87,13 @@ export default function FilterSidebar({
     }
   }, [selectedDateRange]);
 
-  const regions = [
-    "Marina Bay", "Orchard", "CBD", "Sentosa", "Raffles Place", "Clarke Quay"
-  ];
+  const regions = availableRegions;
 
   const timeSlots = [
     "Morning (6AM-12PM)", "Afternoon (12PM-6PM)", "Evening (6PM-12AM)", "Late Night (12AM+)"
   ];
 
-  const categories = [
-    "Networking", "Summit", "Demo Day", "VIP", "Entertainment", "Technical", "Workshop"
-  ];
+  const categories = availableCategories;
 
   const priceRanges = [
     "Free", "Under $50", "$50-200", "$200-500", "$500+"

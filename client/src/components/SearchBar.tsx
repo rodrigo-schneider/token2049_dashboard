@@ -9,7 +9,13 @@ import {
   Tag,
   Sparkles
 } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
+import { 
+  completeEventsData, 
+  getUniqueVenues, 
+  getUniqueCategories, 
+  getUniqueOrganizers 
+} from "@/data/completeEventsData";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -33,16 +39,51 @@ export default function SearchBar({
   const [showSuggestions, setShowSuggestions] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // todo: remove mock functionality - these should come from real data
-  const suggestions: Suggestion[] = [
-    { id: "1", text: "DeFi Summit", type: "event", icon: <Calendar className="h-4 w-4" /> },
-    { id: "2", text: "Marina Bay Sands", type: "venue", icon: <MapPin className="h-4 w-4" /> },
-    { id: "3", text: "Networking", type: "category", icon: <Tag className="h-4 w-4" /> },
-    { id: "4", text: "Crypto VIP Night", type: "event", icon: <Calendar className="h-4 w-4" /> },
-    { id: "5", text: "Raffles Hotel", type: "venue", icon: <MapPin className="h-4 w-4" /> },
-    { id: "6", text: "Technical Workshop", type: "category", icon: <Tag className="h-4 w-4" /> },
-    { id: "7", text: "MOIC Digital", type: "organizer", icon: <Sparkles className="h-4 w-4" /> },
-  ];
+  // Generate suggestions from real event data
+  const suggestions: Suggestion[] = useMemo(() => {
+    const eventSuggestions = completeEventsData
+      .slice(0, 10) // Limit to top events
+      .map((event, index) => ({
+        id: `event-${event.id}`,
+        text: event.title,
+        type: 'event' as const,
+        icon: <Calendar className="h-4 w-4" />
+      }));
+    
+    const venueSuggestions = getUniqueVenues()
+      .slice(0, 8)
+      .map((venue, index) => ({
+        id: `venue-${index}`,
+        text: venue,
+        type: 'venue' as const,
+        icon: <MapPin className="h-4 w-4" />
+      }));
+    
+    const categorySuggestions = getUniqueCategories()
+      .slice(0, 6)
+      .map((category, index) => ({
+        id: `category-${index}`,
+        text: category,
+        type: 'category' as const,
+        icon: <Tag className="h-4 w-4" />
+      }));
+    
+    const organizerSuggestions = getUniqueOrganizers()
+      .slice(0, 5)
+      .map((organizer, index) => ({
+        id: `organizer-${index}`,
+        text: organizer,
+        type: 'organizer' as const,
+        icon: <Sparkles className="h-4 w-4" />
+      }));
+    
+    return [
+      ...eventSuggestions,
+      ...venueSuggestions,
+      ...categorySuggestions,
+      ...organizerSuggestions
+    ];
+  }, []);
 
   const filteredSuggestions = suggestions.filter(suggestion =>
     suggestion.text.toLowerCase().includes(query.toLowerCase())
