@@ -198,7 +198,7 @@ export const completeEventsData: Event[] = [
     category: "VIP Dinner",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/deAI_Ecosystem_VIP_DInner_Token2049_Singapore",
+    registrationUrl: "https://lu.ma/deAI_Ecosystem_VIP_DInner_Token2049_Singapore",
     description: "Exclusive VIP dinner for deAI ecosystem participants hosted by Aethir.",
     organizer: "Aethir",
     verified: true
@@ -218,7 +218,7 @@ export const completeEventsData: Event[] = [
     category: "Entertainment",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/TBE.Token2049.SG",
+    registrationUrl: "https://lu.ma/TBE.Token2049.SG",
     description: "The best event featuring Mario Nawfal & TBV at iconic MARQUEE Singapore.",
     organizer: "TBV & Mario Nawfal",
     verified: true
@@ -278,7 +278,7 @@ export const completeEventsData: Event[] = [
     category: "AI & Web3",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/Brew_and_brAIve_Token2049_Singapore",
+    registrationUrl: "https://lu.ma/Brew_and_brAIve_Token2049_Singapore",
     description: "Exploring the intersection of AI and Web3 over coffee and beats.",
     organizer: "Aethir",
     verified: true
@@ -360,7 +360,7 @@ export const completeEventsData: Event[] = [
     category: "Wellness",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/ml25r70i",
+    registrationUrl: "https://lu.ma/ml25r70i",
     description: "Monday morning yoga session hosted by BTSE Enterprise Solutions.",
     organizer: "BTSE",
     verified: true
@@ -380,7 +380,7 @@ export const completeEventsData: Event[] = [
     category: "VIP",
     attendees: 50,
     featured: true,
-    registrationUrl: "https://zerodilution.breakfast.token2049.com/",
+    registrationUrl: "https://zerodilution.breakfast.token2049.com",
     description: "Exclusive zero-dilution breakfast for select crypto founders and investors.",
     organizer: "Zero-Dilution Capital",
     verified: true
@@ -420,7 +420,7 @@ export const completeEventsData: Event[] = [
     category: "Networking Hub",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/ujdh0qh0",
+    registrationUrl: "https://lu.ma/ujdh0qh0",
     description: "Networking hub for Protocol Labs and Filecoin ecosystem participants.",
     organizer: "Protocol Labs",
     verified: true
@@ -440,7 +440,7 @@ export const completeEventsData: Event[] = [
     category: "Aggregation Platform",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/jupnet-sg",
+    registrationUrl: "https://lu.ma/jupnet-sg",
     description: "Showcasing Jupnet's comprehensive aggregation platform.",
     organizer: "Jupnet",
     verified: true
@@ -500,7 +500,7 @@ export const completeEventsData: Event[] = [
     category: "Hackathon",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/hl1tym9j",
+    registrationUrl: "https://lu.ma/hl1tym9j",
     description: "Hackathon and networking festival hosted by BizThon.",
     organizer: "BizThon",
     verified: true
@@ -540,7 +540,7 @@ export const completeEventsData: Event[] = [
     category: "Gaming & Bitcoin",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/cer5lmnu",
+    registrationUrl: "https://lu.ma/cer5lmnu",
     description: "Day 1 of Gaming & Rewards on Bitcoin by Ordinal Genesis.",
     organizer: "Ordinal Genesis",
     verified: true
@@ -660,7 +660,7 @@ export const completeEventsData: Event[] = [
     category: "DeFi & Quantum",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/qowlxujq",
+    registrationUrl: "https://lu.ma/qowlxujq",
     description: "Exploring DeFi, quantum computing and community at Hyperliquid Nexus.",
     organizer: "Hyperliquid",
     verified: true
@@ -720,7 +720,7 @@ export const completeEventsData: Event[] = [
     category: "Demo Day",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/ignitions4_demo_day",
+    registrationUrl: "https://lu.ma/ignitions4_demo_day",
     description: "Demo day for Ignition S4 startup cohort showcasing innovative projects.",
     organizer: "Ignition",
     verified: true
@@ -780,7 +780,7 @@ export const completeEventsData: Event[] = [
     category: "Golf Networking",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/1q3qcieh",
+    registrationUrl: "https://lu.ma/1q3qcieh",
     description: "Golf networking event by AngelHack at Five Iron Golf Singapore.",
     organizer: "AngelHack",
     verified: true
@@ -800,7 +800,7 @@ export const completeEventsData: Event[] = [
     category: "Talent & Networking",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/wj3hj6ss",
+    registrationUrl: "https://lu.ma/wj3hj6ss",
     description: "Web3 talent showcase and VIP party hosted by KangaStarter.",
     organizer: "KangaStarter",
     verified: true
@@ -820,7 +820,7 @@ export const completeEventsData: Event[] = [
     category: "Networking Drinks",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/c38rqhmx",
+    registrationUrl: "https://lu.ma/c38rqhmx",
     description: "Rooftop drinks networking event with BitGo & Bullish during Token2049.",
     organizer: "BitGo & Bullish",
     verified: true
@@ -960,7 +960,7 @@ export const completeEventsData: Event[] = [
     category: "Exclusive Networking",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/7vuhvhgp",
+    registrationUrl: "https://lu.ma/7vuhvhgp",
     description: "Exclusive soirée hosted by Amber Premium and Fenbushi Capital.",
     organizer: "Amber Premium & Fenbushi Capital",
     verified: true
@@ -980,7 +980,7 @@ export const completeEventsData: Event[] = [
     category: "DePIN",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/4fiy8m0b",
+    registrationUrl: "https://lu.ma/4fiy8m0b",
     description: "VIP night focusing on DePIN hosted by Beamable & Reform DAO.",
     organizer: "Beamable & Reform DAO",
     verified: true
@@ -1000,7 +1000,7 @@ export const completeEventsData: Event[] = [
     category: "Private Party",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/casanebula",
+    registrationUrl: "https://lu.ma/casanebula",
     description: "Private edition of Casa Nebula 2049 in Singapore.",
     organizer: "Casa Nebula",
     verified: true
@@ -1020,7 +1020,7 @@ export const completeEventsData: Event[] = [
     category: "Café Meetup",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/upxbz11n",
+    registrationUrl: "https://lu.ma/upxbz11n",
     description: "Pre Token2049 café-style casual meetup and networking.",
     organizer: "Token Café",
     verified: true
@@ -1040,7 +1040,7 @@ export const completeEventsData: Event[] = [
     category: "Sports",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/snqfph1j",
+    registrationUrl: "https://lu.ma/snqfph1j",
     description: "Late night football warm-up session at The Ark Futsal Funan.",
     organizer: "Sports Community",
     verified: true
@@ -1242,7 +1242,7 @@ export const completeEventsData: Event[] = [
     category: "Pitching & Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/z0syjvpx",
+    registrationUrl: "https://lu.ma/z0syjvpx",
     description: "Pitch your project and meet the iExec ecosystem team.",
     organizer: "iExec",
     verified: true
@@ -1262,7 +1262,7 @@ export const completeEventsData: Event[] = [
     category: "Major Announcement",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/1wmw6kuw",
+    registrationUrl: "https://lu.ma/1wmw6kuw",
     description: "The biggest reveal of 2025 - major announcement event.",
     organizer: "Major Reveal Team",
     verified: true
@@ -1302,7 +1302,7 @@ export const completeEventsData: Event[] = [
     category: "Stablecoin Summit",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/5s2hgvx4",
+    registrationUrl: "https://lu.ma/5s2hgvx4",
     description: "Kaia Summit 2025 focusing on shaping the stablecoin wave.",
     organizer: "Kaia",
     verified: true
@@ -1442,7 +1442,7 @@ export const completeEventsData: Event[] = [
     category: "Gaming & Bitcoin",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/cer5",
+    registrationUrl: "https://lu.ma/cer5",
     description: "Day 2 of Gaming & Rewards on Bitcoin by Ordinal Genesis.",
     organizer: "Ordinal Genesis",
     verified: true
@@ -1748,7 +1748,7 @@ export const completeEventsData: Event[] = [
     category: "Blockchain Summit",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/zx7x3m92",
+    registrationUrl: "https://lu.ma/zx7x3m92",
     description: "Sonic Summit 2025 featuring latest blockchain innovations and networking.",
     organizer: "Sonic Labs",
     verified: true
@@ -1768,7 +1768,7 @@ export const completeEventsData: Event[] = [
     category: "Hackathon",
     attendees: 672,
     featured: false,
-    registrationUrl: "https://luma.com/hl1tym9j",
+    registrationUrl: "https://lu.ma/hl1tym9j",
     description: "Hackathon and networking festival where ideas become startups.",
     organizer: "BizThon",
     verified: true
@@ -1788,7 +1788,7 @@ export const completeEventsData: Event[] = [
     category: "Educational Workshop",
     attendees: 545,
     featured: false,
-    registrationUrl: "https://luma.com/4ley7w4o",
+    registrationUrl: "https://lu.ma/4ley7w4o",
     description: "Special Economic Zone learnathon by ZONE3 LAUNCHPAD.",
     organizer: "Walletton, Transocean Lab",
     verified: true
@@ -1808,7 +1808,7 @@ export const completeEventsData: Event[] = [
     category: "Women in AI",
     attendees: 173,
     featured: false,
-    registrationUrl: "https://luma.com/hh3owgnq",
+    registrationUrl: "https://lu.ma/hh3owgnq",
     description: "Empowering women in AI and technology.",
     organizer: "EmpowHER in AI",
     verified: true
@@ -1828,7 +1828,7 @@ export const completeEventsData: Event[] = [
     category: "VC & Founders",
     attendees: 57,
     featured: false,
-    registrationUrl: "https://luma.com/qxz26aae",
+    registrationUrl: "https://lu.ma/qxz26aae",
     description: "Human accelerator connecting VCs and founders.",
     organizer: "Circolo Life, Tashi Network",
     verified: true
@@ -1848,7 +1848,7 @@ export const completeEventsData: Event[] = [
     category: "Demo Day",
     attendees: 384,
     featured: false,
-    registrationUrl: "https://luma.com/unx301i6",
+    registrationUrl: "https://lu.ma/unx301i6",
     description: "Final demo day for ShanHaiWoo and Ethereum Singapore builders.",
     organizer: "DRK Lab & ShanHaiWoo",
     verified: true
@@ -1868,7 +1868,7 @@ export const completeEventsData: Event[] = [
     category: "Conference",
     attendees: 1900,
     featured: false,
-    registrationUrl: "https://luma.com/CoinFerenceXSG",
+    registrationUrl: "https://lu.ma/CoinFerenceXSG",
     description: "Comprehensive cryptocurrency conference in Singapore.",
     organizer: "CoinFerenceX & BrandPR",
     verified: true
@@ -1888,7 +1888,7 @@ export const completeEventsData: Event[] = [
     category: "AI Builders",
     attendees: 670,
     featured: false,
-    registrationUrl: "https://luma.com/qqt6p4f6",
+    registrationUrl: "https://lu.ma/qqt6p4f6",
     description: "AI builders meetup for developers and entrepreneurs.",
     organizer: "The Algorithm Alliance",
     verified: true
@@ -1908,7 +1908,7 @@ export const completeEventsData: Event[] = [
     category: "AI & Web3 Investing",
     attendees: 1200,
     featured: false,
-    registrationUrl: "https://luma.com/p9905tv6",
+    registrationUrl: "https://lu.ma/p9905tv6",
     description: "AI and Web3 investor meetup connecting capital and innovation.",
     organizer: "VC Vault, AI Capital Connect & The Capital Circle",
     verified: true
@@ -1970,7 +1970,7 @@ export const completeEventsData: Event[] = [
     category: "Networking Mixer",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/networking-mixer-x10",
+    registrationUrl: "https://lu.ma/networking-mixer-x10",
     description: "Late night networking mixer by X10 Agency & Insight Genesis.",
     organizer: "X10 Agency & Insight Genesis",
     verified: true
@@ -2132,7 +2132,7 @@ export const completeEventsData: Event[] = [
     category: "Pitching & Partnership",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/z0syjvpx",
+    registrationUrl: "https://lu.ma/z0syjvpx",
     description: "Pitch your decentralized computing project to iExec ecosystem team.",
     organizer: "iExec",
     verified: true
@@ -2152,7 +2152,7 @@ export const completeEventsData: Event[] = [
     category: "Major Announcement",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/1wmw6kuw",
+    registrationUrl: "https://lu.ma/1wmw6kuw",
     description: "The biggest crypto industry reveal of 2025 - exclusive announcement.",
     organizer: "Major Industry Player",
     verified: true
@@ -2354,7 +2354,7 @@ export const completeEventsData: Event[] = [
     category: "Berachain Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/BeraSummit",
+    registrationUrl: "https://lu.ma/BeraSummit",
     description: "Berachain ecosystem summit showcasing DeFi innovations.",
     organizer: "Berachain",
     verified: true
@@ -2516,7 +2516,7 @@ export const completeEventsData: Event[] = [
     category: "Anniversary Celebration",
     attendees: null,
     featured: true,
-    registrationUrl: "https://luma.com/iota10year",
+    registrationUrl: "https://lu.ma/iota10year",
     description: "IOTA's 10-year anniversary celebration at CÉ LA VIE rooftop.",
     organizer: "IOTA Foundation",
     verified: true
@@ -2538,7 +2538,7 @@ export const completeEventsData: Event[] = [
     category: "Decentralized Storage Hub",
     attendees: 897,
     featured: false,
-    registrationUrl: "https://luma.com/ujdh0qh0",
+    registrationUrl: "https://lu.ma/ujdh0qh0",
     description: "Protocol Labs and Filecoin ecosystem networking hub.",
     organizer: "Protocol Labs & Filecoin Foundation",
     verified: true
@@ -2558,7 +2558,7 @@ export const completeEventsData: Event[] = [
     category: "Morning Run",
     attendees: 966,
     featured: false,
-    registrationUrl: "https://luma.com/lq1np4lv",
+    registrationUrl: "https://lu.ma/lq1np4lv",
     description: "Morning run and coffee with leading Web3 projects.",
     organizer: "ONE OF US, Aya Wallet, Aethir",
     verified: true
@@ -2578,7 +2578,7 @@ export const completeEventsData: Event[] = [
     category: "Morning Workout",
     attendees: 1100,
     featured: false,
-    registrationUrl: "https://luma.com/h3h9xa89",
+    registrationUrl: "https://lu.ma/h3h9xa89",
     description: "Morning workout and coffee with Web3 leaders.",
     organizer: "ONE OF US, Aya Wallet, Aethir",
     verified: true
@@ -2618,7 +2618,7 @@ export const completeEventsData: Event[] = [
     category: "Institutional Summit",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/signal",
+    registrationUrl: "https://lu.ma/signal",
     description: "Institutional strategies conference at The Singapore EDITION.",
     organizer: "Signal Conference",
     verified: true
@@ -2740,7 +2740,7 @@ export const completeEventsData: Event[] = [
     category: "Morning Yoga",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/ml25r70i",
+    registrationUrl: "https://lu.ma/ml25r70i",
     description: "Morning yoga session hosted by BTSE Enterprise Solutions.",
     organizer: "BTSE Enterprise Solutions",
     verified: true
@@ -2760,7 +2760,7 @@ export const completeEventsData: Event[] = [
     category: "Product Preview",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/jupnet-sg",
+    registrationUrl: "https://lu.ma/jupnet-sg",
     description: "Exclusive friends and family preview of Jupnet platform.",
     organizer: "Jupnet",
     verified: true
@@ -2780,7 +2780,7 @@ export const completeEventsData: Event[] = [
     category: "Demo Day & Pitching",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/yin28y9q",
+    registrationUrl: "https://lu.ma/yin28y9q",
     description: "Demo day and pitch competition hosted by Atlassoit Security.",
     organizer: "Atlassoit Security & The Movement",
     verified: true
@@ -2802,7 +2802,7 @@ export const completeEventsData: Event[] = [
     category: "Morning Run",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/one-of-us-oct1",
+    registrationUrl: "https://lu.ma/one-of-us-oct1",
     description: "Morning run and coffee networking with Web3 leaders - Day 1.",
     organizer: "ONE OF US, Aya Wallet, Aethir",
     verified: true
@@ -2822,7 +2822,7 @@ export const completeEventsData: Event[] = [
     category: "Morning Workout",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/one-of-us-lift-oct1",
+    registrationUrl: "https://lu.ma/one-of-us-lift-oct1",
     description: "Morning workout and coffee networking - Day 1.",
     organizer: "ONE OF US, Aya Wallet, Aethir",
     verified: true
@@ -2842,7 +2842,7 @@ export const completeEventsData: Event[] = [
     category: "Solana Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/solana-breakpoint-sg",
+    registrationUrl: "https://lu.ma/solana-breakpoint-sg",
     description: "Solana ecosystem afterparty following Breakpoint events.",
     organizer: "Solana Labs",
     verified: true
@@ -2862,7 +2862,7 @@ export const completeEventsData: Event[] = [
     category: "Polygon Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/polygon-ecosystem-sg",
+    registrationUrl: "https://lu.ma/polygon-ecosystem-sg",
     description: "Polygon ecosystem showcase and developer networking.",
     organizer: "Polygon Labs",
     verified: true
@@ -2882,7 +2882,7 @@ export const completeEventsData: Event[] = [
     category: "Oracle Technology",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/chainlink-smartcon-sg",
+    registrationUrl: "https://lu.ma/chainlink-smartcon-sg",
     description: "Chainlink SmartCon satellite event focusing on oracles and DeFi.",
     organizer: "Chainlink Labs",
     verified: true
@@ -2902,7 +2902,7 @@ export const completeEventsData: Event[] = [
     category: "Avalanche Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/avalanche-summit-asia",
+    registrationUrl: "https://lu.ma/avalanche-summit-asia",
     description: "Avalanche ecosystem summit focusing on subnets and enterprise adoption.",
     organizer: "Ava Labs",
     verified: true
@@ -2922,7 +2922,7 @@ export const completeEventsData: Event[] = [
     category: "NEAR Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/near-protocol-sg",
+    registrationUrl: "https://lu.ma/near-protocol-sg",
     description: "NEAR Protocol regional hub showcasing Web3 and AI integration.",
     organizer: "NEAR Foundation",
     verified: true
@@ -2942,7 +2942,7 @@ export const completeEventsData: Event[] = [
     category: "DeFi & Fantom",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/fantom-defi-summer",
+    registrationUrl: "https://lu.ma/fantom-defi-summer",
     description: "Fantom ecosystem DeFi summer celebration and networking.",
     organizer: "Fantom Foundation",
     verified: true
@@ -2962,7 +2962,7 @@ export const completeEventsData: Event[] = [
     category: "Cosmos Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/cosmos-interchain-sg",
+    registrationUrl: "https://lu.ma/cosmos-interchain-sg",
     description: "Cosmos interchain ecosystem and IBC technology showcase.",
     organizer: "Interchain Foundation",
     verified: true
@@ -2982,7 +2982,7 @@ export const completeEventsData: Event[] = [
     category: "Polkadot Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/polkadot-decoded-asia",
+    registrationUrl: "https://lu.ma/polkadot-decoded-asia",
     description: "Polkadot Decoded Asia showcasing parachains and Web3 future.",
     organizer: "Web3 Foundation",
     verified: true
@@ -3004,7 +3004,7 @@ export const completeEventsData: Event[] = [
     category: "Morning Run",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/one-of-us-oct2",
+    registrationUrl: "https://lu.ma/one-of-us-oct2",
     description: "Final morning run and coffee networking - Day 2.",
     organizer: "ONE OF US, Aya Wallet, Aethir",
     verified: true
@@ -3044,7 +3044,7 @@ export const completeEventsData: Event[] = [
     category: "Binance Ecosystem",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/binance-build-block",
+    registrationUrl: "https://lu.ma/binance-build-block",
     description: "Binance ecosystem builder event and BNB Chain showcase.",
     organizer: "Binance",
     verified: true
@@ -3064,7 +3064,7 @@ export const completeEventsData: Event[] = [
     category: "Institutional Trading",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/okx-institutional",
+    registrationUrl: "https://lu.ma/okx-institutional",
     description: "OKX institutional trading and custody solutions summit.",
     organizer: "OKX",
     verified: true
@@ -3084,7 +3084,7 @@ export const completeEventsData: Event[] = [
     category: "Trading Competition",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/bybit-trading-series",
+    registrationUrl: "https://lu.ma/bybit-trading-series",
     description: "Bybit World Series of Trading championship finals.",
     organizer: "Bybit",
     verified: true
@@ -3104,7 +3104,7 @@ export const completeEventsData: Event[] = [
     category: "Institutional Services",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/bitget-institutional",
+    registrationUrl: "https://lu.ma/bitget-institutional",
     description: "Bitget institutional services and copy trading showcase.",
     organizer: "Bitget",
     verified: true
@@ -3124,7 +3124,7 @@ export const completeEventsData: Event[] = [
     category: "Startup Launchpad",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/gate-io-launchpad",
+    registrationUrl: "https://lu.ma/gate-io-launchpad",
     description: "Gate.io startup launchpad and new project showcase.",
     organizer: "Gate.io",
     verified: true
@@ -3144,7 +3144,7 @@ export const completeEventsData: Event[] = [
     category: "Institutional Reception",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/huobi-institutional",
+    registrationUrl: "https://lu.ma/huobi-institutional",
     description: "Huobi institutional client reception and networking.",
     organizer: "Huobi Global",
     verified: true
@@ -3164,7 +3164,7 @@ export const completeEventsData: Event[] = [
     category: "Exchange Summit",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/mexc-global-summit",
+    registrationUrl: "https://lu.ma/mexc-global-summit",
     description: "MEXC Global exchange summit and ecosystem showcase.",
     organizer: "MEXC Global",
     verified: true
@@ -3184,7 +3184,7 @@ export const completeEventsData: Event[] = [
     category: "DeFi Trading",
     attendees: null,
     featured: false,
-    registrationUrl: "https://luma.com/dydx-trading-finals",
+    registrationUrl: "https://lu.ma/dydx-trading-finals",
     description: "dYdX decentralized trading competition finals and celebration.",
     organizer: "dYdX Trading",
     verified: true
