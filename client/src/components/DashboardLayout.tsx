@@ -45,7 +45,7 @@ export default function DashboardLayout() {
     timeSlots: [] as string[],
     dateRange: null as { start: string; end: string } | null
   });
-  const [displayCount, setDisplayCount] = useState(10);
+  const [displayCount, setDisplayCount] = useState(50);
 
   // Use real events data from Token2049 Singapore
   const events = realEvents;
@@ -271,6 +271,25 @@ export default function DashboardLayout() {
     return true;
   });
 
+  // Sort events chronologically by date, starting from 29th September
+  const sortedEvents = filteredEvents.sort((a: Event, b: Event) => {
+    const convertEventDateToNumber = (dateStr: string) => {
+      const lowerDateStr = dateStr.toLowerCase();
+      if (lowerDateStr.includes('29') && lowerDateStr.includes('september')) return new Date('2024-09-29').getTime();
+      if (lowerDateStr.includes('30') && lowerDateStr.includes('september')) return new Date('2024-09-30').getTime();
+      if (lowerDateStr.includes('1st') && lowerDateStr.includes('october')) return new Date('2024-10-01').getTime();
+      if (lowerDateStr.includes('2nd') && lowerDateStr.includes('october')) return new Date('2024-10-02').getTime();
+      if (lowerDateStr.includes('3rd') && lowerDateStr.includes('october')) return new Date('2024-10-03').getTime();
+      if (lowerDateStr.includes('4th') && lowerDateStr.includes('october')) return new Date('2024-10-04').getTime();
+      if (lowerDateStr.includes('5th') && lowerDateStr.includes('october')) return new Date('2024-10-05').getTime();
+      if (lowerDateStr.includes('18') && lowerDateStr.includes('september')) return new Date('2024-09-18').getTime();
+      if (lowerDateStr.includes('19') && lowerDateStr.includes('september')) return new Date('2024-09-19').getTime();
+      return new Date('2024-12-31').getTime(); // Put unknown dates at the end
+    };
+    
+    return convertEventDateToNumber(a.date) - convertEventDateToNumber(b.date);
+  });
+
   const renderViewModeButton = (mode: ViewMode, icon: React.ReactNode, label: string) => (
     <Button
       key={mode}
@@ -290,7 +309,7 @@ export default function DashboardLayout() {
       case 'grid':
         return (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="events-grid">
-            {filteredEvents.slice(0, displayCount).map((event: Event) => (
+            {sortedEvents.slice(0, displayCount).map((event: Event) => (
               <EventCard
                 key={event.id}
                 {...event}
@@ -304,7 +323,7 @@ export default function DashboardLayout() {
         return (
           <div data-testid="events-map">
             <LeafletMapView 
-              events={filteredEvents}
+              events={sortedEvents}
               onEventSelect={(event) => {
                 console.log('Event selected from map:', event.title);
               }}
@@ -402,7 +421,7 @@ export default function DashboardLayout() {
               {viewMode !== 'map' && (
                 <div className="flex items-center justify-between text-sm text-muted-foreground">
                   <span data-testid="text-results-count">
-                    Showing {Math.min(displayCount, filteredEvents.length)} of {filteredEvents.length} events
+                    Showing {Math.min(displayCount, sortedEvents.length)} of {sortedEvents.length} events
                   </span>
                 </div>
               )}
@@ -414,7 +433,7 @@ export default function DashboardLayout() {
             </div>
 
             {/* Load More */}
-            {viewMode === 'grid' && displayCount < filteredEvents.length ? (
+            {viewMode === 'grid' && displayCount < sortedEvents.length ? (
               <div className="text-center">
                 <Button 
                   variant="outline" 
