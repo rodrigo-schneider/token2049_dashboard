@@ -90,46 +90,6 @@ export const completeEventsData: Event[] = [
   // ============ FEATURED EVENTS - TOP OF SPREADSHEET ============
 
   {
-    id: "simpleswap-moonshot-connections",
-    title: "SIMPLESWAP MOONSHOT CONNECTIONS",
-    date: "1st October",
-    startTime: "6:00 PM",
-    endTime: "11:00 PM",
-    venue: "Moon Rooftop Bar & Lounge",
-    address: "70 Anson Rd, #27-01 Hub Synergy Point, Singapore 079905",
-    coordinates: getCoordinatesForVenue("Moon Rooftop Bar & Lounge"),
-    area: "Tanjong Pagar",
-    cost: { type: 'free' },
-    category: "Technology Convergence",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/6tgeozv2",
-    description: "Convergence Singapore exploring technology convergence trends.",
-    organizer: "Convergence",
-    verified: true
-  },
-
-  {
-    id: "og-founders-mixer-ai-web3-edition",
-    title: "OG Founders Mixer | AI x Web3 Edition",
-    date: "2nd October",
-    startTime: "4:00 PM",
-    endTime: "7:30 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Founders Mixer",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/ia5oxlks?utm_source=token2049website",
-    description: "OG founders mixer focusing on AI and Web3 intersection.",
-    organizer: "OG Founders",
-    verified: true
-  },
-
-  {
     id: "arweave-day-asia-2025",
     title: "Arweave Day Asia 2025",
     date: "2nd October",
@@ -246,26 +206,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://luma.com/hwh0urgk",
     description: "The Whispers jazz and cigars evening at Mandala Club.",
     organizer: "Mandala Club",
-    verified: true
-  },
-
-  {
-    id: "crypto-vcs-yacht-singapore",
-    title: "The Crypto VCs 🛳️ YACHT in Singapore",
-    date: "2nd October",
-    startTime: "7:00 PM",
-    endTime: "10:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'paid', price: 'US$0-1500' },
-    category: "VC Yacht Party",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/su901zrw",
-    description: "The Crypto VCs yacht party in Singapore waters.",
-    organizer: "Crypto VCs",
     verified: true
   },
 
@@ -552,46 +492,6 @@ export const completeEventsData: Event[] = [
   },
 
   {
-    id: "talent-connect-career-fair",
-    title: "Talent <> Connect: Career Fair",
-    date: "3rd October",
-    startTime: "12:00 PM",
-    endTime: "3:00 PM",
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'free' },
-    category: "Career Fair",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/71x59g0g",
-    description: "Talent connect career fair for Web3 and crypto jobs.",
-    organizer: "Talent Connect",
-    verified: true
-  },
-
-  {
-    id: "capital-bridge-vc-startup-alignment",
-    title: "Capital Bridge: VC × Startup Alignment",
-    date: "3rd October",
-    startTime: "1:00 PM",
-    endTime: "3:30 PM",
-    venue: "Sentosa",
-    address: "25 Lakeshore View, Singapore 098525",
-    coordinates: getCoordinatesForVenue("Sentosa"),
-    area: "Sentosa",
-    cost: { type: 'free' },
-    category: "VC Alignment",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/qf5xva7c",
-    description: "Capital bridge for VC and startup alignment strategies.",
-    organizer: "Capital Bridge",
-    verified: true
-  },
-
-  {
     id: "web300-professionals",
     title: "WEB300 PROFESSIONALS",
     date: "3rd October",
@@ -754,25 +654,6 @@ export const completeEventsData: Event[] = [
     verified: true
   },
 
-  {
-    id: "founder-funder-circuit",
-    title: "Founder–Funder Circuit",
-    date: "4th October",
-    startTime: "5:00 PM",
-    endTime: "9:00 PM",
-    venue: "Sentosa",
-    address: "25 Lakeshore View, Singapore 098525",
-    coordinates: getCoordinatesForVenue("Sentosa"),
-    area: "Sentosa",
-    cost: { type: 'free' },
-    category: "Founder-Funder Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/qxz26aae",
-    description: "Founder-funder circuit networking event at Sentosa.",
-    organizer: "Founder-Funder Alliance",
-    verified: true
-  },
 
   // ============ SUNDAY, 5th October ============
 
@@ -796,50 +677,6 @@ export const completeEventsData: Event[] = [
     verified: true
   },
 
-  {
-    id: "creators-rooftop-social-layer",
-    title: "Creators' Rooftop: The Social Layer",
-    date: "5th October",
-    startTime: "6:30 PM",
-    endTime: "9:30 PM",
-    venue: "Sentosa",
-    address: "25 Lakeshore View, Singapore 098525",
-    coordinates: getCoordinatesForVenue("Sentosa"),
-    area: "Sentosa",
-    cost: { type: 'free' },
-    category: "Creators Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/ssu4uey6",
-    description: "Creators rooftop event focusing on the social layer of Web3.",
-    organizer: "Creators Alliance",
-    verified: true
-  },
-
-  // ============ ADDITIONAL EVENTS FROM RECENT SPREADSHEET UPDATE ============
-
-  // Fixed Global Digital Assets Investment Summit Day 2 end time
-  {
-    id: "global-digital-assets-investment-summit-day-2-corrected",
-    title: "Global Digital Assets Investment Summit - Day 2",
-    date: "4th October",
-    startTime: "9:00 AM",
-    endTime: "7:00 PM", // Corrected from 7:00 AM
-    venue: "Private Location",
-    address: "Please register to see the exact location of this event",
-    coordinates: getCoordinatesForVenue("Marina Bay"),
-    area: "Marina Bay",
-    cost: { type: 'paid', price: 'US$499' },
-    category: "Investment Summit",
-    attendees: null,
-    featured: true,
-    registrationUrl: "https://globaldigitalassetssummit.com/",
-    description: "Global Digital Assets Investment Summit Day 2 - corrected timing.",
-    organizer: "Digital Assets Institute",
-    verified: true
-  },
-
-  // Additional 1st October events that were missing
   {
     id: "kucoin-8th-anniversary-celebration",
     title: "KuCoin's 8th Anniversary Celebration",
@@ -1360,26 +1197,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://lu.ma/hack_sg",
     description: "Hack Seasons conference Singapore for developers and hackers.",
     organizer: "Hack Seasons",
-    verified: true
-  },
-
-  {
-    id: "one-of-us-lift-coffee-02-10",
-    title: "ONE OF US lift & Coffee - 02/10",
-    date: "2nd October",
-    startTime: "9:00 AM",
-    endTime: "11:00 AM",
-    venue: "Strength Masters Gym Bras Basah",
-    address: "231 Bain St, #03-29, Singapore 180231",
-    coordinates: getCoordinatesForVenue("Strength Masters Gym Bras Basah"),
-    area: "Civic District",
-    cost: { type: 'free' },
-    category: "Fitness & Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/zug3ii92",
-    description: "Morning lift and coffee networking session - October 2nd.",
-    organizer: "ONE OF US",
     verified: true
   },
 
@@ -2604,26 +2421,6 @@ export const completeEventsData: Event[] = [
     registrationUrl: "https://lu.ma/3i9w6554",
     description: "Comprehensive summit on digital assets and blockchain technology.",
     organizer: "Digital Assets Alliance",
-    verified: true
-  },
-
-  {
-    id: "one-of-us-lift-coffee-30-09",
-    title: "ONE OF US Lift & Coffee - 30/09",
-    date: "30th September",
-    startTime: "9:00 AM",
-    endTime: "11:00 AM",
-    venue: "Strength Masters Gym Bras Basah",
-    address: "231 Bain St, #03-29, Singapore 180231",
-    coordinates: getCoordinatesForVenue("Strength Masters Gym Bras Basah"),
-    area: "Civic District",
-    cost: { type: 'free' },
-    category: "Fitness & Networking",
-    attendees: null,
-    featured: false,
-    registrationUrl: "https://lu.ma/8lez24ca",
-    description: "Morning lift and coffee networking session at Strength Masters Gym.",
-    organizer: "ONE OF US",
     verified: true
   },
 
